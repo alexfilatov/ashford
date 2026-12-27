@@ -1,0 +1,64 @@
+import { storeName } from '../../store-name.js'
+import { getStore } from '@netlify/blobs'
+import { createHash, randomUUID } from 'node:crypto'
+
+const respond=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store'}})
+const fail=(error,status=400)=>respond({error},status)
+function clean(s,max){
+  return typeof s==='string' && s.trim().length<=max ? s.trim() : ''
+}
+function view(rows,user){
+  return rows.map(({votes,...rest})=>({...rest,score:votes.length,voted:votes.includes(user)}))
+}
+
+export async function handle(req,store){
+  const client=req.headers.get('x-visitor')
+  if(!/^[\da-f-]{36}$/i.test(client||''))return fail('Missing browser identity')
+  const user=createHash('sha256').update(client).digest('hex')
+  if(req.method==='GET')return respond(view(await store.get('town',{type:'json'})||[],user))
+  if(req.method!=='POST')return fail('Method unavailable',405)
+  if(!req.headers.get('content-type')?.startsWith('application/json'))return fail('JSON required')
+  const raw=await req.text()
+  if(raw.length>6000)return fail('Please shorten your post.')
+  let input
+  try{input=JSON.parse(raw)}catch{return fail('Invalid JSON')}
+  if(!input || !['idea','reply','vote'].includes(input.type))return fail('Unknown action')
+  const {type,id,point,active}=input
+  const name=clean(input.name,36)||'Neighbour'
+  const text=clean(input.text,1200)
+  const title=clean(input.title,90)
+  const created=Date.now()
+  const item={id:randomUUID(),name,text,created}
+  for(let i=0;i<6;i++){
+    const current=await store.getWithMetadata('town',{type:'json'})
+    const rows=current?.data||[]
+    if(type==='idea'){
+      if(!title||!text||!Array.isArray(point)||point.length!==3||
+        !point.every((v,k)=>Number.isFinite(v)&&v>=[-100,-3,-56][k]&&v<=[100,32,56][k]))
+        return fail('Choose a place and add a title and description.')
+      rows.unshift({...item,title,point,votes:[],replies:[]})
+    }else{
+      const idea=rows.find(row=>row.id===id)
+      if(!idea)return fail('This idea is no longer available.',404)
+      if(type==='reply'){
+        if(!text)return fail('Write a comment first.')
+        idea.replies.push(item)
+      }else{
+        if(typeof active!=='boolean')return fail('Invalid vote')
+        idea.votes=idea.votes.filter(v=>v!==user)
+        if(active)idea.votes.push(user)
+      }
+    }
+    const result=await store.setJSON('town',rows,current?{onlyIfMatch:current.etag}:{onlyIfNew:true})
+    if(result.modified)return respond(view(rows,user))
+  }
+  return fail('Someone else just posted. Please try again.',409)
+}
+export default async function handler(req){
+  try{
+    return await handle(req,getStore({name:storeName,consistency:'strong'}))
+  }catch(e){
+    console.error('Ideas storage failed',e.name)
+    return fail('Ideas are temporarily unavailable.',503)
+  }
+}

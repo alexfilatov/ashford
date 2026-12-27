@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ashford Together | High Street</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/build/three.module.js"}}</script>
+</head>
+<body>
+<header><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 27V14l8-7 8 7v13H2Zm8 0V16l10-11 10 11v11H10Z"/></svg><strong>Ashford <em>Together</em></strong></div>
+<button id="feed">Ideas <span id="total">0</span></button></header>
+<main>
+<canvas aria-label="Interactive model of Ashford High Street"></canvas>
+<div id="pins"></div>
+<div class="modes"><button class="on" id="map">Explore</button><button id="walk">Walk</button></div>
+<div class="tools"><button id="home" title="Reset view" aria-label="Reset view">⌂</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+<div id="pad" hidden><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div>
+<div id="hint">Loading High Street…</div>
+<div class="caption">HIGH STREET · KENT<br><span>Illustrative model</span></div>
+</main>
+<aside hidden><div class="bar"><button id="back">‹ All ideas</button><button id="close" aria-label="Close">×</button></div><section></section></aside>
+<div id="status" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</body></html>

@@ -1,0 +1,367 @@
+import * as T from 'three'
+import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
+const $=s=>document.querySelector(s)
+const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+renderer.shadowMap.enabled=true
+renderer.shadowMap.type=T.PCFSoftShadowMap
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.08,1200)
+const sun=new T.DirectionalLight(0xffefd5,2.2)
+sun.position.set(-78,140,62)
+sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-135,right:135,top:105,bottom:-105,near:1,far:380})
+sun.shadow.mapSize.set(2048,2048)
+sun.shadow.normalBias=.085
+sun.shadow.bias=-.00025
+scene.add(sun,new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85))
+const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
+let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null
+const keys=new Set(),fingers=new Map()
+function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  renderer.setSize(w,h,false)
+  camera.aspect=w/h
+  camera.updateProjectionMatrix()
+}
+function reset(walk=false){
+  walking=walk
+  keys.clear()
+  $('#pad').hidden=!walk
+  $('#plus').hidden=$('#minus').hidden=walk
+  $('#map').classList.toggle('on',!walk)
+  $('#walk').classList.toggle('on',walk)
+  yaw=walk?-Math.PI/2:2.91
+  pitch=walk?.04:.88
+  eye.set(-51,1.75,-21)
+  target.set(0,4,0)
+  distance=Math.max(180,254/camera.aspect)+28
+  camera.far=Math.max(1200,distance*2)
+  camera.updateProjectionMatrix()
+  hint.textContent=walk?'Drag to look · WASD or arrows to walk · Tap to add an idea':'Drag to rotate · Pinch or scroll to zoom · Tap a place to add an idea'
+  scene.background=walk?new T.Color(0xc8e4ee):null
+  scene.fog=walk?new T.FogExp2(0xc8e4ee,.006):null
+  if(!town)hint.textContent='Loading High Street…'
+  render()
+}
+function render(){
+  if(!town)return
+  const v=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
+  if(walking){
+    camera.position.copy(eye)
+    camera.lookAt(eye.clone().sub(v))
+  }else{
+    camera.position.copy(target).addScaledVector(v,distance)
+    camera.lookAt(target)
+  }
+  renderer.render(scene,camera)
+  for(const el of $('#pins').children){
+    const p=el.anchor.clone().project(camera)
+    el.hidden=p.z>1||p.z< -1||Math.abs(p.x)>1||Math.abs(p.y)>1
+    if(!el.hidden && walking){
+      const delta=el.anchor.clone().sub(eye)
+      ray.set(eye,delta.clone().normalize())
+      el.hidden=delta.length()>45 || (ray.intersectObject(town,true)[0]?.distance??Infinity)<delta.length()-.35
+    }
+    el.style.left=(p.x+1)*50+'%'
+    el.style.top=(1-p.y)*50+'%'
+  }
+}
+function pins(){
+  $('#pins').replaceChildren()
+  for(const row of [...ideas,...(draft?[{point:draft}]:[])]){
+    const el=document.createElement('button')
+    el.className='pin'
+    el.textContent=row.id?'▲ '+row.score:'+'
+    el.title=row.title||'New idea'
+    el.anchor=new T.Vector3(...row.point)
+    if(row.id)el.onclick=()=>detail(row.id)
+    $('#pins').append(el)
+  }
+  render()
+}
+function pick(e){
+  if(!town)return
+  const r=canvas.getBoundingClientRect()
+  ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
+  const hit=ray.intersectObject(town,true)[0]
+  if(hit)compose(hit.point.toArray().map(n=>+n.toFixed(3)))
+}
+function zoom(f){
+  if(walking)return
+  distance=T.MathUtils.clamp(distance*f,7,Math.max(430,300/camera.aspect))
+  render()
+}
+function pan(dx,dy){
+  const scale=distance*.9/canvas.clientHeight
+  target.x-=scale*(Math.cos(yaw)*dx+Math.sin(yaw)*dy)
+  target.z+=scale*(Math.sin(yaw)*dx-Math.cos(yaw)*dy)
+  target.clamp(new T.Vector3(-100,0,-56),new T.Vector3(100,32,56))
+}
+let moved=false,origin
+const gap=()=>{const [a,b]=fingers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1}
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId)
+  fingers.set(e.pointerId,e)
+  origin=e
+  moved=fingers.size>1
+}
+canvas.onpointermove=e=>{
+  const old=fingers.get(e.pointerId)
+  if(!old)return
+  if(Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>4)moved=true
+  if(!moved)return
+  const multi=fingers.size===2, before=multi?gap():1
+  fingers.set(e.pointerId,e)
+  const dx=e.clientX-old.clientX,dy=e.clientY-old.clientY
+  if(!walking&&(multi||e.shiftKey||e.buttons===2)){
+    pan(dx/(multi?2:1),dy/(multi?2:1))
+    if(multi)zoom(before/gap())
+  }else{
+    yaw-=dx*.006
+    pitch=T.MathUtils.clamp(pitch+dy*(walking?-.005:.005),walking?-1.25:.1,walking?1.25:1.54)
+  }
+  render()
+}
+canvas.onpointerup=e=>{
+  fingers.delete(e.pointerId)
+  if(!moved&&e.button===0)pick(e)
+}
+canvas.onpointercancel=e=>fingers.delete(e.pointerId)
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0012))}
+$('#plus').onclick=()=>zoom(.75)
+$('#minus').onclick=()=>zoom(1.33)
+$('#map').onclick=()=>reset()
+$('#home').onclick=()=>reset(walking)
+$('#walk').onclick=()=>{closePanel();reset(true)}
+window.onresize=()=>{resize();render()}
+const keyName=e=>({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'}[e.key]||e.key.toLowerCase())
+window.onkeydown=e=>{
+  if(e.key==='Escape')closePanel()
+  if(walking&&panel.hidden&&['a','s','d','w'].includes(keyName(e))){
+    e.preventDefault()
+    keys.add(keyName(e))
+  }
+}
+window.onkeyup=e=>keys.delete(keyName(e))
+window.onblur=()=>keys.clear()
+for(const btn of document.querySelectorAll('[data-key]')){
+  btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);keys.add(btn.dataset.key)}
+  btn.onlostpointercapture=btn.onpointercancel=btn.onpointerup=()=>keys.delete(btn.dataset.key)
+}
+// Sample vertical surfaces at waist height once to avoid raycasting every frame.
+const walls=new Set()
+const key=(x,z)=>Math.round(x*4)*1000+Math.round(z*4)
+function collisions(mesh){
+  const g=mesh.geometry,p=g.attributes.position
+  for(let i=0;i<(g.index?.count??p.count);i+=3){
+    const pts=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(p,g.index?g.index.getX(i+k):i+k).applyMatrix4(mesh.matrixWorld))
+    const cut=[]
+    pts.forEach((a,k)=>{
+      const b=pts[(k+1)%3]
+      if((a.y<1)!==(b.y<1))cut.push(a.clone().lerp(b,(1-a.y)/(b.y-a.y)))
+    })
+    if(cut.length===2){
+      const steps=Math.ceil(cut[0].distanceTo(cut[1])*8)||1
+      for(let j=0;j<=steps;j++){
+        const v=cut[0].clone().lerp(cut[1],j/steps)
+        walls.add(key(v.x,v.z))
+      }
+    }
+  }
+}
+function free(x,z){
+  if(Math.abs(x)>99||Math.abs(z)>55)return false
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(walls.has(key(x+i*.25,z+j*.25)))return false
+  return true
+}
+let last=0
+function tick(now){
+  requestAnimationFrame(tick)
+  const dt=Math.min(.04,(now-last)/1000)
+  last=now
+  if(!town||!walking||!keys.size)return
+  const d=new T.Vector3(keys.has('d')-keys.has('a'),0,keys.has('s')-keys.has('w'))
+  d.normalize().applyAxisAngle(new T.Vector3(0,1,0),yaw).multiplyScalar(dt*4)
+  if(free(eye.x+d.x,eye.z))eye.x+=d.x
+  if(free(eye.x,eye.z+d.z))eye.z+=d.z
+  eye.y=Math.hypot(eye.x+33,eye.z+21)<5?2.5:1.75
+  render()
+}
+resize()
+new GLTFLoader().load('/ashford.glb',model=>{
+  town=model.scene
+  town.updateMatrixWorld(true)
+  town.traverse(m=>{
+    if(m.isMesh){m.castShadow=m.receiveShadow=true;collisions(m)}
+  })
+  scene.add(town)
+  reset(walking)
+  renderer.shadowMap.autoUpdate=false
+  requestAnimationFrame(tick)
+},undefined,()=>hint.textContent='Model unavailable. Reload to try again.')
+
+const visitor=localStorage.visitor ||= crypto.randomUUID()
+let mode='',busy=false,revision=0,online=false
+function notify(message){
+  $('#status').hidden=!message
+  $('#status').textContent=message
+}
+async function sync(action){
+  if(busy)return false
+  const seq=++revision
+  busy=!!action
+  try{
+    const res=await fetch('/.netlify/functions/ideas',{
+      method:action?'POST':'GET',
+      headers:{'X-Visitor':visitor,'Content-Type':'application/json'},
+      body:action?JSON.stringify(action):undefined,signal:AbortSignal.timeout(12000)
+    })
+    const rows=await res.json()
+    if(seq!==revision)return false
+    if(!res.ok)throw Error(rows.error||'Please retry.')
+    if(!Array.isArray(rows))throw Error()
+    online=true
+    const changed=JSON.stringify(rows)!==JSON.stringify(ideas)
+    ideas=rows
+    $('#total').textContent=ideas.length
+    notify('')
+    if(changed || (mode==='list' && !ideas.length)){
+      pins()
+      if(mode==='list')list()
+      if(mode==='detail')updateThread()
+    }
+    return true
+  }catch(e){
+    if(seq===revision)notify(e.name==='Error'&&e.message?e.message:'Cannot reach shared ideas. Check your connection and retry.')
+    return false
+  }finally{if(seq===revision)busy=false}
+}
+function node(tag,text,root=section,cls=''){
+  const n=document.createElement(tag)
+  n.textContent=text
+  n.className=cls
+  root.append(n)
+  return n
+}
+function openPanel(next){
+  mode=next
+  keys.clear()
+  panel.hidden=false
+  section.replaceChildren()
+  panel.scrollTop=0
+  $('#back').style.visibility=mode==='list'?'hidden':'visible'
+}
+function closePanel(){
+  mode=''
+  panel.hidden=true
+  draft=null
+  selected=null
+  pins()
+}
+$('#close').onclick=closePanel
+$('#feed').onclick=$('#back').onclick=list
+function list(){
+  openPanel('list')
+  draft=null
+  pins()
+  node('h1','Community ideas')
+  node('p',!online?'Connecting to the community…':ideas.length?'Choose an idea to see it on the map.':'Be the first to suggest a change to High Street.')
+  node('button','＋ Add an idea',section,'on').onclick=()=>{
+    closePanel()
+    hint.textContent='Tap a building, object or street to place your idea'
+  }
+  for(const row of [...ideas].sort((a,b)=>b.score-a.score)){
+    const btn=node('button',row.title,section,'card')
+    node('small','▲ '+row.score+'  ·  '+row.replies.length+' comments  ·  '+row.name,btn)
+    btn.onclick=()=>{
+      reset()
+      target.set(...row.point)
+      distance=65
+      if(innerWidth>850)pan(-170,0)
+      else pan(0,-canvas.clientHeight*.32)
+      detail(row.id)
+    }
+  }
+}
+function formFor(type){
+  const form=node('form','')
+  function field(label,name,max,value=''){
+    const wrap=node('label',label,form)
+    const el=node(name==='text'?'textarea':'input','',wrap)
+    el.name=name
+    el.maxLength=max
+    el.value=value
+    el.required=name!=='name'
+    return el
+  }
+  if(type==='idea')field('Idea title','title',90).placeholder='What would you change?'
+  field(type==='idea'?'Describe your idea':'Add a comment','text',1200)
+  field('Display name (optional)','name',36,localStorage.nickname||'').placeholder='Neighbour'
+  node('small','Your message and display name will be public.',form)
+  node('p','',form)
+  const button=node('button',type==='idea'?'Post idea':'Post comment',form)
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    const input=Object.fromEntries(new FormData(form))
+    const prev=new Set(ideas.map(row=>row.id))
+    button.disabled=true
+    if(await sync({...input,type,id:selected,point:draft})){
+      localStorage.nickname=input.name
+      if(form.isConnected){
+        if(type==='idea'){
+          const row=ideas.find(i=>!prev.has(i.id)&&i.title===input.title.trim()&&i.text===input.text.trim())
+          if(row)detail(row.id)
+          else list()
+        }else form.elements.text.value=''
+      }
+    }
+    button.disabled=false
+  }
+}
+function compose(point){
+  openPanel('compose')
+  draft=point
+  selected=null
+  pins()
+  node('h1','New idea')
+  node('small','Pinned to your selected spot on the model.')
+  formFor('idea')
+}
+function detail(id){
+  openPanel('detail')
+  draft=null
+  selected=id
+  pins()
+  node('div','',section,'thread')
+  updateThread()
+  formFor('reply')
+}
+function updateThread(){
+  const row=ideas.find(i=>i.id===selected)
+  if(!row)return list()
+  const root=$('.thread')
+  root.replaceChildren()
+  const byline=r=>r.name+' · '+new Date(r.created).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})
+  node('h1',row.title,root)
+  node('small',byline(row),root)
+  node('p',row.text,root)
+  const actions=node('div','',root,'actions')
+  const vote=node('button','▲ '+row.score+(row.voted?' Voted':' Vote'),actions)
+  vote.setAttribute('aria-pressed',row.voted)
+  vote.onclick=async()=>{
+    vote.disabled=true
+    await sync({type:'vote',id:row.id,active:!row.voted})
+    vote.disabled=false
+  }
+  node('h3','Comments ('+row.replies.length+')',root)
+  for(const reply of row.replies){
+    const article=node('article','',root)
+    node('small',byline(reply),article)
+    node('p',reply.text,article)
+  }
+}
+sync()
+setInterval(()=>{if(!document.hidden)sync()},15000)
+window.addEventListener('focus',()=>sync())
