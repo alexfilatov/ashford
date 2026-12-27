@@ -1,4 +1,4 @@
-import {district,cx,cz,radius} from './district.js'
+import {district,cx,cz,radius,roofTiles} from './district.js'
 import * as T from 'three'
 import {avatar} from './avatar.js'
 import {paint} from './minimap.js'
@@ -400,6 +400,13 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
         float paved=smoothstep(.065,.13,diffuseColor.r-diffuseColor.g);
         diffuseColor.rgb=mix(diffuseColor.rgb,brick*1.32,paved*.96*(1.-smoothstep(10.,40.,length(vViewPosition))));
       `)
+    }
+  }
+  const tiled=town.getObjectByName('Roofs')?.material
+  if(!legacy&&tiled){
+    tiled.defines={...tiled.defines,USE_UV:''}
+    tiled.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+roofTiles)
     }
   }
   town.traverse(m=>{

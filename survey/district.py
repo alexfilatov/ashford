@@ -6,7 +6,8 @@ import numpy as np, pyproj, rasterio, shapely as sh
 from shapely.geometry import Point,LineString,Polygon,box
 from shapely.ops import linemerge
 from scipy.ndimage import gaussian_filter,median_filter,map_coordinates
-from scipy.spatial import Delaunay,cKDTree
+from multiprocessing import get_context
+import roofs
 
 src=Path('survey/input')
 out=Path('public/tiles')
@@ -102,7 +103,7 @@ for rel in root.findall('relation'):
   for m in rel.findall('member'):
    if m.get('role')=='outer':blocks.pop(m.get('ref'),None)
 
-tiles=defaultdict(list);buildings=[];ids=set()
+tiles=defaultdict(list);buildings=[];ids=set();jobs=[]
 for id,g in blocks.items():
  for poly in sh.get_parts(g.intersection(ring)):
   if poly.area<4:continue
@@ -121,19 +122,27 @@ for id,g in blocks.items():
   i=len(buildings)
   buildings.append([tile,round(y,2),rings])
   ids.add(id)
-  bucket=tiles[tile]
+  tiles[tile]
   if ok.sum()<10:continue
-  # Sample the surface more densely at the centre and retain courtyard holes.
-  step=3 if p.distance(centre)<500 else 5
-  edge=np.concatenate(rings)
-  interior=ok & ((x.astype(int)%step)==0) & ((z.astype(int)%step)==0)
-  pts=np.vstack([edge,np.column_stack([x[interior],z[interior]])])
-  if len(pts)<4:continue
-  neighbours=cKDTree(np.column_stack([x[ok],z[ok]])).query(pts,k=5)[1]
-  heights=np.median(top[ok][neighbours],axis=1).clip(y-5,y+7)
-  tri=Delaunay(pts).simplices
-  tri=tri[sh.contains_xy(poly,*pts[tri].mean(axis=1).T)]
-  bucket.append([i,np.round(heights,2).tolist(),pts[len(edge):].tolist(),tri.ravel().tolist()])
+  keep=ok & (np.abs(top-y)<25)
+  jobs.append((i,tile,poly,x[keep],z[keep],top[keep]))
+shapes=[g for g in blocks.values()]
+tree=sh.STRtree(shapes)
+work=[]
+for i,tile,poly,x,z,top in jobs:
+ # Eaves stay off the neighbours.
+ near=[shapes[k].difference(poly) for k in tree.query(poly.buffer(1))]
+ work.append((poly,x,z,top,sh.union_all(near)))
+def shape(job):
+ poly,x,z,top,near=job
+ faces=roofs.fit(poly,x,z,top,None,near)
+ rings=[xy(l)[:-1] for l in [poly.exterior,*poly.interiors]]
+ r=lambda a:[round(float(k),2) for k in a]
+ return ([r([k for p in ring for k in (p[0],p[0]*a+p[1]*b+c,p[1])]) for ring,(a,b,c) in faces],
+  [[[round(s,3),round(h,2),round(t,3),round(H,2)] for s,h,t,H in roofs.wall(faces,p,q) if round(s,3)<round(t,3)] for ring in rings for p,q in zip(ring,ring[1:]+ring[:1])],
+  [r([p[0],h,p[1],q[0],H,q[1],low]) for p,h,q,H,low in roofs.steps(faces,poly)])
+with get_context('fork').Pool() as pool:
+ for (i,tile,*_),row in zip(jobs,pool.map(shape,work,chunksize=8)):tiles[tile].append([i,*row])
 for key,rows in tiles.items():write(key,rows)
 print('buildings',len(ids),'pieces',len(buildings),'places',len(names),'trees',len(trees),'objects',len(objects),'tiles',len(tiles))
 print([s for s in names if 'International' in s or 'Victoria Park' in s][:12])

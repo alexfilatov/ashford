@@ -5,9 +5,10 @@ from PIL import Image,ImageDraw,ImageFont,ImageColor
 from shapely.geometry import Point,Polygon,LineString
 import shapely as sh
 from scipy.ndimage import map_coordinates,median_filter
-from scipy.spatial import Delaunay,cKDTree,ConvexHull
+from scipy.spatial import ConvexHull
 from collections import defaultdict
 from photos import panels,skyline,MARGIN
+import roofs
 FONTS=os.environ.get('FONTS','/usr/share/fonts/truetype/dejavu')
 leaves=random.Random(12)
 random.seed(33)
@@ -116,6 +117,15 @@ def face(group,points,uv):
 def solid(c,*pts):
  uv=tuple(color(c))
  face('Detail',pts,[uv]*len(pts))
+def roof(ring,plane,base):
+ # Texture coordinates run along the eaves and up the slope, in metres. Flat roofs use v below -500.
+ a,b,c=plane;g=math.hypot(a,b)
+ flat=g<.05
+ col=color('74767a') if flat else base
+ def uv(x,z):return (x,z-5000) if flat else ((x*b-z*a)/g,1000+(x*a+z*b)/g*math.sqrt(1+g*g))
+ for tri in sh.get_parts(sh.constrained_delaunay_triangles(Polygon(ring))):
+  pts=sh.geometry.polygon.orient(tri).exterior.coords[:3][::-1]
+  face('Roofs',[(x,a*x+b*z+c,z) for x,z in pts],[(*col,*uv(x,z)) for x,z in pts])
 def tube(c,x,y,z,r,h,R=None,n=12):
  if R is None:R=r
  def ring(y,r):return [(x+r*cos(a*2*pi/n),y,z+r*sin(a*2*pi/n)) for a in range(n)]
@@ -171,22 +181,7 @@ for i,(id,outline) in enumerate(buildings):
  if len(samples)<2:
   samples=np.array([poly.representative_point().coords[0]])
   hs=np.array([6.])
- # The County's low passageway at the east return is not the main cornice.
- # Use the median of the central facade strip for the continuous parapet.
- if id=='444573122':
-  front=LineString(outline[1:3])
-  strip=sh.distance(sh.points(samples),front)<4
-  cornice=np.median(hs[strip & (hs>7)])
-  assert np.isfinite(cornice)
-  print('County parapet',cornice)
-  hs[strip]=cornice
- kd=cKDTree(samples)
- def roof(x,z):
-  _,ix=kd.query([x,z],k=min(len(samples),5))
-  return ground(x,z)+float(np.median(hs[ix]))
- # Photographed walls set the eaves. Neighbouring walls and the roof meet them there.
- rims={}
- def rim(x,z):return rims.get((round(x,3),round(z,3))) or roof(x,z)
+ # Photographed walls set the eaves, so they join the fit as heavily weighted heights.
  def profile(j,span):
   # Points along a photographed wall as (edge fraction, height, u, v), start to end.
   a,b=outline[j],outline[(j+1)%len(outline)]
@@ -201,16 +196,25 @@ for i,(id,outline) in enumerate(buildings):
    f=1-(start+(stop-start)*(u-u0)/(u1-u0))/length
    points.append((f,base+wall['height']*(1-v),float(u),v))
   return points
- for j,a in enumerate(outline):
-  b=outline[(j+1)%len(outline)]
-  for span in photos.get((id,j),[]):
-   for f,y,_,_ in profile(j,span):rims[round(a[0]+(b[0]-a[0])*f,3),round(a[1]+(b[1]-a[1])*f,3)]=y
- border=[]
+ known=[(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,y) for j,a in enumerate(outline) for b in [outline[(j+1)%len(outline)]]
+  for span in photos.get((id,j),[]) for f,y,_,_ in profile(j,span)]
+ tops=hs+np.array([ground(*p) for p in samples])
+ if known:
+  extra=np.array(known)
+  samples=np.vstack([samples,extra[:,:2]]);tops=np.append(tops,extra[:,2])
+ # Eaves stay off the neighbours and behind photographed walls.
+ blocked=[Polygon(c) for k,(_,c) in enumerate(buildings) if k!=i and poly.distance(Polygon(c))<1]
+ blocked+=[LineString([a,outline[(j+1)%len(outline)]]).buffer(.6,cap_style='square').difference(poly) for j,a in enumerate(outline) if (id,j) in photos]
+ cover=roofs.fit(poly,*samples.T,tops,np.append(np.ones(len(hs)),np.full(len(known),4)),sh.union_all(blocked))
  for j,a in enumerate(outline):
   b=outline[(j+1)%len(outline)]
   length=math.dist(a,b)
   dx,dz=b[0]-a[0],b[1]-a[1]
   def at(t):return a[0]+dx*t,a[1]+dz*t
+  rim=roofs.wall(cover,a,b) or [(0,ground(*a)+5,1,ground(*b)+5)]
+  def top_at(t):
+   s,h,e,H=min(rim,key=lambda r:max(r[0]-t,t-r[2]))
+   return h+(H-h)*min(1,max(0,(t-s)/(e-s)))
   labels=sorted(fronts[i,j])
   if labels:
    splits=[0]+[(t[0]+u[0])/2 for t,u in zip(labels,labels[1:])]+[1]
@@ -237,29 +241,37 @@ for i,(id,outline) in enumerate(buildings):
     top=min(0,min(v for _,v in skyline(span[3]))-(MARGIN if 'skyline' in span[3] else 0))
     for (s,y,u,v),(t,Y,U,V) in zip(points,points[1:]):
      (x,z),(X,Z)=at(s),at(t)
-     border.append((s,x,z))
+     # The roof may stand above the photograph where the survey and the picture disagree.
+     over=[max(y,top_at(s+(t-s)*.02)),max(Y,top_at(t-(t-s)*.02))]
+     if max(over[0]-y,over[1]-Y)>.03:solid('8b7362',(x,y,z),(x,over[0],z),(X,over[1],Z),(X,Y,Z))
      # Rows keep the picture straight where the pavement slopes.
      low,end=ground(x,z)-.065,ground(X,Z)-.065
      for k in range(4):
       quad=[(x,z,low,y,u,v,(k+1)/4),(x,z,low,y,u,v,k/4),(X,Z,end,Y,U,V,k/4),(X,Z,end,Y,U,V,(k+1)/4)]
       face('Photo'+span[2],[(a,h+(b-h)*q,c) for a,c,b,h,_,_,q in quad],
            [(.002+.996*m,(n+(1-n)*q-top)/(1-top)) for *_,m,n,q in quad])
+  # Start a new piece of wall where the roof line jumps.
+  jumps=[p[2] for p,q in zip(rim,rim[1:]) if abs(p[3]-q[1])>1.2]
+  parts=[]
   for l,r,name in sections:
+   ends=[l,*(f for f in jumps if l+.6/length<f<r-.6/length),r]
+   longest=max(range(len(ends)-1),key=lambda k:ends[k+1]-ends[k])
+   parts+=[(s,t,name if k==longest or name.startswith('@') else '') for k,(s,t) in enumerate(zip(ends,ends[1:]))]
+  for l,r,name in parts:
    if id=='4533731' and not name:name='@kings'
    mid=at((l+r)/2)
-   height=roof(*mid)-ground(*mid)
+   line=[l,*(f for p in rim for f in (p[0]+1e-6,p[2]-1e-6) if l<f<r),r]
+   top=min(top_at(f) for f in line)-.03
+   height=top-ground(*mid)
    index=facade(name,max(1,min(5,round(height/3.3))),(r-l)*length<3.6)
    col,row=index%16,index//16
    def uv(t,v):return ((col+.006+.988*(r-t)/(r-l))/16,(row+.006+.988*v)/16)
    cuts=np.linspace(l,r,max(1,ceil((r-l)*length/2))+1)
    baseY=ground(*mid)
-   top=min(roof(*at(f)) for f in cuts)-.03
    bottom=baseY-.42
    divider=baseY+min(3.35,(top-baseY)*.58)
    for s,t in zip(cuts,cuts[1:]):
     x,z=at(s);X,Z=at(t)
-    h,H=max(top,rim(x,z)),max(top,rim(X,Z))
-    border.append((s,x,z))
     def panel(lo,hi,v1,v2):
      face('Facades',[(x,lo,z),(x,hi,z),(X,hi,Z),(X,lo,Z)],[uv(s,v1),uv(s,v2),uv(t,v2),uv(t,v1)])
     if name and not name.startswith('@') and not church:
@@ -287,18 +299,15 @@ for i,(id,outline) in enumerate(buildings):
       for f in [.015,.41,.59,.985]:
        u,v=at(l+(r-l)*f)
        tube('43413a',u+.018*ox,baseY-.17,v+.018*oz,.064,divider-baseY-.79,n=6)
-    solid('927763' if not church else '968b74',(x,top,z),(x,h,z),(X,H,Z),(X,top,Z))
- if len(border)<3:continue
- pts=np.array([p[1:] for p in border]+samples[::2].tolist())
- tri=Delaunay(pts).simplices
- tri=tri[sh.contains_xy(poly,*pts[tri].mean(axis=1).T)]
- idx=kd.query(pts,k=min(len(samples),5))[1]
- h=np.atleast_2d(hs[idx]).reshape(len(pts),-1)
- yy=np.median(h,axis=1)+map_coordinates(terrain,[184.5+pts[:,1],379.5+pts[:,0]],order=1)
- for k,(x,z) in enumerate(pts[:len(border)]):yy[k]=rims.get((round(x,3),round(z,3)),yy[k])
- base='605c55' if church else ('918d82' if poly.area>1100 else random.choice(['695750','6e6963','524e4d','805849','615c58','68524a']))
- ids=[vertex('Roofs',(x,y,z),tuple((color(base)*factor).astype(int))) for (x,z),y,factor in zip(pts,yy,rng.uniform(.94,1.05,len(pts)))]
- groups['Roofs'][1].extend(np.array(ids)[tri[:,::-1]].ravel().tolist())
+   for s,t in zip(line,line[1:]):
+    (x,z),(X,Z)=at(s),at(t)
+    h,H=max(top,top_at(s)),max(top,top_at(t))
+    if max(h,H)>top+.03:solid('927763' if not church else '968b74',(x,top,z),(x,h,z),(X,H,Z),(X,top,Z))
+ base=color('605c55' if church else random.choice(['695750','6e6963','5b5755','805849','665f5a','74564c']))
+ for ring,plane in cover:
+  roof(ring,plane,base)
+ for p,h,q,H,low in roofs.steps(cover,poly):
+  solid('968b74' if church else '8b7362',(p[0],low,p[1]),(p[0],h,p[1]),(q[0],H,q[1]),(q[0],low,q[1]))
 # Central tower from the DSM plateau and the footprint of the octagonal bandstand.
 x,z=-4.7,61.6
 y=ground(x,z)
@@ -407,7 +416,8 @@ for name,(table,indices) in groups.items():
   mat['baseColorTexture']=dict(index=tex)
   attrs['TEXCOORD_0']=attr(arr[:,3:],'VEC2',5126)
  else:
-  rgb=np.round((arr[:,3:]/255)**2.2*255).astype('uint8')
+  if name=='Roofs':attrs['TEXCOORD_0']=attr(arr[:,6:],'VEC2',5126)
+  rgb=np.round((arr[:,3:6]/255)**2.2*255).astype('uint8')
   rgba=np.column_stack([rgb,np.full(len(rgb),255,dtype='uint8')])
   attrs['COLOR_0']=attr(rgba,'VEC4',5121,normalized=True)
  doc['materials'].append(dict(name=name,pbrMetallicRoughness=mat,doubleSided=True))

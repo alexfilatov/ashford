@@ -41,7 +41,7 @@ test('mapped locations have metre bounds and their own discussion history',async
   assert.deepEqual((await (await call('bng1')).json()).map(i=>i.point),[[-1085.25,0,-17.96],[500,0,0],[171,-1,21]])
 })
 
-test('district tiles reference valid footprints and roof vertices',async()=>{
+test('district tiles reference valid footprints, roof faces and walls',async()=>{
   const {readFile}=await import('node:fs/promises')
   const load=async id=>JSON.parse(await readFile(new URL('../public/tiles/'+id+'.json',import.meta.url)))
   const {buildings,terrain,satellite,names}=await load('district')
@@ -51,13 +51,17 @@ test('district tiles reference valid footprints and roof vertices',async()=>{
   const tiles=new Set(buildings.map(([id])=>id))
   assert.equal(tiles.size,16)
   for(const id of tiles){
-    for(const [index,heights,interior,triangles] of await load(id)){
+    for(const [index,faces,walls,steps] of await load(id)){
       const [owner,,rings]=buildings[index]
       assert.equal(owner,id)
-      assert.equal(heights.length,rings.flat().length+interior.length)
-      assert.equal(triangles.length%3,0)
-      assert.ok(triangles.every(k=>Number.isInteger(k)&&k>=0&&k<heights.length))
-      assert.ok(heights.every(Number.isFinite))
+      assert.ok(faces.length)
+      assert.ok(faces.every(f=>f.length>=9&&f.length%3===0&&f.every(Number.isFinite)))
+      assert.equal(walls.length,rings.flat().length)
+      for(const pieces of walls)for(const [k,[from,low,to,high]] of pieces.entries()){
+        assert.ok([low,high].every(Number.isFinite)&&from<to&&from>=0&&to<=1)
+        if(k)assert.ok(from>=pieces[k-1][2]-.001)
+      }
+      assert.ok(steps.every(s=>s.length===7&&s.every(Number.isFinite)))
     }
   }
 })

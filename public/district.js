@@ -104,6 +104,29 @@ function terrainMesh(data,floor){
   return m
 }
 
+// Overlapping courses on sloping roofs. Coordinates are metres along the eaves and up the slope.
+export const roofTiles=`
+  float roofMetres=length(vViewPosition);
+  if(vUv.y>=500.){
+    vec2 tile=vUv/vec2(.24,.17);
+    float course=floor(tile.y);
+    tile.x+=.5*mod(course,2.);
+    float grain=fract(sin(dot(floor(tile),vec2(12.99,78.23)))*4375.85);
+    vec2 inside=fract(tile);
+    float close=1.-smoothstep(14.,48.,roofMetres);
+    float edge=max(step(.84,inside.y),step(.95,inside.x)*.6);
+    diffuseColor.rgb*=1.+close*((grain-.5)*.26-edge*.34);
+    // Weathered bands stay visible after single tiles blur together.
+    float band=fract(sin(floor(vUv.y/.68)*91.7+floor(vUv.x/2.9)*37.3)*951.13);
+    diffuseColor.rgb*=1.+(band-.5)*.1*(1.-smoothstep(80.,260.,roofMetres));
+  }else if(vUv.y<-500.){
+    // Strips of felt on flat roofs.
+    float strip=floor(vUv.x/1.1),shade=fract(sin(strip*57.3+floor(vUv.y/7.)*13.1)*951.13);
+    float seam=step(.95,fract(vUv.x/1.1))*(1.-smoothstep(25.,90.,roofMetres));
+    diffuseColor.rgb*=1.+(shade-.5)*.12*(1.-smoothstep(90.,300.,roofMetres))-seam*.22;
+  }
+`
+
 // Repeating bays fade out at aerial distances. Only vertical faces use UVs.
 function wallMaterial(){
   const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
@@ -111,8 +134,9 @@ function wallMaterial(){
   mat.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
+      ${roofTiles}
       float metres=length(vViewPosition);
-      if(vUv.y>=0. && metres<500.){
+      if(vUv.y>=0. && vUv.y<500. && metres<500.){
         vec2 bay=fract(vUv);
         vec2 d=abs(bay-vec2(.5,.55));
         float detail=1.-smoothstep(140.,500.,metres);
@@ -141,28 +165,50 @@ function batch(data,ids,details,floor,material){
     colors.push(c.r,c.g,c.b)
     uv.push(u,v)
   }
+  const flat=new T.Color('#74767a')
   for(const i of ids){
     const [,y,rings]=data.buildings[i]
-    const detail=details?.get(i)
-    const pts=rings.flat()
-    const top=pts.concat(detail?.[2]||[]).map(([x,z],k)=>[x,Math.max(floor(x,z)+1.8,detail?.[1][k]??y),z])
-    const base=pts.map(([x,z])=>[x,floor(x,z)-.55,z])
-    const wall=palette[i%palette.length],roof=slates[i%slates.length]
-    let offset=0
-    for(const ring of rings){
-      for(let k=0;k<ring.length;k++){
-        const a=offset+k,b=offset+(k+1)%ring.length
-        const w=Math.max(1,Math.round(Math.hypot(base[a][0]-base[b][0],base[a][2]-base[b][2])/2.7))
-        const h=Math.max(1,Math.round((y-base[a][1])/3.4))
-        put(base[a],wall,0,0);put(top[a],wall,0,h);put(top[b],wall,w,h)
-        put(top[b],wall,w,h);put(base[b],wall,w,0);put(base[a],wall,0,0)
-      }
-      offset+=ring.length
+    const [,faces,walls,steps]=details?.get(i)||[]
+    const wall=palette[i%palette.length],slate=slates[i%slates.length]
+    const quad=(a,b,h,H,low,Low,uv)=>{
+      const p=[[a[0],low,a[1]],[a[0],h,a[1]],[b[0],H,b[1]],[b[0],Low,b[1]]]
+      for(const k of [0,1,2,2,3,0])put(p[k],wall,...(uv?.[k]||[]))
     }
-    const indices=detail?.[3]??T.ShapeUtils.triangulateShape(
-      rings[0].map(p=>new T.Vector2(...p)),rings.slice(1).map(r=>r.map(p=>new T.Vector2(...p)))
-    ).flat()
-    for(const k of indices)put(top[k],roof)
+    let edge=0
+    for(const ring of rings)for(let k=0;k<ring.length;k++){
+      const a=ring[k],b=ring[(k+1)%ring.length],pieces=walls?.[edge++]
+      const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
+      for(const [s,h,t,H] of pieces?.length?pieces:[[0,y,1,y]]){
+        const p=at(s),q=at(t),low=floor(...p)-.55,Low=floor(...q)-.55
+        const eaves=Math.max(Math.min(h,H),low+2.35)
+        const w=Math.max(1,Math.round(Math.hypot(p[0]-q[0],p[1]-q[1])/2.7))
+        const rows=Math.max(1,Math.round((eaves-low)/3.4))
+        quad(p,q,eaves,eaves,low,Low,[[0,0],[0,rows],[w,rows],[w,0]])
+        // Gable ends rise above the windows.
+        if(Math.max(h,H)>eaves+.02)quad(p,q,Math.max(h,eaves),Math.max(H,eaves),eaves,eaves)
+      }
+    }
+    for(const [a,h,b,c,H,d,low] of steps||[])quad([a,b],[c,d],h,H,low,low)
+    if(!faces){
+      const top=rings.flat().map(([x,z])=>[x,Math.max(floor(x,z)+1.8,y),z])
+      const indices=T.ShapeUtils.triangulateShape(rings[0].map(p=>new T.Vector2(...p)),rings.slice(1).map(r=>r.map(p=>new T.Vector2(...p)))).flat()
+      for(const k of indices)put(top[k],slate)
+      continue
+    }
+    for(const f of faces){
+      const p=[]
+      for(let k=0;k<f.length;k+=3)p.push(new T.Vector3(f[k],f[k+1],f[k+2]))
+      const n=new T.Vector3()
+      p.forEach((v,k)=>{const w=p[(k+1)%p.length];n.x+=(v.y-w.y)*(v.z+w.z);n.y+=(v.z-w.z)*(v.x+w.x);n.z+=(v.x-w.x)*(v.y+w.y)})
+      n.normalize()
+      if(n.y<0)n.negate()
+      const g=Math.hypot(n.x,n.z),sloped=g>.05
+      for(const k of T.ShapeUtils.triangulateShape(p.map(v=>new T.Vector2(v.x,v.z)),[]).flat()){
+        const {x,y:h,z}=p[k]
+        // Uphill is opposite to the way the surface normal leans.
+        put([x,h,z],sloped?slate:flat,...(sloped?[(z*n.x-x*n.z)/g,1000-(x*n.x+z*n.z)/g/n.y]:[x,z-5000]))
+      }
+    }
   }
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
