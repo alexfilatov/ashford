@@ -103,7 +103,7 @@ for i in range(62):
  x=u(-96,96);y=u(12,30)
  if abs(x-X)<6:continue
  shape(ink,x,y,0,.2,.75);shape(choice([brick,ink,gold,sl,iv]),x,y,.7,.31,.72,.23);shape('d49971',x,y,1.43,.2,.35,.15)
-out='public/ashford.'
+out='public/legacy.'
 linear=[round(255*(i/255)**2.2) for i in range(256)]
 for i in range(24,len(data),28):
  for k in range(i,i+3):data[k]=linear[data[k]]

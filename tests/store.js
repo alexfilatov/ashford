@@ -1,12 +1,12 @@
 export function memory(){
-  let data,etag=0
+  const records=new Map()
   return {
-    async get(){return structuredClone(data)},
-    async getWithMetadata(){return data?{data:structuredClone(data),etag}:null},
+    async get(key){return structuredClone(records.get(key)?.data)},
+    async getWithMetadata(key){return structuredClone(records.get(key))},
     async setJSON(key,value,opts){
-      if(opts.onlyIfNew?!!data:opts.onlyIfMatch!==etag)return {modified:false}
-      etag++
-      data=structuredClone(value)
+      const old=records.get(key)
+      if(opts.onlyIfNew?!!old:opts.onlyIfMatch!==old?.etag)return {modified:false}
+      records.set(key,{etag:(old?.etag||0)+1,data:structuredClone(value)})
       return {modified:true}
     }
   }

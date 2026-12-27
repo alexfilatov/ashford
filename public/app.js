@@ -2,16 +2,19 @@ import * as T from 'three'
 import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
+const legacy=new URLSearchParams(location.search).has('legacy')
+const limits=legacy?[100,56]:[212,108]
+const dataset=legacy?null:await fetch('/places.json').then(r=>r.json())
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.08,1200)
 const sun=new T.DirectionalLight(0xffefd5,2.2)
-sun.position.set(-78,140,62)
+sun.position.set(-135,280,165)
 sun.castShadow=true
-Object.assign(sun.shadow.camera,{left:-135,right:135,top:105,bottom:-105,near:1,far:380})
-sun.shadow.mapSize.set(2048,2048)
+Object.assign(sun.shadow.camera,{left:-245,right:245,top:215,bottom:-215,near:1,far:720})
+sun.shadow.mapSize.set(3072,3072)
 sun.shadow.normalBias=.085
 sun.shadow.bias=-.00025
 scene.add(sun,new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85))
@@ -36,6 +39,15 @@ function reset(walk=false){
   eye.set(-51,1.75,-21)
   target.set(0,4,0)
   distance=Math.max(180,254/camera.aspect)+28
+  if(!legacy){
+    yaw=walk?-1.86:2.94
+    pitch=walk?-.055:.93
+    eye.set(-101,0,-23)
+    eye.y=floor(eye.x,eye.z)+1.68
+    target.set(-21,4,-4)
+    distance=Math.max(216,352/camera.aspect)
+    camera.fov=walk?68:48
+  }
   camera.far=Math.max(1200,distance*2)
   camera.updateProjectionMatrix()
   hint.textContent=walk?'Drag to look · WASD or arrows to walk · Tap to add an idea':'Drag to rotate · Pinch or scroll to zoom · Tap a place to add an idea'
@@ -89,14 +101,14 @@ function pick(e){
 }
 function zoom(f){
   if(walking)return
-  distance=T.MathUtils.clamp(distance*f,7,Math.max(430,300/camera.aspect))
+  distance=T.MathUtils.clamp(distance*f,7,Math.max(560,495/camera.aspect))
   render()
 }
 function pan(dx,dy){
   const scale=distance*.9/canvas.clientHeight
   target.x-=scale*(Math.cos(yaw)*dx+Math.sin(yaw)*dy)
   target.z+=scale*(Math.sin(yaw)*dx-Math.cos(yaw)*dy)
-  target.clamp(new T.Vector3(-100,0,-56),new T.Vector3(100,32,56))
+  target.clamp(new T.Vector3(-limits[0],-15,-limits[1]),new T.Vector3(limits[0],50,limits[1]))
 }
 let moved=false,origin
 const gap=()=>{const [a,b]=fingers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1}
@@ -152,11 +164,20 @@ for(const btn of document.querySelectorAll('[data-key]')){
 }
 // Sample vertical surfaces at waist height once to avoid raycasting every frame.
 const walls=new Set()
-const key=(x,z)=>Math.round(x*4)*1000+Math.round(z*4)
+const elevation=new Float32Array(213*109)
+function floor(x,z){
+  if(legacy)return 0
+  const u=T.MathUtils.clamp((x+212)/2,0,211.999)
+  const v=T.MathUtils.clamp((z+108)/2,0,107.999)
+  const i=Math.floor(u)+213*Math.floor(v),a=u%1,b=v%1
+  return (1-b)*((1-a)*elevation[i]+a*elevation[i+1])+b*((1-a)*elevation[i+213]+a*elevation[i+214])
+}
+const key=(x,z)=>Math.round(x*4)*2000+Math.round(z*4)
 function collisions(mesh){
   const g=mesh.geometry,p=g.attributes.position
   for(let i=0;i<(g.index?.count??p.count);i+=3){
     const pts=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(p,g.index?g.index.getX(i+k):i+k).applyMatrix4(mesh.matrixWorld))
+    if(!legacy)for(const v of pts)v.y-=floor(v.x,v.z)
     const cut=[]
     pts.forEach((a,k)=>{
       const b=pts[(k+1)%3]
@@ -172,7 +193,7 @@ function collisions(mesh){
   }
 }
 function free(x,z){
-  if(Math.abs(x)>99||Math.abs(z)>55)return false
+  if(Math.abs(x)>limits[0]-1||Math.abs(z)>limits[1]-1)return false
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(walls.has(key(x+i*.25,z+j*.25)))return false
   return true
 }
@@ -186,15 +207,35 @@ function tick(now){
   d.normalize().applyAxisAngle(new T.Vector3(0,1,0),yaw).multiplyScalar(dt*4)
   if(free(eye.x+d.x,eye.z))eye.x+=d.x
   if(free(eye.x,eye.z+d.z))eye.z+=d.z
-  eye.y=Math.hypot(eye.x+33,eye.z+21)<5?2.5:1.75
+  eye.y=legacy?(Math.hypot(eye.x+33,eye.z+21)<5?2.5:1.75):
+    floor(eye.x,eye.z)+1.68+(Math.hypot(eye.x+85.25,eye.z+17.96)<3.45?.5:0)
   render()
 }
 resize()
-new GLTFLoader().load('/ashford.glb',model=>{
+new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
   town=model.scene
   town.updateMatrixWorld(true)
+  if(!legacy){
+    const mesh=town.getObjectByName('Ground')
+    const p=mesh.geometry.attributes.position
+    for(let i=0;i<p.count;i++)elevation[(p.getX(i)+212)/2+213*(p.getZ(i)+108)/2]=p.getY(i)
+    mesh.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+    town.getObjectByName('Facades').material.map.anisotropy=4
+    mesh.material.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>', `
+        #include <map_fragment>
+        vec2 meters = vMapUv * vec2(424.,216.);
+        vec2 slab = vec2(meters.x*.98+meters.y*.2,meters.y*.98-meters.x*.2)/vec2(.6,.4);
+        slab.x+=.5*mod(floor(slab.y),2.);
+        vec2 edge=abs(fract(slab)-.5);
+        float joint=smoothstep(.475,.5,max(edge.x,edge.y));
+        float tint=fract(sin(dot(floor(slab),vec2(34.23,56.447)))*4171.);
+        diffuseColor.rgb*=1.+(.10*(tint-.5)-.33*joint)*(1.-smoothstep(8.,38.,length(vViewPosition)));
+      `)
+    }
+  }
   town.traverse(m=>{
-    if(m.isMesh){m.castShadow=m.receiveShadow=true;collisions(m)}
+    if(m.isMesh){m.receiveShadow=true;m.castShadow=m.name!=='Ground';if(legacy||['Detail','Facades'].includes(m.name))collisions(m)}
   })
   scene.add(town)
   reset(walking)
@@ -202,6 +243,47 @@ new GLTFLoader().load('/ashford.glb',model=>{
   requestAnimationFrame(tick)
 },undefined,()=>hint.textContent='Model unavailable. Reload to try again.')
 
+function locationText([x,_,z]){
+  const near=dataset.places.map(p=>[Math.hypot(x-p.point[0],z-p.point[1]),p]).sort((a,b)=>a[0]-b[0])[0]
+  return near[0]<15?'Near '+near[1].name:'Grid E '+Math.round(601030+x)+' N '+Math.round(142805-z)
+}
+const views={
+  'Bandstand':[-101,-23,-85.25,-17.96],
+  'Kings Parade':[-73,-21,-52,-12],
+  'The George':[-55,-15,-53,-26],
+  'Middle Row':[-25,2,-8,6],
+  'St Mary’s':[-26,39,-9,60],
+  'Boots':[-7,-8,-7,-18],
+  'Fountain':[75,19,82,12.65],
+  'Valerie’s':[103,23,105.4,29.7],
+  'Lower High Street':[176,22,130,24]
+}
+if(legacy){
+  $('#places').hidden=true
+  $('#version').textContent='Return to mapped High Street'
+  $('#version').href='/'
+}else{
+  const select=$('select')
+  for(const label of Object.keys(views))select.add(new Option(label,label))
+  select.onchange=()=>{
+    if(!town||!select.value)return
+    const [x,z,X,Z]=views[select.value]
+    closePanel()
+    reset(true)
+    eye.set(x,floor(x,z)+1.68,z)
+    yaw=Math.atan2(x-X,z-Z)
+    pitch=select.value==='St Mary’s'?-.48:-.22
+    render()
+    select.value=''
+  }
+  $('#street').onclick=()=>{
+    const [a,b,c]=dataset.ref
+    const {x,z}=walking?eye:target
+    const [lon,lat]=a.map((v,i)=>(v+x*(b[i]-v)/200+z*(c[i]-v)/100).toFixed(7))
+    const heading=((360-yaw*180/Math.PI)%360).toFixed(1)
+    $('#street').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+lat+','+lon+'&heading='+heading+'&pitch='+(walking?-pitch*180/Math.PI:0)
+  }
+}
 const visitor=localStorage.visitor ||= crypto.randomUUID()
 let mode='',busy=false,revision=0,online=false
 function notify(message){
@@ -213,7 +295,7 @@ async function sync(action){
   const seq=++revision
   busy=!!action
   try{
-    const res=await fetch('/.netlify/functions/ideas',{
+    const res=await fetch('/.netlify/functions/ideas'+(legacy?'':'?model=bng1'),{
       method:action?'POST':'GET',
       headers:{'X-Visitor':visitor,'Content-Type':'application/json'},
       body:action?JSON.stringify(action):undefined,signal:AbortSignal.timeout(12000)
@@ -278,7 +360,7 @@ function list(){
     btn.onclick=()=>{
       reset()
       target.set(...row.point)
-      distance=65
+      distance=legacy?65:54
       if(innerWidth>850)pan(-170,0)
       else pan(0,-canvas.clientHeight*.32)
       detail(row.id)
@@ -326,7 +408,7 @@ function compose(point){
   selected=null
   pins()
   node('h1','New idea')
-  node('small','Pinned to your selected spot on the model.')
+  node('small',legacy?'Original model':locationText(point))
   formFor('idea')
 }
 function detail(id){
@@ -345,6 +427,7 @@ function updateThread(){
   root.replaceChildren()
   const byline=r=>r.name+' · '+new Date(r.created).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})
   node('h1',row.title,root)
+  if(!legacy)node('small',locationText(row.point)+' · ',root)
   node('small',byline(row),root)
   node('p',row.text,root)
   const actions=node('div','',root,'actions')

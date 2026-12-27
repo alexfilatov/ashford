@@ -2,3 +2,4 @@ node_modules/
 .netlify/
 public/vendor/
 .env*
+survey/input/

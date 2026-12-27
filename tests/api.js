@@ -24,3 +24,16 @@ test('shared map, concurrent votes, replies and input checks',async()=>{
   assert.equal(after.score,1)
   assert.equal(after.replies[0].text,'Good plan')
 })
+
+test('mapped locations have metre bounds and their own discussion history',async()=>{
+  const store=memory()
+  const call=(model,point)=>handle(new Request('https://localhost/?model='+model,{
+    headers:{'content-type':'application/json','x-visitor':'a'.repeat(36)},
+    method:point?'POST':'GET',body:point?JSON.stringify({type:'idea',title:'Shade',text:'Trees',point}):undefined
+  }),store)
+  assert.equal((await call('bng1',[171,-1,21])).status,200)
+  assert.equal((await call('bng1',[500,0,0])).status,400)
+  assert.deepEqual(await (await call('town')).json(),[])
+  assert.equal((await call('town',[1,2,3])).status,200)
+  assert.deepEqual((await (await call('bng1')).json()).map(i=>i.point),[[171,-1,21]])
+})

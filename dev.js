@@ -14,7 +14,7 @@ createServer(async(req,res)=>{
       return res.end(await response.text())
     }
     const file=url.pathname==='/'?'/index.html':url.pathname
-    const type={js:'text/javascript',css:'text/css',html:'text/html',glb:'model/gltf-binary'}[file.split('.').pop()]
+    const type={json:'application/json',js:'text/javascript',css:'text/css',html:'text/html',glb:'model/gltf-binary'}[file.split('.').pop()]
     if(!type)throw Error()
     res.setHeader('Content-Type',type)
     res.end(await readFile('public'+file))

@@ -12,10 +12,14 @@ function view(rows,user){
 }
 
 export async function handle(req,store){
+  const mapped=new URL(req.url).searchParams.get('model')==='bng1'
+  const key=mapped?'bng1':'town'
+  const min=mapped?[-213,-18,-109]:[-100,-3,-56]
+  const max=mapped?[213,55,109]:[100,32,56]
   const client=req.headers.get('x-visitor')
   if(!/^[\da-f-]{36}$/i.test(client||''))return fail('Missing browser identity')
   const user=createHash('sha256').update(client).digest('hex')
-  if(req.method==='GET')return respond(view(await store.get('town',{type:'json'})||[],user))
+  if(req.method==='GET')return respond(view(await store.get(key,{type:'json'})||[],user))
   if(req.method!=='POST')return fail('Method unavailable',405)
   if(!req.headers.get('content-type')?.startsWith('application/json'))return fail('JSON required')
   const raw=await req.text()
@@ -30,11 +34,11 @@ export async function handle(req,store){
   const created=Date.now()
   const item={id:randomUUID(),name,text,created}
   for(let i=0;i<6;i++){
-    const current=await store.getWithMetadata('town',{type:'json'})
+    const current=await store.getWithMetadata(key,{type:'json'})
     const rows=current?.data||[]
     if(type==='idea'){
       if(!title||!text||!Array.isArray(point)||point.length!==3||
-        !point.every((v,k)=>Number.isFinite(v)&&v>=[-100,-3,-56][k]&&v<=[100,32,56][k]))
+        !point.every((v,k)=>Number.isFinite(v)&&v>=min[k]&&v<=max[k]))
         return fail('Choose a place and add a title and description.')
       rows.unshift({...item,title,point,votes:[],replies:[]})
     }else{
@@ -49,7 +53,7 @@ export async function handle(req,store){
         if(active)idea.votes.push(user)
       }
     }
-    const result=await store.setJSON('town',rows,current?{onlyIfMatch:current.etag}:{onlyIfNew:true})
+    const result=await store.setJSON(key,rows,current?{onlyIfMatch:current.etag}:{onlyIfNew:true})
     if(result.modified)return respond(view(rows,user))
   }
   return fail('Someone else just posted. Please try again.',409)
