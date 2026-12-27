@@ -1,5 +1,7 @@
 import {district,cx,cz,radius} from './district.js'
 import * as T from 'three'
+import {avatar} from './avatar.js'
+import {paint} from './minimap.js'
 import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
@@ -23,6 +25,11 @@ scene.add(sun,new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85))
 const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
 let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null
 const keys=new Set(),fingers=new Map()
+// Third-person walker. boom is the chosen camera distance and reach the one that fits between walls.
+const person=avatar(),stick={x:0,y:0},touch=matchMedia('(pointer:coarse)')
+person.root.visible=false
+scene.add(person.root)
+let boom=legacy?0:4.2,reach=boom,facing=0,stride=0,pace=0,air=0,rise=0,easing=false
 function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight
   renderer.setSize(w,h,false)
@@ -33,8 +40,9 @@ function reset(walk=false){
   focusPoint=null
   walking=walk
   keys.clear()
-  $('#pad').hidden=!walk
-  $('#plus').hidden=$('#minus').hidden=walk
+  stick.x=stick.y=pace=air=rise=0
+  $('#stick').hidden=$('#jump').hidden=!walk||!touch.matches
+  $('#minimap').hidden=!walk||!area
   $('#map').classList.toggle('on',!walk)
   $('#walk').classList.toggle('on',walk)
   yaw=walk?-Math.PI/2:2.91
@@ -53,19 +61,50 @@ function reset(walk=false){
   }
   camera.far=legacy?Math.max(1200,distance*2):12000
   camera.updateProjectionMatrix()
-  hint.textContent=walk?'Drag to look · WASD or arrows to walk · Tap to add an idea':'Drag to rotate · Pinch or scroll to zoom · Tap a place to add an idea'
+  hint.textContent=walk?(touch.matches?'Push the stick further to run · Drag to look · Tap a surface to add an idea':'WASD to move · Shift to run · Space to jump · M for map · Click a surface to add an idea'):'Drag to rotate · Pinch or scroll to zoom · Tap a place to add an idea'
   scene.background=walk?new T.Color(0xc8e4ee):null
   scene.fog=walk?new T.FogExp2(0xc8e4ee,.006):null
   if(!town)hint.textContent='Loading High Street…'
+  facing=yaw
+  reach=boom
+  if(walk)canvas.focus({preventScroll:true})
   render()
+}
+// Stand at x,z and look towards X,Z.
+function arrive(x,z,X,Z,tilt=.1){
+  reset(true)
+  eye.set(x,floor(x,z)+1.68,z)
+  yaw=facing=Math.atan2(x-X,z-Z)
+  pitch=tilt
+  reach=fit()
+  render()
+}
+// Longest camera distance with no building between the walker and the camera.
+function fit(){
+  const flat=Math.cos(pitch),blocked=(x,z)=>area?area.inside(x,z):!free(x,z)
+  for(let d=.25;d<=boom+.25;d+=.25){
+    if(blocked(eye.x+Math.sin(yaw)*flat*d,eye.z+Math.cos(yaw)*flat*d))return Math.max(0,d-.5)
+  }
+  return boom
 }
 function render(){
   if(!town)return
   const v=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
   if(walking){
-    camera.position.copy(eye)
-    camera.lookAt(eye.clone().sub(v))
+    const fits=fit()
+    if(fits<reach)reach=fits
+    easing=fits-reach>.01
+    const third=reach>.9,focus=eye.clone()
+    if(third)focus.y+=.12
+    camera.position.copy(focus)
+    if(third)camera.position.addScaledVector(v,reach)
+    camera.position.y=Math.max(camera.position.y,floor(camera.position.x,camera.position.z)+.35)
+    camera.lookAt(third?focus:focus.sub(v))
+    person.root.visible=third
+    person.root.position.set(eye.x,eye.y-1.68,eye.z)
+    person.root.rotation.y=facing
   }else{
+    person.root.visible=false
     camera.position.copy(target).addScaledVector(v,distance)
     camera.lookAt(target)
   }
@@ -101,13 +140,19 @@ function render(){
     const p=el.anchor.clone().project(camera)
     el.hidden=p.z>1||p.z< -1||Math.abs(p.x)>1||Math.abs(p.y)>1
     if(!el.hidden && walking){
-      const delta=el.anchor.clone().sub(eye)
-      ray.set(eye,delta.clone().normalize())
-      el.hidden=delta.length()>45 || (ray.intersectObject(town,true)[0]?.distance??Infinity)<delta.length()-.35
+      const delta=el.anchor.clone().sub(camera.position),away=delta.length()
+      // Checking for walls in between is slow, so keep each answer for a moment.
+      if(away<=45&&!(performance.now()-el.checked<300)){
+        ray.set(camera.position,delta.normalize())
+        el.behind=(ray.intersectObject(town,true)[0]?.distance??Infinity)<away-.35
+        el.checked=performance.now()
+      }
+      el.hidden=away>45||el.behind
     }
     el.style.left=(p.x+1)*50+'%'
     el.style.top=(1-p.y)*50+'%'
   }
+  overlay()
 }
 function pins(){
   $('#pins').replaceChildren()
@@ -130,7 +175,14 @@ function pick(e){
   if(hit&&(legacy||radius(hit.point.x,hit.point.z)<=1000))compose(hit.point.toArray().map(n=>+n.toFixed(3)))
 }
 function zoom(f){
-  if(walking)return
+  if(walking){
+    if(legacy)return
+    // Zooming all the way in gives a first-person view.
+    boom=T.MathUtils.clamp((boom||1.2)*f,0,9)
+    if(boom<1.2)boom=0
+    reach=Math.min(reach,boom)
+    return render()
+  }
   distance=T.MathUtils.clamp(distance*f,7,area?Math.max(3000,2900/camera.aspect):Math.max(560,495/camera.aspect))
   render()
 }
@@ -197,28 +249,20 @@ $('#walk').onclick=()=>{
   closePanel()
   if(walking)return
   if(!area||(!focusPoint&&target.x===-21&&target.z===-4))return reset(true)
-  const x=target.x,z=target.z
+  walkTo(target.x,target.z)
+}
+function walkTo(x,z){
   const path=area.pathNear(x,z,free)
   if(path){
     const [a,b]=path
-    reset(true)
-    eye.set(a,floor(a,b)+1.68,b)
-    yaw=Math.atan2(a-x,b-z)
-    pitch=-.1
-    render()
-    return
+    return arrive(a,b,x,z)
   }
   // Find open ground outside the selected footprint, facing the destination.
   for(let r=10;r<150;r+=2)for(let j=0;j<32;j++){
     const angle=yaw+j*Math.PI/16
     const a=x+r*Math.sin(angle),b=z+r*Math.cos(angle)
     if(!free(a,b))continue
-    reset(true)
-    eye.set(a,floor(a,b)+1.68,b)
-    yaw=angle
-    pitch=-.14
-    render()
-    return
+    return arrive(a,b,x,z)
   }
   hint.textContent='Choose a location closer to open ground'
 }
@@ -227,17 +271,33 @@ const keyName=e=>({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'}[e.key
 window.onkeydown=e=>{
   if(e.key==='Escape'){closePanel();$('#matches').hidden=true}
   if(e.target.matches('input,textarea,select'))return
-  if(walking&&panel.hidden&&['a','s','d','w'].includes(keyName(e))){
+  if(!walking||!panel.hidden||$('#atlas').open||e.ctrlKey||e.metaKey||e.altKey)return
+  const k=keyName(e)
+  if(k===' '&&e.target.matches('button,a'))return
+  if(['a','s','d','w','shift',' '].includes(k)){
     e.preventDefault()
-    keys.add(keyName(e))
+    if(k===' '&&!e.repeat)jump()
+    else keys.add(k)
   }
+  if(k==='m'&&!e.repeat)atlas()
+  if(k==='e'&&!e.repeat&&!$('#nearby').hidden){e.preventDefault();$('#nearby').click()}
 }
 window.onkeyup=e=>keys.delete(keyName(e))
 window.onblur=()=>keys.clear()
-for(const btn of document.querySelectorAll('[data-key]')){
-  btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);keys.add(btn.dataset.key)}
-  btn.onlostpointercapture=btn.onpointercancel=btn.onpointerup=()=>keys.delete(btn.dataset.key)
+const thumb=$('#stick')
+thumb.onpointerdown=e=>{thumb.setPointerCapture(e.pointerId);thumb.onpointermove(e)}
+thumb.onpointermove=e=>{
+  if(!thumb.hasPointerCapture(e.pointerId))return
+  const r=thumb.getBoundingClientRect(),half=r.width/2
+  const x=(e.clientX-r.left)/half-1,y=(e.clientY-r.top)/half-1,push=Math.max(1,Math.hypot(x,y))
+  stick.x=x/push
+  stick.y=y/push
+  thumb.firstElementChild.style.transform='translate('+stick.x*32+'px,'+stick.y*32+'px)'
 }
+thumb.onlostpointercapture=()=>{stick.x=stick.y=0;thumb.firstElementChild.style.transform=''}
+function jump(){if(walking&&!air)rise=4.9}
+$('#jump').onpointerdown=e=>{e.preventDefault();jump()}
+$('#jump').onclick=e=>{if(!e.detail)jump()}
 // Sample vertical surfaces at waist height once to avoid raycasting every frame.
 const walls=new Set()
 const elevation=new Float32Array(213*109)
@@ -279,13 +339,39 @@ function tick(now){
   requestAnimationFrame(tick)
   const dt=Math.min(.04,(now-last)/1000)
   last=now
-  if(!town||!walking||!keys.size)return
-  const d=new T.Vector3(keys.has('d')-keys.has('a'),0,keys.has('s')-keys.has('w'))
-  d.normalize().applyAxisAngle(new T.Vector3(0,1,0),yaw).multiplyScalar(dt*4)
-  if(free(eye.x+d.x,eye.z))eye.x+=d.x
-  if(free(eye.x,eye.z+d.z))eye.z+=d.z
+  if(!town||!walking)return
+  const d=new T.Vector3(keys.has('d')-keys.has('a')+stick.x,0,keys.has('s')-keys.has('w')+stick.y)
+  const push=Math.min(1,d.length()),moving=push>.12
+  if(!moving&&pace<.02&&!air&&!rise&&!easing)return
+  const run=keys.has('shift')||Math.hypot(stick.x,stick.y)>.88
+  pace+=((moving?(run?7.4:3.1*push):0)-pace)*(1-Math.exp(-dt*9))
+  if(!moving&&pace<.02)pace=0
+  if(moving){
+    // Swing the view behind the walker while they turn.
+    if(boom)yaw-=d.x*dt*.9
+    const want=Math.atan2(-d.x,-d.z)+yaw
+    facing+=Math.atan2(Math.sin(want-facing),Math.cos(want-facing))*(1-Math.exp(-dt*11))
+    d.normalize().applyAxisAngle(new T.Vector3(0,1,0),yaw)
+    // Short steps, so that running cannot skip through a wall.
+    const steps=Math.ceil(pace*dt/.12)
+    for(let i=0;i<steps;i++){
+      const x=eye.x+d.x*pace*dt/steps,z=eye.z+d.z*pace*dt/steps
+      if(free(x,eye.z))eye.x=x
+      if(free(eye.x,z))eye.z=z
+    }
+  }
+  if(rise||air){
+    air+=rise*dt-7*dt*dt
+    rise-=14*dt
+    if(air<=0)air=rise=0
+  }
+  const speed=T.MathUtils.clamp((pace-3.1)/4.3,0,1)
+  stride+=pace*dt*Math.PI*2/(1.55+1.5*speed)
+  person.pose(stride,speed,Math.min(1,pace/1.6),air)
+  if(easing)reach+=(fit()-reach)*(1-Math.exp(-dt*5))
   eye.y=legacy?(Math.hypot(eye.x+33,eye.z+21)<5?2.5:1.75):
     floor(eye.x,eye.z)+1.68+(Math.hypot(eye.x+85.25,eye.z+17.96)<3.45?.5:0)
+  eye.y+=air
   render()
 }
 resize()
@@ -326,6 +412,7 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
   requestAnimationFrame(tick)
   if(!legacy)district(town,originalFloor,render).then(result=>{
     area=result
+    $('#minimap').hidden=!walking
     setupSearch()
     render()
   }).catch(error=>{
@@ -365,11 +452,7 @@ if(legacy){
     if(!town||!select.value)return
     const [x,z,X,Z]=views[select.value]
     closePanel()
-    reset(true)
-    eye.set(x,floor(x,z)+1.68,z)
-    yaw=Math.atan2(x-X,z-Z)
-    pitch=select.value==='St Mary’s'?-.48:-.22
-    render()
+    arrive(x,z,X,Z,select.value==='St Mary’s'?-.3:0)
     select.value=''
   }
   $('#street').onclick=()=>{
@@ -404,9 +487,11 @@ function setupSearch(){
     hint.textContent='Walk nearby or tap a surface to add an idea'
     render()
   }
+  area.stops=[]
   for(const [label,name] of [['High Street','Bandstand'],['Station','Ashford International'],['Victoria Park','Victoria Park'],['Stour Centre','The Stour Centre'],['Warren Retail Park','Warren Retail Park'],['Hythe Road','Hythe Road'],['West Street','West Street']]){
     const point=name==='Bandstand'?[cx,cz]:names.get(name)
     if(!point)continue
+    area.stops.push([label,point])
     const btn=node('button',label,$('#districtLabels'))
     btn.anchor=new T.Vector3(point[0],floor(...point),point[1])
     btn.onclick=()=>visit({label:name,point})
@@ -441,6 +526,53 @@ function setupSearch(){
     render()
   }
 }
+// Walking overlays: mini-map, the idea within reach and the full map.
+let atlasScale=1
+const spots=()=>ideas.map(row=>[row.point[0],row.point[2]])
+function overlay(){
+  const button=$('#nearby')
+  const close=walking&&panel.hidden&&ideas.map(row=>[Math.hypot(row.point[0]-eye.x,row.point[2]-eye.z),row]).sort((a,b)=>a[0]-b[0])[0]
+  button.hidden=!close||close[0]>7
+  if(!button.hidden&&button.idea!==close[1].id+close[1].title){
+    button.idea=close[1].id+close[1].title
+    button.replaceChildren()
+    if(!touch.matches)node('kbd','E',button)
+    node('span','Read “'+close[1].title+'”',button)
+    button.onclick=()=>detail(close[1].id)
+  }
+  if(walking&&area)paint($('#minimap canvas'),area.plan,{x:eye.x,z:eye.z,scale:.85,turn:yaw,ideas:spots(),me:[eye.x,eye.z],facing})
+}
+function atlas(){
+  if(!area)return
+  keys.clear()
+  if(!$('#atlas').open)$('#atlas').showModal()
+  const chart=$('#atlas canvas'),wide=$('#far').classList.contains('on')
+  const [x,z]=wide?[cx,cz]:[12,0]
+  atlasScale=wide?Math.min(chart.clientWidth,chart.clientHeight)/2010:Math.min(chart.clientWidth/424,chart.clientHeight/216)
+  paint(chart,area.plan,{x,z,scale:atlasScale,ideas:spots(),me:walking?[eye.x,eye.z]:null,facing})
+  chart.onclick=e=>{
+    const r=chart.getBoundingClientRect()
+    const a=x+(e.clientX-r.left-r.width/2)/atlasScale,b=z+(e.clientY-r.top-r.height/2)/atlasScale
+    if(radius(a,b)>995)return
+    leap(()=>walkTo(a,b))
+  }
+  $('#stops').replaceChildren()
+  const stops=wide?area.stops.map(([label,point])=>[label,()=>walkTo(...point)]):
+    Object.entries(views).map(([label,[a,b,c,d]])=>[label,()=>arrive(a,b,c,d,label==='St Mary’s'?-.3:0)])
+  for(const [label,go] of stops)node('button',label,$('#stops')).onclick=()=>leap(go)
+}
+function leap(go){
+  $('#atlas').close()
+  closePanel()
+  go()
+}
+$('#minimap').onclick=atlas
+$('#leave').onclick=()=>$('#atlas').close()
+$('#near').onclick=$('#far').onclick=e=>{
+  for(const b of [$('#near'),$('#far')])b.classList.toggle('on',b===e.currentTarget)
+  atlas()
+}
+window.addEventListener('resize',()=>{if($('#atlas').open)atlas()})
 const visitor=localStorage.visitor ||= crypto.randomUUID()
 let mode='',busy=false,revision=0,online=false
 function notify(message){
@@ -594,6 +726,10 @@ function updateThread(){
     vote.disabled=true
     await sync({type:'vote',id:row.id,active:!row.voted})
     vote.disabled=false
+  }
+  if(!legacy)node('button','Take me there',actions).onclick=()=>{
+    const [x,,z]=row.point
+    leap(()=>walkTo(x,z))
   }
   node('h3','Comments ('+row.replies.length+')',root)
   for(const reply of row.replies){

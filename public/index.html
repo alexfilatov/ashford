@@ -11,17 +11,23 @@
 <header><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 27V14l8-7 8 7v13H2Zm8 0V16l10-11 10 11v11H10Z"/></svg><strong>Ashford <em>Together</em></strong></div>
 <button id="feed">Ideas <span id="total">0</span></button></header>
 <main>
-<canvas aria-label="Interactive model of Ashford High Street"></canvas>
+<canvas tabindex="-1" aria-label="Interactive model of Ashford High Street"></canvas>
 <div id="districtLabels" hidden></div><div id="pins"></div><div id="location" hidden></div>
 <div id="lookup"><input id="search" type="search" aria-label="Search places or addresses" autocomplete="off" disabled placeholder="Loading wider map…"><div id="matches" hidden></div></div>
 <div class="modes"><button class="on" id="map">Explore</button><button id="walk">Walk</button><button id="extent" disabled>1 km</button></div>
 <div class="tools"><button id="home" title="Reset view" aria-label="Reset view">⌂</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
-<div id="pad" hidden><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div>
+<div id="stick" aria-hidden="true" hidden><i></i></div><button id="jump" hidden>Jump</button>
+<button id="minimap" aria-label="Open the map to jump to another place" hidden><canvas></canvas></button>
+<button id="nearby" hidden></button>
 <div id="hint">Loading High Street…</div>
 <div id="places"><select aria-label="Jump to a landmark"><option value="">Go to a place</option></select><a href="#" id="street" target="_blank" rel="noopener">Street View ↗</a></div>
 <div class="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="/sources.html" target="_blank">Photos &amp; data</a> · <a id="version" href="/?legacy">Original model</a></div>
 </main>
 <aside hidden><div class="bar"><button id="back">‹ All ideas</button><button id="close" aria-label="Close">×</button></div><section></section></aside>
+<dialog id="atlas" aria-label="Map of Ashford">
+<div class="bar"><h2>Jump to a place</h2><div class="modes"><button id="near" class="on">High Street</button><button id="far">1 km</button></div><button id="leave" aria-label="Close map"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 4 10 10M14 4 4 14"/></svg></button></div>
+<canvas aria-label="Tap the map to jump there"></canvas><div id="stops"></div>
+</dialog>
 <div id="status" role="status" hidden></div>
 <script type="module" src="/app.js"></script>
 </body></html>

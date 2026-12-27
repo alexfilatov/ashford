@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {plan} from './minimap.js'
 
 export const cx=-85.25,cz=-17.96
 export const radius=(x,z)=>Math.hypot(x-cx,z-cz)
@@ -263,6 +264,13 @@ export async function district(town,original,render){
       }
     }
   }
+  const rails=(data.layers.rail||[]).flatMap(line=>line.slice(1).map((b,i)=>[...line[i],...b]))
+  function onTrack(x,z){
+    return rails.some(([a,b,c,d])=>{
+      const t=clamp(((x-a)*(c-a)+(z-b)*(d-b))/((c-a)**2+(d-b)**2||1),0,1)
+      return Math.hypot(a+t*(c-a)-x,b+t*(d-b)-z)<4
+    })
+  }
   function pathNear(x,z,free){
     // Choose the closest reachable sample on a mapped pedestrian route.
     let best,score=120
@@ -275,11 +283,11 @@ export async function district(town,original,render){
         for(let j=0;j<=steps&&steps;j++){
           const X=a+(c-a)*j/steps,Z=b+(d-b)*j/steps
           const delta=Math.abs(Math.hypot(X-x,Z-z)-10)
-          if(delta<score&&free(X,Z)){best=[X,Z];score=delta}
+          if(delta<score&&free(X,Z)&&!onTrack(X,Z)){best=[X,Z];score=delta}
         }
       }
     }
     return best
   }
-  return {floor,inside,update,pathNear,names:data.names}
+  return {floor,inside,update,pathNear,names:data.names,plan:plan(data)}
 }

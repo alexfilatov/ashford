@@ -1,6 +1,6 @@
 # Ashford Together
 
-Walk through a map-based reconstruction of Ashford High Street, Kent and suggest changes at specific locations. The model covers a 1 km radius from the High Street bandstand, including the original 424 × 216 metre centre. Street layout and building footprints come from OpenStreetMap. Terrain and roof estimates use Environment Agency LiDAR. Selected walls on 19 footprints use street photography from 2012–2026. Remaining shopfronts are illustrative. Keep public/photos alongside ashford.glb and retain the credits and licence links in public/sources.html. See [data sources and limitations](public/sources.html).
+Walk through a map-based reconstruction of Ashford High Street, Kent and suggest changes at specific locations. The model covers a 1 km radius from the High Street bandstand, including the original 424 × 216 metre centre. Street layout and building footprints come from OpenStreetMap. Terrain and roof estimates use Environment Agency LiDAR. Selected walls on 32 footprints use street photography from 2017–2026. Remaining shopfronts are illustrative. Keep public/photos alongside ashford.glb and retain the credits and licence links in public/sources.html. See [data sources and limitations](public/sources.html).
 
 ## Deploy on Netlify
 
@@ -14,7 +14,9 @@ Walk through a map-based reconstruction of Ashford High Street, Kent and suggest
 - Choose **1 km** to see the full area and select a labelled destination. Search by mapped address, business or street. The index is incomplete and duplicate names may resolve to the nearest match to the centre.
 - Walk starts near the current target, preferring a mapped footpath. Explore returns to an aerial view above the walker. This is a visualisation, not pedestrian routing.
 - Explore by dragging. Pinch or scroll to zoom. Pan with two fingers, Shift-drag or right-drag.
-- Walk using WASD, the keyboard arrows or the on-screen directional pad. Drag to look around. The home button resets your current view.
+- Walk follows a character from behind. Use WASD or the arrows to move, Shift to run and Space to jump. On a touch screen use the stick (push it further to run) and the Jump button. Drag to look around. Scroll or use + and − to change the camera distance; all the way in is first person.
+- Click the round map or press M to jump to a listed place or any point on the map. Near an idea, press E or tap its label to read it. Take me there on an idea walks you to it.
+- The home button resets your current view.
 - Tap a surface to pin an idea. Select a marker or open Ideas to find a discussion. The list sorts by votes. Tap Vote again to remove your vote.
 - Use Go to a place to visit a landmark. Street View opens a Google panorama near your walking position or orbit target. The camera heading is approximate. Google chooses the nearest available panorama.
 - Choose Original model to see pre-mapping discussions. The old site used an arbitrary layout so moving pins automatically would misrepresent their locations.
