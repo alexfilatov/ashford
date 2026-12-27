@@ -41,17 +41,20 @@ Text and names are public. There is no automated moderation, abuse throttling or
 
 ## Photography
 
-The glTF references 15 local JPEGs. Control points in survey/photos.py use 360-pixel-wide reference coordinates in clockwise order from top left. Each entry identifies an OSM footprint, edge index and optional shop name. A projective transform supplies UVs on a subdivided wall. Regeneration fails if a target disappears. Check every new mapping in Walk mode, including occlusions and the roof line. The foliage and paving samples are shared across the scene.
+survey/photos.py holds every photographed wall: the Commons photo, the four corners of the real frontage, its height and the OSM edges it covers, measured in metres from the viewer's left. Running it downloads missing originals to survey/input/photos, straightens them and writes one JPEG per wall to public/photos. Pass wall names to rebuild only those. Heights come from the photo's proportions and are checked against LiDAR. The photographed wall sets the eaves and the roof meets it. Gables use a skyline. Edges without a photo keep generated walls.
+
+Check every new wall in Walk mode, including its neighbours and roof line, and add its credit to public/sources.html. Do not use Google Street View as a source: its terms do not allow it. 2.jpg (foliage) and 35.jpg (paving) are shared samples loaded by the trees and app.js.
 
 ## Model pipeline
 
-The site serves the committed GLB. No Python build step or Google key is required. Rebuilding the map is optional. Use Python 3.12 and the DejaVu fonts under /usr/share/fonts/truetype/dejavu on Linux.
+The site serves the committed GLB. No Python build step or Google key is required. Rebuilding the map is optional. Use Python 3.12 and the DejaVu fonts. They are read from /usr/share/fonts/truetype/dejavu, or from the folder in the FONTS environment variable.
 
 ```sh
 python3 -m pip install -r survey/requirements.txt
 bash survey/fetch.sh
 python3 survey/prepare.py
 cp survey/input/data.json survey/features.json
+python3 survey/photos.py
 python3 survey/model.py
 bash survey/fetch-wide.sh
 python3 survey/satellite.py

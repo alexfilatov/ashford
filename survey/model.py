@@ -1,5 +1,5 @@
 """Generate the High Street glTF from prepare.py output. Units are metres."""
-import numpy as np, json, struct, io, random, math
+import numpy as np, json, struct, io, os, random, math
 from math import sin,cos,pi,ceil,hypot
 from PIL import Image,ImageDraw,ImageFont,ImageColor
 from shapely.geometry import Point,Polygon,LineString
@@ -7,8 +7,8 @@ import shapely as sh
 from scipy.ndimage import map_coordinates,median_filter
 from scipy.spatial import Delaunay,cKDTree,ConvexHull
 from collections import defaultdict
-from photos import panels,projection
-used=set()
+from photos import panels,skyline,MARGIN
+FONTS=os.environ.get('FONTS','/usr/share/fonts/truetype/dejavu')
 leaves=random.Random(12)
 random.seed(33)
 rng=np.random.default_rng(5)
@@ -79,7 +79,7 @@ def facade(name,storeys=3,narrow=False):
    rect(x,242,w,2,'9a8062');rect(x+w//2,196,2,47,bg)
   rect(109,241,38,15,'273738');rect(128,223,2,9,'e6c287')
   label={'Valeries':'VALERIE’S','The George Hotel':'THE GEORGE'}.get(name,name)
-  font='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf' if name in ['Valeries','The George Hotel'] else '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+  font=FONTS+('/DejaVuSerif.ttf' if name in ['Valeries','The George Hotel'] else '/DejaVuSans-Bold.ttf')
   size=20
   while True:
    f=ImageFont.truetype(font,size)
@@ -132,6 +132,7 @@ for z in range(-108,108,2):
   face('Ground',[(u,ground(u,v),v) for u,v in q],[((u+212)/424,(v+108)/216) for u,v in q])
 # Match addresses to the street-facing edge of the building containing the mapped point.
 buildings=data['buildings']
+photos=panels({(id,j):math.dist(a,c[(j+1)%len(c)]) for id,c in buildings for j,a in enumerate(c)})
 edges=[]
 for i,(id,c) in enumerate(buildings):
  for j,a in enumerate(c):
@@ -183,6 +184,27 @@ for i,(id,outline) in enumerate(buildings):
  def roof(x,z):
   _,ix=kd.query([x,z],k=min(len(samples),5))
   return ground(x,z)+float(np.median(hs[ix]))
+ # Photographed walls set the eaves. Neighbouring walls and the roof meet them there.
+ rims={}
+ def rim(x,z):return rims.get((round(x,3),round(z,3))) or roof(x,z)
+ def profile(j,span):
+  # Points along a photographed wall as (edge fraction, height, u, v), start to end.
+  a,b=outline[j],outline[(j+1)%len(outline)]
+  length=math.dist(a,b)
+  start,stop,name,wall,u0,u1=span
+  line=skyline(wall)
+  us=sorted({*np.linspace(u0,u1,max(2,ceil(stop-start)+1)),*(u for u,_ in line if u0<u<u1)},reverse=True)
+  base=ground(*(np.array(a)+(np.array(b)-a)*(1-(start+stop)/2/length)))
+  points=[]
+  for u in us:
+   v=float(np.interp(u,*zip(*line)))
+   f=1-(start+(stop-start)*(u-u0)/(u1-u0))/length
+   points.append((f,base+wall['height']*(1-v),float(u),v))
+  return points
+ for j,a in enumerate(outline):
+  b=outline[(j+1)%len(outline)]
+  for span in photos.get((id,j),[]):
+   for f,y,_,_ in profile(j,span):rims[round(a[0]+(b[0]-a[0])*f,3),round(a[1]+(b[1]-a[1])*f,3)]=y
  border=[]
  for j,a in enumerate(outline):
   b=outline[(j+1)%len(outline)]
@@ -205,13 +227,24 @@ for i,(id,outline) in enumerate(buildings):
     for u,v,lab in [(l,m-width*.5,''),(m-width*.5,m+width*.5,name),(m+width*.5,r,'')]:
      if v>u:sections.append((u,v,lab))
    else:sections.append((l,r,name))
-  if (id,j) in panels:sections=[(0,1,'')]
+  covered=photos.get((id,j),[])
+  if covered:
+   # Keep generated walls only where no photograph covers the edge.
+   ends=[0]+[1-m/length for s in reversed(covered) for m in (s[1],s[0])]+[1]
+   sections=[(l,r,next((n for t,n in labels if l-1/length<=t<=r+1/length),'')) for l,r in zip(ends[::2],ends[1::2]) if (r-l)*length>.15]
+   for span in covered:
+    points=profile(j,span)
+    top=min(0,min(v for _,v in skyline(span[3]))-(MARGIN if 'skyline' in span[3] else 0))
+    for (s,y,u,v),(t,Y,U,V) in zip(points,points[1:]):
+     (x,z),(X,Z)=at(s),at(t)
+     border.append((s,x,z))
+     # Rows keep the picture straight where the pavement slopes.
+     low,end=ground(x,z)-.065,ground(X,Z)-.065
+     for k in range(4):
+      quad=[(x,z,low,y,u,v,(k+1)/4),(x,z,low,y,u,v,k/4),(X,Z,end,Y,U,V,k/4),(X,Z,end,Y,U,V,(k+1)/4)]
+      face('Photo'+span[2],[(a,h+(b-h)*q,c) for a,c,b,h,_,_,q in quad],
+           [(.002+.996*m,(n+(1-n)*q-top)/(1-top)) for *_,m,n,q in quad])
   for l,r,name in sections:
-   key=(id,j) if (id,j) in panels else (id,j,name)
-   photo=key in panels
-   if photo:
-    used.add(key)
-    group,sample=projection(panels[key])
    if id=='4533731' and not name:name='@kings'
    mid=at((l+r)/2)
    height=roof(*mid)-ground(*mid)
@@ -219,25 +252,14 @@ for i,(id,outline) in enumerate(buildings):
    col,row=index%16,index//16
    def uv(t,v):return ((col+.006+.988*(r-t)/(r-l))/16,(row+.006+.988*v)/16)
    cuts=np.linspace(l,r,max(1,ceil((r-l)*length/2))+1)
-   if photo:cuts=np.linspace(l,r,15)
    baseY=ground(*mid)
    top=min(roof(*at(f)) for f in cuts)-.03
    bottom=baseY-.42
    divider=baseY+min(3.35,(top-baseY)*.58)
    for s,t in zip(cuts,cuts[1:]):
     x,z=at(s);X,Z=at(t)
-    h,H=roof(x,z),roof(X,Z)
-    border.append((x,z))
-    if photo:
-     # Subdivide to approximate the perspective warp with glTF triangles.
-     low=ground(x,z)-.065
-     end=ground(X,Z)-.065
-     for k in range(10):
-      corners=[(s,x,z,low,(k+1)/10),(s,x,z,low,k/10),(t,X,Z,end,k/10),(t,X,Z,end,(k+1)/10)]
-      face(group,[(a,top+(y-top)*v,b) for _,a,b,y,v in corners],
-           [sample((r-f)/(r-l),v) for f,_,_,_,v in corners])
-     solid('927763',(x,top,z),(x,h,z),(X,H,Z),(X,top,Z))
-     continue
+    h,H=max(top,rim(x,z)),max(top,rim(X,Z))
+    border.append((s,x,z))
     def panel(lo,hi,v1,v2):
      face('Facades',[(x,lo,z),(x,hi,z),(X,hi,Z),(X,lo,Z)],[uv(s,v1),uv(s,v2),uv(t,v2),uv(t,v1)])
     if name and not name.startswith('@') and not church:
@@ -266,17 +288,14 @@ for i,(id,outline) in enumerate(buildings):
        u,v=at(l+(r-l)*f)
        tube('43413a',u+.018*ox,baseY-.17,v+.018*oz,.064,divider-baseY-.79,n=6)
     solid('927763' if not church else '968b74',(x,top,z),(x,h,z),(X,H,Z),(X,top,Z))
-  if id=='4533731' and j<6:
-   for f in [.04,.18]:
-    X,Z=at(f)
-    tube('ece3d5',X+dz*.1/length,ground(X,Z),Z-dx*.1/length,.115,6.9,n=8)
  if len(border)<3:continue
- pts=np.array(border+samples[::2].tolist())
+ pts=np.array([p[1:] for p in border]+samples[::2].tolist())
  tri=Delaunay(pts).simplices
  tri=tri[sh.contains_xy(poly,*pts[tri].mean(axis=1).T)]
  idx=kd.query(pts,k=min(len(samples),5))[1]
  h=np.atleast_2d(hs[idx]).reshape(len(pts),-1)
  yy=np.median(h,axis=1)+map_coordinates(terrain,[184.5+pts[:,1],379.5+pts[:,0]],order=1)
+ for k,(x,z) in enumerate(pts[:len(border)]):yy[k]=rims.get((round(x,3),round(z,3)),yy[k])
  base='605c55' if church else ('918d82' if poly.area>1100 else random.choice(['695750','6e6963','524e4d','805849','615c58','68524a']))
  ids=[vertex('Roofs',(x,y,z),tuple((color(base)*factor).astype(int))) for (x,z),y,factor in zip(pts,yy,rng.uniform(.94,1.05,len(pts)))]
  groups['Roofs'][1].extend(np.array(ids)[tri[:,::-1]].ravel().tolist())
@@ -352,7 +371,7 @@ for (x,z),h in data['trees']:
     a,b=np.delete((np.array(points[k])-[X,Y,Z])/R,axis)
     uv.append(((23+19*a)/360,(70+29*b)/270))
    face('Photo2',[points[k] for k in indices],uv)
-assert used==panels.keys(),panels.keys()-used
+assert photos.keys()<={(id,j) for id,c in buildings for j in range(len(c))}
 # Keep attributed photographs external to the GLB.
 doc=dict(asset=dict(version='2.0',copyright='OpenStreetMap contributors (ODbL), Environment Agency copyright and/or database right 2022. All rights reserved.'),scene=0,scenes=[dict(nodes=[])],nodes=[],meshes=[],materials=[],bufferViews=[],accessors=[],images=[],textures=[])
 binary=bytearray()
@@ -373,6 +392,7 @@ for name,(table,indices) in groups.items():
  attrs=dict(POSITION=attr(pos,'VEC3',5126,min=pos.min(axis=0).tolist(),max=pos.max(axis=0).tolist()))
  mat=dict(metallicFactor=0,roughnessFactor=.9)
  if name.startswith('Photo'):
+  assert os.path.exists('public/photos/'+name[5:]+'.jpg'),name
   tex=len(doc['images'])
   doc['images'].append(dict(uri='photos/'+name[5:]+'.jpg'))
   doc['textures'].append(dict(source=tex))

@@ -298,8 +298,12 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
     for(let i=0;i<p.count;i++)elevation[(p.getX(i)+212)/2+213*(p.getZ(i)+108)/2]=p.getY(i)
     mesh.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     town.getObjectByName('Facades').material.map.anisotropy=4
+    const paving=new T.TextureLoader().load('/photos/35.jpg',render)
+    paving.flipY=false
+    paving.colorSpace=T.SRGBColorSpace
+    paving.anisotropy=4
     mesh.material.onBeforeCompile=shader=>{
-      shader.uniforms.pavingPhoto={value:town.getObjectByName('Photo35').material.map}
+      shader.uniforms.pavingPhoto={value:paving}
       shader.fragmentShader='uniform sampler2D pavingPhoto;\n'+shader.fragmentShader.replace('#include <map_fragment>', `
         #include <map_fragment>
         vec2 meters = vMapUv * vec2(424.,216.);
@@ -313,7 +317,7 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
     }
   }
   town.traverse(m=>{
-    if(m.name.startsWith('Photo') && m.material?.map)m.material.map.anisotropy=4
+    if(m.name.startsWith('Photo') && m.material?.map)m.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     if(m.isMesh){m.receiveShadow=true;m.castShadow=m.name!=='Ground';if(legacy||m.name.startsWith('Photo')||['Detail','Facades'].includes(m.name))collisions(m)}
   })
   scene.add(town)
