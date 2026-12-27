@@ -222,20 +222,22 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
     mesh.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     town.getObjectByName('Facades').material.map.anisotropy=4
     mesh.material.onBeforeCompile=shader=>{
-      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>', `
+      shader.uniforms.pavingPhoto={value:town.getObjectByName('Photo35').material.map}
+      shader.fragmentShader='uniform sampler2D pavingPhoto;\n'+shader.fragmentShader.replace('#include <map_fragment>', `
         #include <map_fragment>
         vec2 meters = vMapUv * vec2(424.,216.);
-        vec2 slab = vec2(meters.x*.98+meters.y*.2,meters.y*.98-meters.x*.2)/vec2(.6,.4);
-        slab.x+=.5*mod(floor(slab.y),2.);
-        vec2 edge=abs(fract(slab)-.5);
-        float joint=smoothstep(.475,.5,max(edge.x,edge.y));
-        float tint=fract(sin(dot(floor(slab),vec2(34.23,56.447)))*4171.);
-        diffuseColor.rgb*=1.+(.10*(tint-.5)-.33*joint)*(1.-smoothstep(8.,38.,length(vViewPosition)));
+        vec2 local = vec2(meters.x*.98+meters.y*.2,meters.y*.98-meters.x*.2);
+        // Mirror a patch of brickwork outside Café Madeleine. Keep grass and roads clear.
+        vec2 tile=abs(fract(local/vec2(4.2,2.4))*2.-1.);
+        vec3 brick=texture2D(pavingPhoto,(vec2(110.,361.)+tile*vec2(202.,69.))/vec2(360.,480.)).rgb;
+        float paved=smoothstep(.065,.13,diffuseColor.r-diffuseColor.g);
+        diffuseColor.rgb=mix(diffuseColor.rgb,brick*1.32,paved*.96*(1.-smoothstep(10.,40.,length(vViewPosition))));
       `)
     }
   }
   town.traverse(m=>{
-    if(m.isMesh){m.receiveShadow=true;m.castShadow=m.name!=='Ground';if(legacy||['Detail','Facades'].includes(m.name))collisions(m)}
+    if(m.name.startsWith('Photo') && m.material?.map)m.material.map.anisotropy=4
+    if(m.isMesh){m.receiveShadow=true;m.castShadow=m.name!=='Ground';if(legacy||m.name.startsWith('Photo')||['Detail','Facades'].includes(m.name))collisions(m)}
   })
   scene.add(town)
   reset(walking)
@@ -250,6 +252,10 @@ function locationText([x,_,z]){
 const views={
   'Bandstand':[-101,-23,-85.25,-17.96],
   'Kings Parade':[-73,-21,-52,-12],
+  'County Hotel':[157,25,159,13],
+  'Hollywood Nails':[75,11,73,22],
+  'Tops Pizza':[28,4,30,-7],
+  'McDonald’s':[42,6,44,-6],
   'The George':[-55,-15,-53,-26],
   'Middle Row':[-25,2,-8,6],
   'St Mary’s':[-26,39,-9,60],

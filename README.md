@@ -1,6 +1,6 @@
 # Ashford Together
 
-Walk through a map-based reconstruction of Ashford High Street, Kent and suggest changes at specific locations. The model spans 424 × 216 metres. Street layout and building footprints come from OpenStreetMap. Terrain and roof estimates use Environment Agency LiDAR. Shopfronts and architectural details are generated approximations. See [data sources and limitations](public/sources.html).
+Walk through a map-based reconstruction of Ashford High Street, Kent and suggest changes at specific locations. The model spans 424 × 216 metres. Street layout and building footprints come from OpenStreetMap. Terrain and roof estimates use Environment Agency LiDAR. Selected walls on 19 footprints use street photography from 2012–2026. Remaining shopfronts are illustrative. Keep public/photos alongside ashford.glb and retain the credits and licence links in public/sources.html. See [data sources and limitations](public/sources.html).
 
 ## Deploy on Netlify
 
@@ -36,6 +36,10 @@ Display names are optional and unverified. A random browser identifier allows on
 
 Text and names are public. There is no automated moderation, abuse throttling or account recovery. Before promoting this widely, add moderation, rate limits and a privacy notice. Back up the bng1 and town keys before manually moderating the document. For high volumes, move to paginated records in a database.
 
+
+## Photography
+
+The glTF references 15 local JPEGs. Control points in survey/photos.py use 360-pixel-wide reference coordinates in clockwise order from top left. Each entry identifies an OSM footprint, edge index and optional shop name. A projective transform supplies UVs on a subdivided wall. Regeneration fails if a target disappears. Check every new mapping in Walk mode, including occlusions and the roof line. The foliage and paving samples are shared across the scene.
 
 ## Model pipeline
 

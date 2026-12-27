@@ -5,8 +5,11 @@ from PIL import Image,ImageDraw,ImageFont,ImageColor
 from shapely.geometry import Point,Polygon,LineString
 import shapely as sh
 from scipy.ndimage import map_coordinates,median_filter
-from scipy.spatial import Delaunay,cKDTree
+from scipy.spatial import Delaunay,cKDTree,ConvexHull
 from collections import defaultdict
+from photos import panels,projection
+used=set()
+leaves=random.Random(12)
 random.seed(33)
 rng=np.random.default_rng(5)
 data=json.load(open('survey/input/data.json'))
@@ -145,7 +148,7 @@ for name,p,street,num in data['shops']:
   return l.distance(point)+max(0,4-l.length)*.65
  i,j,l=min(candidates,key=score)
  # POIs are inside premises. Prefer their High Street frontage over party walls.
- frontage={'1342069048':0,'4533731':7,'857781601':1,'380786336':4}.get(buildings[i][0])
+ frontage={'849785170':2,'1342069048':0,'4533731':7,'857781601':1,'380786336':4}.get(buildings[i][0])
  if frontage is not None:
   i,j,l=next(e for e in edges if e[0]==i and e[1]==frontage)
  if l.distance(point)>13:continue
@@ -167,6 +170,15 @@ for i,(id,outline) in enumerate(buildings):
  if len(samples)<2:
   samples=np.array([poly.representative_point().coords[0]])
   hs=np.array([6.])
+ # The County's low passageway at the east return is not the main cornice.
+ # Use the median of the central facade strip for the continuous parapet.
+ if id=='444573122':
+  front=LineString(outline[1:3])
+  strip=sh.distance(sh.points(samples),front)<4
+  cornice=np.median(hs[strip & (hs>7)])
+  assert np.isfinite(cornice)
+  print('County parapet',cornice)
+  hs[strip]=cornice
  kd=cKDTree(samples)
  def roof(x,z):
   _,ix=kd.query([x,z],k=min(len(samples),5))
@@ -193,7 +205,13 @@ for i,(id,outline) in enumerate(buildings):
     for u,v,lab in [(l,m-width*.5,''),(m-width*.5,m+width*.5,name),(m+width*.5,r,'')]:
      if v>u:sections.append((u,v,lab))
    else:sections.append((l,r,name))
+  if (id,j) in panels:sections=[(0,1,'')]
   for l,r,name in sections:
+   key=(id,j) if (id,j) in panels else (id,j,name)
+   photo=key in panels
+   if photo:
+    used.add(key)
+    group,sample=projection(panels[key])
    if id=='4533731' and not name:name='@kings'
    mid=at((l+r)/2)
    height=roof(*mid)-ground(*mid)
@@ -201,6 +219,7 @@ for i,(id,outline) in enumerate(buildings):
    col,row=index%16,index//16
    def uv(t,v):return ((col+.006+.988*(r-t)/(r-l))/16,(row+.006+.988*v)/16)
    cuts=np.linspace(l,r,max(1,ceil((r-l)*length/2))+1)
+   if photo:cuts=np.linspace(l,r,15)
    baseY=ground(*mid)
    top=min(roof(*at(f)) for f in cuts)-.03
    bottom=baseY-.42
@@ -209,6 +228,16 @@ for i,(id,outline) in enumerate(buildings):
     x,z=at(s);X,Z=at(t)
     h,H=roof(x,z),roof(X,Z)
     border.append((x,z))
+    if photo:
+     # Subdivide to approximate the perspective warp with glTF triangles.
+     low=ground(x,z)-.065
+     end=ground(X,Z)-.065
+     for k in range(10):
+      corners=[(s,x,z,low,(k+1)/10),(s,x,z,low,k/10),(t,X,Z,end,k/10),(t,X,Z,end,(k+1)/10)]
+      face(group,[(a,top+(y-top)*v,b) for _,a,b,y,v in corners],
+           [sample((r-f)/(r-l),v) for f,_,_,_,v in corners])
+     solid('927763',(x,top,z),(x,h,z),(X,H,Z),(X,top,Z))
+     continue
     def panel(lo,hi,v1,v2):
      face('Facades',[(x,lo,z),(x,hi,z),(X,hi,Z),(X,lo,Z)],[uv(s,v1),uv(s,v2),uv(t,v2),uv(t,v1)])
     if name and not name.startswith('@') and not church:
@@ -305,11 +334,26 @@ for (x,z),h in data['trees']:
   X=x+cos(a)*h*.15 if j<11 else x
   Z=z+sin(a)*h*.15 if j<11 else z
   Y=y+h*(random.uniform(.61,.83) if j<11 else .8)
-  c=random.choice(['51693f','5d783d','697b42','4c6d42','657e46'])
+  random.randrange(5) # preserve the original cluster size sequence
   R=h*random.uniform(.11,.18)
-  tube(c,X,Y-R*.9,Z,R*.42,R*.9,R,7)
-  tube(c,X,Y,Z,R,R,R*.37,7)
-# Pack a portable GLB, including JPEG maps. Flat shading preserves roof edges.
+  # Irregular ellipsoidal clusters break up the silhouette at walking height.
+  points=[]
+  for k in range(19):
+   v=(k+.5)/9.5-1
+   theta=k*2.39996+j
+   radius=R*math.sqrt(1-v*v)*leaves.uniform(.87,1.12)
+   points.append((X+radius*cos(theta),Y+v*R,Z+radius*sin(theta)))
+  hull=ConvexHull(points)
+  for indices,plane in zip(hull.simplices,hull.equations):
+   # Project along the dominant face normal to avoid thin streaks.
+   axis=np.argmax(np.abs(plane[:3]))
+   uv=[]
+   for k in indices:
+    a,b=np.delete((np.array(points[k])-[X,Y,Z])/R,axis)
+    uv.append(((23+19*a)/360,(70+29*b)/270))
+   face('Photo2',[points[k] for k in indices],uv)
+assert used==panels.keys(),panels.keys()-used
+# Keep attributed photographs external to the GLB.
 doc=dict(asset=dict(version='2.0',copyright='OpenStreetMap contributors (ODbL), Environment Agency copyright and/or database right 2022. All rights reserved.'),scene=0,scenes=[dict(nodes=[])],nodes=[],meshes=[],materials=[],bufferViews=[],accessors=[],images=[],textures=[])
 binary=bytearray()
 def view(chunk):
@@ -328,7 +372,13 @@ for name,(table,indices) in groups.items():
  pos=arr[:,:3]
  attrs=dict(POSITION=attr(pos,'VEC3',5126,min=pos.min(axis=0).tolist(),max=pos.max(axis=0).tolist()))
  mat=dict(metallicFactor=0,roughnessFactor=.9)
- if name in ['Facades','Ground']:
+ if name.startswith('Photo'):
+  tex=len(doc['images'])
+  doc['images'].append(dict(uri='photos/'+name[5:]+'.jpg'))
+  doc['textures'].append(dict(source=tex))
+  mat['baseColorTexture']=dict(index=tex)
+  attrs['TEXCOORD_0']=attr(arr[:,3:],'VEC2',5126)
+ elif name in ['Facades','Ground']:
   img=atlas if name=='Facades' else noisy(paving,4).resize((4096,2048))
   stream=io.BytesIO();img.save(stream,'JPEG',quality=89,optimize=True)
   tex=len(doc['images'])
