@@ -12,8 +12,9 @@
 <button id="feed">Ideas <span id="total">0</span></button></header>
 <main>
 <canvas aria-label="Interactive model of Ashford High Street"></canvas>
-<div id="pins"></div>
-<div class="modes"><button class="on" id="map">Explore</button><button id="walk">Walk</button></div>
+<div id="districtLabels" hidden></div><div id="pins"></div><div id="location" hidden></div>
+<div id="lookup"><input id="search" type="search" aria-label="Search places or addresses" autocomplete="off" disabled placeholder="Loading wider map…"><div id="matches" hidden></div></div>
+<div class="modes"><button class="on" id="map">Explore</button><button id="walk">Walk</button><button id="extent" disabled>1 km</button></div>
 <div class="tools"><button id="home" title="Reset view" aria-label="Reset view">⌂</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
 <div id="pad" hidden><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div>
 <div id="hint">Loading High Street…</div>

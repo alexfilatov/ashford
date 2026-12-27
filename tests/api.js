@@ -32,8 +32,32 @@ test('mapped locations have metre bounds and their own discussion history',async
     method:point?'POST':'GET',body:point?JSON.stringify({type:'idea',title:'Shade',text:'Trees',point}):undefined
   }),store)
   assert.equal((await call('bng1',[171,-1,21])).status,200)
-  assert.equal((await call('bng1',[500,0,0])).status,400)
+  assert.equal((await call('bng1',[500,0,0])).status,200)
+  assert.equal((await call('bng1',[800,0,800])).status,400)
+  assert.equal((await call('bng1',[-1085.25,0,-17.96])).status,200)
+  assert.equal((await call('bng1',[-1085.26,0,-17.96])).status,400)
   assert.deepEqual(await (await call('town')).json(),[])
   assert.equal((await call('town',[1,2,3])).status,200)
-  assert.deepEqual((await (await call('bng1')).json()).map(i=>i.point),[[171,-1,21]])
+  assert.deepEqual((await (await call('bng1')).json()).map(i=>i.point),[[-1085.25,0,-17.96],[500,0,0],[171,-1,21]])
+})
+
+test('district tiles reference valid footprints and roof vertices',async()=>{
+  const {readFile}=await import('node:fs/promises')
+  const load=async id=>JSON.parse(await readFile(new URL('../public/tiles/'+id+'.json',import.meta.url)))
+  const {buildings,terrain,satellite,names}=await load('district')
+  assert.equal(Buffer.from(terrain,'base64').length,253*253*2)
+  assert.equal(Buffer.from(satellite,'base64').length,253*253*3)
+  assert.ok(names['Ashford International']&&names['Victoria Park'])
+  const tiles=new Set(buildings.map(([id])=>id))
+  assert.equal(tiles.size,16)
+  for(const id of tiles){
+    for(const [index,heights,interior,triangles] of await load(id)){
+      const [owner,,rings]=buildings[index]
+      assert.equal(owner,id)
+      assert.equal(heights.length,rings.flat().length+interior.length)
+      assert.equal(triangles.length%3,0)
+      assert.ok(triangles.every(k=>Number.isInteger(k)&&k>=0&&k<heights.length))
+      assert.ok(heights.every(Number.isFinite))
+    }
+  }
 })

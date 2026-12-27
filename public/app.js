@@ -1,8 +1,10 @@
+import {district,cx,cz,radius} from './district.js'
 import * as T from 'three'
 import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
 const legacy=new URLSearchParams(location.search).has('legacy')
+let area,focusPoint
 const limits=legacy?[100,56]:[212,108]
 const dataset=legacy?null:await fetch('/places.json').then(r=>r.json())
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
@@ -28,6 +30,7 @@ function resize(){
   camera.updateProjectionMatrix()
 }
 function reset(walk=false){
+  focusPoint=null
   walking=walk
   keys.clear()
   $('#pad').hidden=!walk
@@ -48,7 +51,7 @@ function reset(walk=false){
     distance=Math.max(216,352/camera.aspect)
     camera.fov=walk?68:48
   }
-  camera.far=Math.max(1200,distance*2)
+  camera.far=legacy?Math.max(1200,distance*2):12000
   camera.updateProjectionMatrix()
   hint.textContent=walk?'Drag to look · WASD or arrows to walk · Tap to add an idea':'Drag to rotate · Pinch or scroll to zoom · Tap a place to add an idea'
   scene.background=walk?new T.Color(0xc8e4ee):null
@@ -66,7 +69,34 @@ function render(){
     camera.position.copy(target).addScaledVector(v,distance)
     camera.lookAt(target)
   }
+  const centre=walking?eye:target
+  area?.update(centre.x,centre.z,walking?0:distance)
+  const near=walking?.08:Math.max(.08,distance/1000)
+  if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix()}
   renderer.render(scene,camera)
+  const labels=$('#districtLabels')
+  labels.hidden=walking||distance<1250||!area||!panel.hidden
+  if(!labels.hidden){
+    const placed=[]
+    for(const el of labels.children){
+      const p=el.anchor.clone().project(camera)
+      const x=(1+p.x)*canvas.clientWidth/2,y=(1-p.y)*canvas.clientHeight/2
+      el.hidden=x<55||x>canvas.clientWidth-55||y<75||y>canvas.clientHeight-65||
+        placed.some(([a,b])=>Math.abs(a-x)<125&&Math.abs(b-y)<30)
+      if(el.hidden)continue
+      placed.push([x,y])
+      el.style.left=x+'px'
+      el.style.top=y+'px'
+    }
+  }
+  const marker=$('#location')
+  marker.hidden=true
+  if(focusPoint&&!walking){
+    const screen=focusPoint.clone().project(camera)
+    marker.hidden=Math.abs(screen.z)>1
+    marker.style.left=(screen.x+1)*50+'%'
+    marker.style.top=(1-screen.y)*50+'%'
+  }
   for(const el of $('#pins').children){
     const p=el.anchor.clone().project(camera)
     el.hidden=p.z>1||p.z< -1||Math.abs(p.x)>1||Math.abs(p.y)>1
@@ -97,17 +127,26 @@ function pick(e){
   const r=canvas.getBoundingClientRect()
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
   const hit=ray.intersectObject(town,true)[0]
-  if(hit)compose(hit.point.toArray().map(n=>+n.toFixed(3)))
+  if(hit&&(legacy||radius(hit.point.x,hit.point.z)<=1000))compose(hit.point.toArray().map(n=>+n.toFixed(3)))
 }
 function zoom(f){
   if(walking)return
-  distance=T.MathUtils.clamp(distance*f,7,Math.max(560,495/camera.aspect))
+  distance=T.MathUtils.clamp(distance*f,7,area?Math.max(3000,2900/camera.aspect):Math.max(560,495/camera.aspect))
   render()
 }
 function pan(dx,dy){
   const scale=distance*.9/canvas.clientHeight
   target.x-=scale*(Math.cos(yaw)*dx+Math.sin(yaw)*dy)
   target.z+=scale*(Math.sin(yaw)*dx-Math.cos(yaw)*dy)
+  if(area){
+    const r=radius(target.x,target.z)
+    if(r>998){
+      target.x=cx+(target.x-cx)*998/r
+      target.z=cz+(target.z-cz)*998/r
+    }
+    target.y=floor(target.x,target.z)+3
+    return
+  }
   target.clamp(new T.Vector3(-limits[0],-15,-limits[1]),new T.Vector3(limits[0],50,limits[1]))
 }
 let moved=false,origin
@@ -144,13 +183,50 @@ canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0012))}
 $('#plus').onclick=()=>zoom(.75)
 $('#minus').onclick=()=>zoom(1.33)
-$('#map').onclick=()=>reset()
+$('#map').onclick=()=>{
+  if(!walking||!area)return reset()
+  const point=eye.clone(),angle=yaw
+  reset()
+  target.copy(point)
+  yaw=angle
+  distance=100
+  render()
+}
 $('#home').onclick=()=>reset(walking)
-$('#walk').onclick=()=>{closePanel();reset(true)}
+$('#walk').onclick=()=>{
+  closePanel()
+  if(walking)return
+  if(!area||(!focusPoint&&target.x===-21&&target.z===-4))return reset(true)
+  const x=target.x,z=target.z
+  const path=area.pathNear(x,z,free)
+  if(path){
+    const [a,b]=path
+    reset(true)
+    eye.set(a,floor(a,b)+1.68,b)
+    yaw=Math.atan2(a-x,b-z)
+    pitch=-.1
+    render()
+    return
+  }
+  // Find open ground outside the selected footprint, facing the destination.
+  for(let r=10;r<150;r+=2)for(let j=0;j<32;j++){
+    const angle=yaw+j*Math.PI/16
+    const a=x+r*Math.sin(angle),b=z+r*Math.cos(angle)
+    if(!free(a,b))continue
+    reset(true)
+    eye.set(a,floor(a,b)+1.68,b)
+    yaw=angle
+    pitch=-.14
+    render()
+    return
+  }
+  hint.textContent='Choose a location closer to open ground'
+}
 window.onresize=()=>{resize();render()}
 const keyName=e=>({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'}[e.key]||e.key.toLowerCase())
 window.onkeydown=e=>{
-  if(e.key==='Escape')closePanel()
+  if(e.key==='Escape'){closePanel();$('#matches').hidden=true}
+  if(e.target.matches('input,textarea,select'))return
   if(walking&&panel.hidden&&['a','s','d','w'].includes(keyName(e))){
     e.preventDefault()
     keys.add(keyName(e))
@@ -165,7 +241,8 @@ for(const btn of document.querySelectorAll('[data-key]')){
 // Sample vertical surfaces at waist height once to avoid raycasting every frame.
 const walls=new Set()
 const elevation=new Float32Array(213*109)
-function floor(x,z){
+function floor(x,z){return area?area.floor(x,z):originalFloor(x,z)}
+function originalFloor(x,z){
   if(legacy)return 0
   const u=T.MathUtils.clamp((x+212)/2,0,211.999)
   const v=T.MathUtils.clamp((z+108)/2,0,107.999)
@@ -193,7 +270,7 @@ function collisions(mesh){
   }
 }
 function free(x,z){
-  if(Math.abs(x)>limits[0]-1||Math.abs(z)>limits[1]-1)return false
+  if(area?(radius(x,z)>999||area.inside(x,z)):Math.abs(x)>limits[0]-1||Math.abs(z)>limits[1]-1)return false
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(walls.has(key(x+i*.25,z+j*.25)))return false
   return true
 }
@@ -243,6 +320,15 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
   reset(walking)
   renderer.shadowMap.autoUpdate=false
   requestAnimationFrame(tick)
+  if(!legacy)district(town,originalFloor,render).then(result=>{
+    area=result
+    setupSearch()
+    render()
+  }).catch(error=>{
+    console.error(error)
+    $('#search').placeholder='Wider map unavailable'
+    hint.textContent='High Street only · Reload to retry the wider map'
+  })
 },undefined,()=>hint.textContent='Model unavailable. Reload to try again.')
 
 function locationText([x,_,z]){
@@ -265,7 +351,7 @@ const views={
   'Lower High Street':[176,22,130,24]
 }
 if(legacy){
-  $('#places').hidden=true
+  $('#lookup').hidden=$('#extent').hidden=$('#places').hidden=true
   $('#version').textContent='Return to mapped High Street'
   $('#version').href='/'
 }else{
@@ -288,6 +374,67 @@ if(legacy){
     const [lon,lat]=a.map((v,i)=>(v+x*(b[i]-v)/200+z*(c[i]-v)/100).toFixed(7))
     const heading=((360-yaw*180/Math.PI)%360).toFixed(1)
     $('#street').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+lat+','+lon+'&heading='+heading+'&pitch='+(walking?-pitch*180/Math.PI:0)
+  }
+}
+function setupSearch(){
+  const input=$('#search'),matches=$('#matches')
+  const names=new Map(Object.entries(area.names))
+  for(const p of dataset.places){
+    const label=[p.name,p.address].filter(Boolean).join(' · ')
+    if(!names.has(label))names.set(label,p.point)
+  }
+  const normal=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+  const entries=Array.from(names,([label,point])=>({label,point,key:normal(label)}))
+  function visit({label,point:[x,z]}){
+    closePanel()
+    reset()
+    target.set(x,floor(x,z)+3,z)
+    distance=115
+    pitch=1.15
+    yaw=.25
+    focusPoint=target.clone()
+    $('#location').textContent=label
+    input.value=''
+    input.blur()
+    matches.hidden=true
+    hint.textContent='Walk nearby or tap a surface to add an idea'
+    render()
+  }
+  for(const [label,name] of [['High Street','Bandstand'],['Station','Ashford International'],['Victoria Park','Victoria Park'],['Stour Centre','The Stour Centre'],['Warren Retail Park','Warren Retail Park'],['Hythe Road','Hythe Road'],['West Street','West Street']]){
+    const point=name==='Bandstand'?[cx,cz]:names.get(name)
+    if(!point)continue
+    const btn=node('button',label,$('#districtLabels'))
+    btn.anchor=new T.Vector3(point[0],floor(...point),point[1])
+    btn.onclick=()=>visit({label:name,point})
+  }
+  input.disabled=$('#extent').disabled=false
+  input.placeholder='Search places or addresses'
+  input.onfocus=input.oninput=()=>{
+    matches.replaceChildren()
+    const q=normal(input.value)
+    if(!q){matches.hidden=true;return}
+    const rows=entries.filter(e=>e.key.includes(q)).sort((a,b)=>
+      a.key.indexOf(q)-b.key.indexOf(q)||a.key.length-b.key.length).slice(0,6)
+    for(const row of rows)node('button',row.label,matches).onclick=()=>visit(row)
+    if(!rows.length)node('p','No mapped matches within 1 km',matches)
+    matches.hidden=false
+  }
+  input.onkeydown=e=>{
+    if(e.key==='Enter')matches.querySelector('button')?.click()
+    if(e.key==='ArrowDown'){e.preventDefault();matches.querySelector('button')?.focus()}
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(!$('#lookup').contains(e.target))matches.hidden=true
+  })
+  $('#extent').onclick=()=>{
+    closePanel()
+    reset()
+    target.set(cx,0,cz)
+    distance=2700/Math.min(1,camera.aspect)
+    yaw=0
+    pitch=1.42
+    hint.textContent='1 km from the bandstand · Shift-drag or use two fingers to pan'
+    render()
   }
 }
 const visitor=localStorage.visitor ||= crypto.randomUUID()

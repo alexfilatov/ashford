@@ -1,0 +1,285 @@
+import * as T from 'three'
+
+export const cx=-85.25,cz=-17.96
+export const radius=(x,z)=>Math.hypot(x-cx,z-cz)
+const core=(x,z)=>Math.abs(x)<=212&&Math.abs(z)<=108
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const clamp=T.MathUtils.clamp
+
+// Render the projected satellite colours under map features, in metres.
+function groundMap({satellite,layers,buildings}){
+  const source=document.createElement('canvas')
+  source.width=source.height=253
+  const s=source.getContext('2d'),pixels=s.createImageData(253,253),rgb=bytes(satellite)
+  for(let i=0;i<253*253;i++){
+    pixels.data.set(rgb.subarray(3*i,3*i+3),4*i)
+    pixels.data[4*i+3]=255
+  }
+  s.putImageData(pixels,0,0)
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=innerWidth<800?2048:4096
+  const ctx=canvas.getContext('2d'),scale=canvas.width/2016
+  ctx.scale(scale,scale)
+  ctx.fillStyle='#d7cdb7'
+  ctx.fillRect(0,0,2016,2016)
+  ctx.globalAlpha=.48
+  ctx.drawImage(source,-4,-4,2024,2024)
+  ctx.globalAlpha=1
+  ctx.translate(1088,1024)
+  ctx.lineJoin=ctx.lineCap='round'
+  function path(points){
+    ctx.moveTo(...points[0])
+    for(const p of points.slice(1))ctx.lineTo(...p)
+  }
+  function draw(kind,colour,width=0,dash=[]){
+    ctx.fillStyle=ctx.strokeStyle=colour
+    ctx.setLineDash(dash)
+    ctx.lineWidth=width||1
+    for(const points of layers[kind]||[]){
+      ctx.beginPath()
+      path(points)
+      if(width)ctx.stroke()
+      else ctx.fill()
+    }
+  }
+  draw('green','#7f9e62bf')
+  draw('parking','#989693')
+  draw('water','#679aa5')
+  draw('river','#679aa5',7)
+  draw('stream','#679aa5',3)
+  for(const k of ['footway','cycleway','path','pedestrian','steps','track'])draw(k,'#d8c9b3',k==='pedestrian'?5:2)
+  const roads={service:3.6,residential:6,unclassified:6,tertiary:7,primary:8,primary_link:5,trunk:9,motorway_link:7,motorway:12}
+  for(const [k,w] of Object.entries(roads))draw(k,'#c9c4b9',w+2.4)
+  for(const [k,w] of Object.entries(roads))draw(k,'#747579',w)
+  for(const [k,w] of Object.entries(roads))if(w>=7)draw(k,'#e8deca',.36,[3,4])
+  draw('rail','#695f56',3)
+  draw('rail','#b5a697',1.6,[.55,.65])
+  ctx.setLineDash([])
+  ctx.fillStyle='#372a224f'
+  ctx.translate(2,-2)
+  for(const [,,rings] of buildings){
+    ctx.beginPath()
+    rings.forEach(path)
+    ctx.fill('evenodd')
+  }
+  const map=new T.CanvasTexture(canvas)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=4
+  return map
+}
+
+function terrainMesh(data,floor){
+  // Stitch the original 2 m boundary to the surrounding 8 m height grid.
+  const axis=(start,bound)=>Array.from(new Set([
+    ...Array.from({length:253},(_,i)=>start+i*8),
+    ...Array.from({length:bound+1},(_,i)=>2*i-bound)
+  ])).sort((a,b)=>a-b)
+  const xs=axis(-1088,212),zs=axis(-1024,108),w=xs.length
+  const pos=[],uv=[],idx=[]
+  for(const [j,z] of zs.entries())for(const [i,x] of xs.entries()){
+    const a=j*w+i
+    pos.push(x,floor(x,z),z)
+    uv.push((x+1088)/2016,1-(z+1024)/2016)
+    if(!i||!j||radius(x,z)>1013||core((x+xs[i-1])/2,(z+zs[j-1])/2))continue
+    idx.push(a-w-1,a-1,a,a,a-w,a-w-1)
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  const mat=new T.MeshLambertMaterial({map:groundMap(data)})
+  mat.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+      if(distance(vMapUv*vec2(2016.,-2016.)+vec2(-1088.,992.),vec2(-85.25,-17.96))>1000.) discard;
+      #include <map_fragment>
+      vec2 m=vMapUv*2016.;
+      float grain=fract(sin(dot(floor(m*14.),vec2(127.1,311.7)))*43758.5);
+      diffuseColor.rgb*=1.+(grain-.5)*.32*(1.-smoothstep(5.,25.,length(vViewPosition)));
+    `)
+  }
+  const m=new T.Mesh(g,mat)
+  m.receiveShadow=true
+  return m
+}
+
+// Repeating bays fade out at aerial distances. Only vertical faces use UVs.
+function wallMaterial(){
+  const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
+  mat.defines={USE_UV:''}
+  mat.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      float metres=length(vViewPosition);
+      if(vUv.y>=0. && metres<500.){
+        vec2 bay=fract(vUv);
+        vec2 d=abs(bay-vec2(.5,.55));
+        float detail=1.-smoothstep(140.,500.,metres);
+        vec3 base=diffuseColor.rgb;
+        if(bay.y<.068)base*=.72;
+        if(d.x<.246 && d.y<.305){
+          base=vec3(.64,.58,.46);
+          if(d.x<.212 && d.y<.27 && d.x>.012 && abs(bay.y-.64)>.013)
+            base=mix(vec3(.035,.052,.064),vec3(.15,.23,.3),bay.y);
+        }
+        float brick=step(.935,fract(vUv.y*34.));
+        base*=1.-brick*.22*(1.-smoothstep(12.,35.,metres));
+        diffuseColor.rgb=mix(diffuseColor.rgb,base,detail);
+      }
+    `)
+  }
+  return mat
+}
+
+const palette=['#b47859','#c99e7f','#bd9174','#e3d7c3','#ac7862','#c0ada0','#d6c8b2'].map(c=>new T.Color(c))
+const slates=['#746b64','#775750','#827b74','#5f6061','#95887b'].map(c=>new T.Color(c))
+function batch(data,ids,details,floor,material){
+  const pos=[],colors=[],uv=[]
+  function put(p,c,u=0,v=-1){
+    pos.push(...p)
+    colors.push(c.r,c.g,c.b)
+    uv.push(u,v)
+  }
+  for(const i of ids){
+    const [,y,rings]=data.buildings[i]
+    const detail=details?.get(i)
+    const pts=rings.flat()
+    const top=pts.concat(detail?.[2]||[]).map(([x,z],k)=>[x,Math.max(floor(x,z)+1.8,detail?.[1][k]??y),z])
+    const base=pts.map(([x,z])=>[x,floor(x,z)-.55,z])
+    const wall=palette[i%palette.length],roof=slates[i%slates.length]
+    let offset=0
+    for(const ring of rings){
+      for(let k=0;k<ring.length;k++){
+        const a=offset+k,b=offset+(k+1)%ring.length
+        const w=Math.max(1,Math.round(Math.hypot(base[a][0]-base[b][0],base[a][2]-base[b][2])/2.7))
+        const h=Math.max(1,Math.round((y-base[a][1])/3.4))
+        put(base[a],wall,0,0);put(top[a],wall,0,h);put(top[b],wall,w,h)
+        put(top[b],wall,w,h);put(base[b],wall,w,0);put(base[a],wall,0,0)
+      }
+      offset+=ring.length
+    }
+    const indices=detail?.[3]??T.ShapeUtils.triangulateShape(
+      rings[0].map(p=>new T.Vector2(...p)),rings.slice(1).map(r=>r.map(p=>new T.Vector2(...p)))
+    ).flat()
+    for(const k of indices)put(top[k],roof)
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  g.computeVertexNormals()
+  return new T.Mesh(g,material)
+}
+
+function landscape(data,root,floor){
+  function instances(geometry,colour,rows){
+    const m=new T.InstancedMesh(geometry,new T.MeshLambertMaterial({color:colour}),rows.length)
+    rows.forEach(([x,z,y,w,h,d],i)=>{
+      m.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,floor(x,z)+y,z))
+    })
+    root.add(m)
+  }
+  // Keep both running rails on the terrain even where the track curves.
+  const rails=[]
+  for(const line of data.layers.rail||[])for(let k=1;k<line.length;k++){
+    const [a,b]=line[k-1],[c,d]=line[k],dx=c-a,dz=d-b
+    const len=Math.hypot(dx,dz),count=Math.ceil(len/4)
+    for(let i=0;i<count;i++)for(const side of [-.718,.718]){
+      const x=a+dx*(i+.5)/count+side*dz/len,z=b+dz*(i+.5)/count-side*dx/len
+      const dy=floor(x+dx/count/2,z+dz/count/2)-floor(x-dx/count/2,z-dz/count/2)
+      const rotation=new T.Quaternion().setFromUnitVectors(new T.Vector3(1,0,0),new T.Vector3(dx/count,dy,dz/count).normalize())
+      rails.push(new T.Matrix4().compose(new T.Vector3(x,floor(x,z)+.09,z),rotation,new T.Vector3(len/count+.015,.14,.11)))
+    }
+  }
+  const track=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshLambertMaterial({color:0x504942}),rails.length)
+  rails.forEach((matrix,i)=>track.setMatrixAt(i,matrix))
+  root.add(track)
+  instances(new T.CylinderGeometry(.12,.17,1,6),'#664a36',data.trees.map(([x,z,h])=>[x,z,h*.28,1,h*.6,1]))
+  instances(new T.IcosahedronGeometry(1,1),'#597940',data.trees.map(([x,z,h])=>[x,z,h*.69,h*.25,h*.32,h*.25]))
+  for(const [type,colour,w,h,d] of [['post_box','#ab3228',.52,1.3,.52],['bench','#765a40',1.65,.5,.48],['waste_basket','#293d36',.48,.92,.48],['bicycle_parking','#627671',1,.78,.09]]){
+    instances(new T.BoxGeometry(),colour,data.objects.filter(a=>a[0]===type).map(([,x,z])=>[x,z,h/2,w,h,d]))
+  }
+}
+
+export async function district(town,original,render){
+  const req=await fetch('/tiles/district.json')
+  if(!req.ok)throw Error('District unavailable')
+  const data=await req.json()
+  const grid=new Int16Array(bytes(data.terrain).buffer)
+  function floor(x,z){
+    if(core(x,z))return original(x,z)
+    const u=clamp((x+1088)/8,0,251.999),v=clamp((z+1024)/8,0,251.999)
+    const i=Math.floor(v)*253+Math.floor(u),a=u%1,b=v%1
+    return ((1-b)*((1-a)*grid[i]+a*grid[i+1])+b*((1-a)*grid[i+253]+a*grid[i+254]))/100
+  }
+  const root=new T.Group(),tiles=new Map(),cells=new Map(),material=wallMaterial()
+  root.add(terrainMesh(data,floor))
+  const cell=(a,b)=>a*1000+b
+  data.buildings.concat(data.core.map(r=>[null,0,[r]])).forEach(([id,,rings],i)=>{
+    if(id&&!tiles.has(id))tiles.set(id,{ids:[]})
+    if(id)tiles.get(id).ids.push(i)
+    const xs=rings[0].map(p=>Math.floor(p[0]/20)),zs=rings[0].map(p=>Math.floor(p[1]/20))
+    for(let a=Math.min(...xs);a<=Math.max(...xs);a++)for(let b=Math.min(...zs);b<=Math.max(...zs);b++){
+      const k=cell(a,b)
+      if(!cells.has(k))cells.set(k,[])
+      cells.get(k).push(rings)
+    }
+  })
+  function inside(x,z){
+    for(const rings of cells.get(cell(Math.floor(x/20),Math.floor(z/20)))||[]){
+      let hit=false
+      for(const r of rings)for(let i=0,j=r.length-1;i<r.length;j=i++){
+        const [a,b]=r[i],[c,d]=r[j]
+        if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)hit=!hit
+      }
+      if(hit)return true
+    }
+    return false
+  }
+  for(const tile of tiles.values()){
+    tile.base=batch(data,tile.ids,null,floor,material)
+    root.add(tile.base)
+    await new Promise(resolve=>requestAnimationFrame(resolve))
+  }
+  landscape(data,root,floor)
+  town.add(root)
+  function update(x,z,distance){
+    for(const [id,tile] of tiles){
+      const dx=Math.max(0,Math.abs(x-cx+750-id[0]*500)-250)
+      const dz=Math.max(0,Math.abs(z-cz+750-id[1]*500)-250)
+      const near=distance<750&&Math.hypot(dx,dz)<(tile.active?320:250)
+      if(near&&!tile.fine&&!tile.pending&&(!tile.retry||Date.now()>tile.retry)){
+        tile.pending=true
+        fetch('/tiles/'+id+'.json').then(r=>r.json()).then(rows=>{
+          tile.fine=batch(data,tile.ids,new Map(rows.map(row=>[row[0],row])),floor,material)
+          render()
+        }).catch(()=>{tile.retry=Date.now()+30000}).finally(()=>{tile.pending=false})
+      }
+      const active=near&&!!tile.fine
+      if(active!==!!tile.active){
+        root.remove(active?tile.base:tile.fine)
+        root.add(active?tile.fine:tile.base)
+        tile.active=active
+      }
+    }
+  }
+  function pathNear(x,z,free){
+    // Choose the closest reachable sample on a mapped pedestrian route.
+    let best,score=120
+    for(const kind of ['pedestrian','footway','path'])for(const line of data.layers[kind]||[]){
+      for(let i=1;i<line.length;i++){
+        const [a,b]=line[i-1],[c,d]=line[i]
+        const length=Math.hypot(c-a,d-b)
+        const steps=Math.ceil(length/3)
+        if(Math.hypot(x-a,z-b)>length+score+10)continue
+        for(let j=0;j<=steps&&steps;j++){
+          const X=a+(c-a)*j/steps,Z=b+(d-b)*j/steps
+          const delta=Math.abs(Math.hypot(X-x,Z-z)-10)
+          if(delta<score&&free(X,Z)){best=[X,Z];score=delta}
+        }
+      }
+    }
+    return best
+  }
+  return {floor,inside,update,pathNear,names:data.names}
+}

@@ -14,8 +14,8 @@ function view(rows,user){
 export async function handle(req,store){
   const mapped=new URL(req.url).searchParams.get('model')==='bng1'
   const key=mapped?'bng1':'town'
-  const min=mapped?[-213,-18,-109]:[-100,-3,-56]
-  const max=mapped?[213,55,109]:[100,32,56]
+  const min=mapped?[-1086,-32,-1018]:[-100,-3,-56]
+  const max=mapped?[915,80,983]:[100,32,56]
   const client=req.headers.get('x-visitor')
   if(!/^[\da-f-]{36}$/i.test(client||''))return fail('Missing browser identity')
   const user=createHash('sha256').update(client).digest('hex')
@@ -38,7 +38,8 @@ export async function handle(req,store){
     const rows=current?.data||[]
     if(type==='idea'){
       if(!title||!text||!Array.isArray(point)||point.length!==3||
-        !point.every((v,k)=>Number.isFinite(v)&&v>=min[k]&&v<=max[k]))
+        !point.every((v,k)=>Number.isFinite(v)&&v>=min[k]&&v<=max[k])||
+        (mapped&&Math.hypot(point[0]+85.25,point[2]+17.96)>1000.001))
         return fail('Choose a place and add a title and description.')
       rows.unshift({...item,title,point,votes:[],replies:[]})
     }else{
