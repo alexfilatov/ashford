@@ -8,6 +8,7 @@ import {paint} from './minimap.js'
 import {skins} from './skins.js'
 import {people} from './people.js'
 import {actions as futureActions} from './vision.js'
+import {futureStreet} from './future.js'
 import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
@@ -28,10 +29,11 @@ sun.shadow.camera.updateProjectionMatrix()
 sun.shadow.mapSize.set(3072,3072)
 sun.shadow.normalBias=.085
 sun.shadow.bias=-.00025
-scene.add(sun,new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85))
+const ambient=new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85)
+scene.add(sun,ambient)
 const sky=legacy?null:oilSky(()=>render())
 const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
-let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null,future=false,setPaving=()=>{}
+let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null,future=false,setPaving=()=>{},setFurniture=()=>{}
 const keys=new Set(),fingers=new Map()
 // Third-person walker. boom is the chosen camera distance and reach the one that fits between walls.
 const person=avatar(),stick={x:0,y:0},touch=matchMedia('(pointer:coarse)')
@@ -92,6 +94,10 @@ function setVersion(value,explain=true){
   $('#concept').hidden=!future
   $('#plan-open').hidden=!future
   setPaving(future)
+  setFurniture(future)
+  sun.intensity=future?1.12:2.2
+  ambient.intensity=future?1.25:1.85
+  if(!legacy){scene.background=future?new T.Color(0x526171):sky;if(scene.fog)scene.fog.color.set(future?0x526171:0xd5ded8)}
   document.body.classList.toggle('future-view',future)
   const url=new URL(location.href)
   future?url.searchParams.set('vision','future'):url.searchParams.delete('vision')
@@ -503,6 +509,7 @@ load().then(model=>{
     town.getObjectByName('Facades').material.map.anisotropy=4
     streetPaving(mesh.material,render)
     setPaving=mesh.material.userData.setFuture||(()=>{})
+    setFurniture=futureStreet(scene,originalFloor)
     setVersion(new URLSearchParams(location.search).get('vision')==='future',false)
     plantTrees(town,originalFloor)
     // Slats and bollards are below the mesh collision slice. Rasterise their
@@ -800,8 +807,7 @@ function showFuturePlan(selectedAction){
     button.onclick=()=>{
       showFuturePlan(action)
       if(action.where){
-        if(walking)arrive(action.where[0]-10,action.where[1]-5,action.where[0],action.where[1])
-        else{target.set(action.where[0],floor(action.where[0],action.where[1])+1.5,action.where[1]);yaw=2.94;pitch=.42;distance=92;render()}
+        walkTo(action.where[0],action.where[1])
       }
     }
   }
