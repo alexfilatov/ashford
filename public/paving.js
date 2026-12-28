@@ -9,16 +9,26 @@ export function streetPaving(material,render){
   plan.flipY=grain.flipY=false
   grain.wrapS=grain.wrapT=T.RepeatWrapping
   plan.anisotropy=grain.anisotropy=8
+  let future=0
+  material.userData.setFuture=value=>{future=value?1:0;if(material.userData.futureUniform)material.userData.futureUniform.value=future;render()}
   material.onBeforeCompile=shader=>{
     shader.uniforms.streetPlan={value:plan}
     shader.uniforms.surfaceGrain={value:grain}
-    shader.fragmentShader='uniform sampler2D streetPlan, surfaceGrain;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+    shader.uniforms.futureHighStreet={value:0}
+    material.userData.futureUniform=shader.uniforms.futureHighStreet
+    shader.uniforms.futureHighStreet.value=future
+    shader.fragmentShader='uniform sampler2D streetPlan, surfaceGrain; uniform float futureHighStreet;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
       #include <map_fragment>
       vec2 p=(vMapUv-.5)*vec2(424.,216.);
       float row=p.y-.225*p.x+32.;
       vec2 sheet=vec2(p.x/200.,row/112.);
       vec2 uv=sheet+vec2(1.-step(0.,p.x),.5*step(0.,p.x));
       vec3 surface=textureGrad(streetPlan,uv,dFdx(sheet),dFdy(sheet)).rgb;
+      float asphalt=1.-smoothstep(.02,.12,distance(surface,vec3(80.,84.,90.)/255.));
+      float roadPaint=step(.61,min(surface.r,surface.g))*step(.64,surface.b);
+      float yellowPaint=1.-smoothstep(.1,.2,distance(surface,vec3(212.,184.,107.)/255.));
+      float futurePaving=max(max(asphalt,roadPaint),yellowPaint)*futureHighStreet;
+      surface=mix(surface,vec3(.52,.51,.49),futurePaving);
       float inPlan=step(abs(p.x),199.97)*step(abs(row-28.),27.97);
       float weight=inPlan*smoothstep(.035,.22,max(surface.r,surface.b));
       // Clay blocks turn 45 degrees to the direction of the footway.

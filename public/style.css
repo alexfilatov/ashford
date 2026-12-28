@@ -4,6 +4,18 @@ body{margin:0;overflow:hidden;background:#d8e7e1}
 header,.logo,.bar,.modes,.actions{display:flex;align-items:center;gap:10px}
 header,.bar{justify-content:space-between}
 header{height:64px;background:var(--paper);padding:0 4%;border-bottom:1px solid #13393619}
+#versions{display:flex;align-items:center;gap:2px;background:#e8eee7;border-radius:24px;padding:3px}
+#versions button{padding:7px 12px;background:transparent;font-size:13px;white-space:nowrap}
+#versions button.on{background:var(--green);color:white}
+#concept{position:absolute;top:22px;left:50%;transform:translateX(-50%);padding:7px 12px;border-radius:16px;background:#fffdf6ed;color:#143937;font-size:12px;font-weight:750;letter-spacing:.04em}
+#plan-open{position:absolute;top:75px;right:18px;background:var(--green);color:white;box-shadow:0 2px 8px #0002}
+#vision-intro{width:min(420px,92vw);border:0;border-radius:18px;background:var(--paper);color:inherit;padding:24px;box-shadow:0 10px 40px #0003}
+#vision-intro::backdrop{background:#102d2b66}
+#vision-intro h2{margin:0;font:600 25px Georgia}
+#vision-intro button{background:var(--green);color:white}
+.plan-area,.plan-status{font-weight:650}
+.plan-status{color:#315c46}
+.plan-card.selected{outline:2px solid var(--green)}
 .logo{font-size:21px;letter-spacing:-.8px}
 em{font-family:Georgia;font-weight:400}
 main{position:fixed;inset:64px 0 0;background:radial-gradient(#fffdf4,#c4ded8)}
@@ -44,7 +56,8 @@ article p{margin:5px 0}
 .pin{position:absolute;transform:translate(-50%,-110%);pointer-events:auto;background:var(--accent);padding:6px 10px;box-shadow:0 2px 5px #1115;border:2px solid white}
 .pin:after{content:'';position:absolute;bottom:-8px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:var(--accent);border-bottom:none}
 [hidden]{display:none!important}
-@media(max-width:850px){.caption{display:none}aside{top:auto;bottom:0;right:0;max-height:60dvh;width:100%;border-radius:20px 20px 0 0;padding-bottom:30px}.logo{font-size:18px;gap:5px}#hint{font-size:12px}.modes{left:12px}.tools{right:12px}#feed{padding:9px 12px}}
+@media(max-width:850px){.caption{display:none}aside{top:auto;bottom:0;right:0;max-height:60dvh;width:100%;border-radius:20px 20px 0 0;padding-bottom:30px}.logo{font-size:18px;gap:5px}#hint{font-size:12px}.modes{left:12px}.tools{right:12px}#feed{padding:9px 12px}header{padding:0 10px}header .actions{gap:4px}#versions button{font-size:12px;padding:6px 8px}#concept{top:70px;left:50%;font-size:11px}#plan-open{top:110px;right:10px}}
+@media(max-width:390px){#versions button{padding:5px 6px;font-size:11px}.logo{font-size:15px}header .logo svg{width:26px}}
 #places,.credits{position:absolute;background:#fffdf6f2;border-radius:22px;padding:8px 14px}
 #places{top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;white-space:nowrap}
 #places[hidden]{display:none}

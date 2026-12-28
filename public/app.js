@@ -7,6 +7,7 @@ import {oilAll,oilSky} from './oil.js'
 import {paint} from './minimap.js'
 import {skins} from './skins.js'
 import {people} from './people.js'
+import {actions as futureActions} from './vision.js'
 import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
@@ -30,7 +31,7 @@ sun.shadow.bias=-.00025
 scene.add(sun,new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85))
 const sky=legacy?null:oilSky(()=>render())
 const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
-let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null
+let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null,future=false,setPaving=()=>{}
 const keys=new Set(),fingers=new Map()
 // Third-person walker. boom is the chosen camera distance and reach the one that fits between walls.
 const person=avatar(),stick={x:0,y:0},touch=matchMedia('(pointer:coarse)')
@@ -80,6 +81,26 @@ function reset(walk=false){
   reach=boom
   if(walk)canvas.focus({preventScroll:true})
   render()
+}
+function setVersion(value,explain=true){
+  if(legacy)return
+  future=!!value
+  $('#today').classList.toggle('on',!future)
+  $('#future').classList.toggle('on',future)
+  $('#today').setAttribute('aria-pressed',String(!future))
+  $('#future').setAttribute('aria-pressed',String(future))
+  $('#concept').hidden=!future
+  $('#plan-open').hidden=!future
+  setPaving(future)
+  document.body.classList.toggle('future-view',future)
+  const url=new URL(location.href)
+  future?url.searchParams.set('vision','future'):url.searchParams.delete('vision')
+  history.replaceState(null,'',url)
+  render()
+  if(future&&explain&&!sessionStorage.futureIntro){
+    sessionStorage.futureIntro='1'
+    $('#vision-intro').showModal()
+  }
 }
 // Stand at x,z and look towards X,Z.
 function arrive(x,z,X,Z,tilt=.1){
@@ -481,6 +502,8 @@ load().then(model=>{
     mesh.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     town.getObjectByName('Facades').material.map.anisotropy=4
     streetPaving(mesh.material,render)
+    setPaving=mesh.material.userData.setFuture||(()=>{})
+    setVersion(new URLSearchParams(location.search).get('vision')==='future',false)
     plantTrees(town,originalFloor)
     // Slats and bollards are below the mesh collision slice. Rasterise their
     // footprints on the same quarter-metre grid as building walls.
@@ -753,6 +776,37 @@ function closePanel(){
 }
 $('#close').onclick=closePanel
 $('#feed').onclick=$('#back').onclick=list
+$('#today').onclick=()=>setVersion(false,false)
+$('#future').onclick=()=>setVersion(true)
+$('#vision-ok').onclick=()=>$('#vision-intro').close()
+$('#plan-open').onclick=()=>showFuturePlan()
+function showFuturePlan(selectedAction){
+  openPanel('future-plan')
+  node('h1',selectedAction?.title||'High Street action plan')
+  node('p','Possible future · concept for discussion. Proposed changes need site checks and agreement from the relevant owners and authorities.')
+  if(selectedAction){
+    node('p',selectedAction.area,section,'plan-area')
+    node('p',selectedAction.status,section,'plan-status')
+    node('h2','Next step')
+    node('p',selectedAction.next)
+    node('h2','People and checks')
+    node('p',selectedAction.tags.join(' · '))
+  }
+  node('h2',selectedAction?'Other actions along the High Street':'Across the High Street')
+  for(const action of futureActions){
+    const button=node('button',action.title,section,'card plan-card')
+    node('small',action.area+' · '+action.status,button)
+    if(action===selectedAction)button.classList.add('selected')
+    button.onclick=()=>{
+      showFuturePlan(action)
+      if(action.where){
+        if(walking)arrive(action.where[0]-10,action.where[1]-5,action.where[0],action.where[1])
+        else{target.set(action.where[0],floor(action.where[0],action.where[1])+1.5,action.where[1]);yaw=2.94;pitch=.42;distance=92;render()}
+      }
+    }
+  }
+  node('small','These are proposed investigation steps. No business, funding, vehicle restriction, licence or works approval is implied.')
+}
 function list(){
   openPanel('list')
   draft=null
