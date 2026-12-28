@@ -18,12 +18,21 @@
 <div class="tools"><button id="home" title="Reset view" aria-label="Reset view">⌂</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
 <div id="stick" aria-hidden="true" hidden><i></i></div><button id="jump" hidden>Jump</button>
 <button id="minimap" aria-label="Open the map to jump to another place" hidden><canvas></canvas></button>
-<div id="gestures" role="group" aria-label="Gestures" hidden></div><button id="nearby" hidden></button>
+<div id="gestures" role="group" aria-label="Gestures and nearby voice" hidden><div id="voice-controls" hidden>
+<button id="voice" type="button">Voice</button><button id="voice-exit" hidden>Leave</button>
+<span id="voice-status" role="status"></span></div></div><button id="nearby" hidden></button>
 <div id="hint">Loading High Street…</div>
 <div id="places"><select aria-label="Jump to a landmark"><option value="">Go to a place</option></select><a href="#" id="street" target="_blank" rel="noopener">Street View ↗</a></div>
 <div class="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="/sources.html" target="_blank">Google imagery &amp; data</a> · <a id="version" href="/?legacy">Original model</a></div>
 </main>
 <aside hidden><div class="bar"><button id="back">‹ All ideas</button><button id="close" aria-label="Close">×</button></div><section></section></aside>
+<dialog id="voice-dialog" aria-labelledby="voice-title">
+<h2 id="voice-title">Talk to nearby walkers</h2>
+<p>Joining turns on your microphone. Up to four nearby walkers who join can hear you. Voices fade beyond 3 metres and stop at 12 metres.</p>
+<p>Conversations are public. Direct connections can reveal your IP address to other callers. Use Mute to listen, or Leave to turn off your microphone.</p>
+<p id="voice-error" role="alert"></p>
+<div class="actions"><button id="voice-cancel">Cancel</button><button id="voice-start">Join voice</button></div>
+</dialog>
 <dialog id="atlas" aria-label="Map of Ashford">
 <div class="bar"><h2>Jump to a place</h2><div class="modes"><button id="near" class="on">High Street</button><button id="far">1 km</button></div><button id="leave" aria-label="Close map"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 4 10 10M14 4 4 14"/></svg></button></div>
 <canvas aria-label="Tap the map to jump there"></canvas><div id="stops"></div>

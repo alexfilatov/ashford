@@ -328,6 +328,7 @@ function walkTo(x,z){
 window.onresize=()=>{resize();render()}
 const keyName=e=>({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'}[e.key]||e.key.toLowerCase())
 window.onkeydown=e=>{
+  if($('#voice-dialog').open)return
   if(e.key==='Escape'){closePanel();$('#matches').hidden=true}
   if(e.target.matches('input,textarea,select'))return
   if(!walking||!panel.hidden||$('#atlas').open||e.ctrlKey||e.metaKey||e.altKey)return

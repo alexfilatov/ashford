@@ -25,6 +25,14 @@ Walk through a map-based reconstruction of Ashford High Street, Kent and suggest
 - Use Go to a place to visit a landmark. Street View opens a Google panorama near your walking position or orbit target. The camera heading is approximate. Google chooses the nearest available panorama.
 - Choose Original model to see pre-mapping discussions. The old site used an arbitrary layout so moving pins automatically would misrepresent their locations.
 
+## Nearby voice
+
+In Walk mode, make your character visible and select **Voice** then **Join voice**. Only people who also join can hear you. Up to four neighbours connect at a time. Volume is full within 3 m, fades with horizontal avatar distance and reaches zero at 12 m. Walls do not block voices. Use **Mute** to listen or **Leave** to release the microphone. Hiding another walker ends your call with them. Switching to Explore, hiding your own character, leaving the tab or losing the live connection ends voice.
+
+Deploy the live Worker from step 3 before publishing the browser assets. Voice stays hidden until the Worker advertises support. Test in two visible browser windows over HTTPS or on localhost, using headphones. Meet at the same landmark, separate and return. Run `npm run test:live` with no other local visitors.
+
+The Durable Object matches walkers by reported position and sends only paired browsers each other's WebRTC setup messages. Audio travels directly between browsers. The app does not record it. Other participants may discover your IP address or record audio, and positions are self-reported. Do not treat proximity as a private conversation. Cloudflare STUN assists direct connections. A TURN relay is not configured, so some restricted networks may prevent calls.
+
 ## Local preview
 
 Use Node 22.12+ and npm.

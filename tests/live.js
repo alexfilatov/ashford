@@ -10,6 +10,8 @@ async function join(){
     if(data==='pong')return me.pong=true
     const m=JSON.parse(data)
     me.messages++
+    if(m.links)me.links=m.links
+    if(m.from)me.signal=m
     if(m.you)me.id=m.you
     if(m.name)me.name=m.name
     if(m.refused)me.refused=true
@@ -65,4 +67,38 @@ test('one address cannot fill the town',async()=>{
   await wait(300)
   assert.equal(all.filter(p=>p.closed===4001).length,1)
   for(const p of all)if(!p.closed)p.ws.close()
+})
+test('voice requires two nearby opt-ins, routes privately and closes on separation or hiding',async t=>{
+  const a=await join(),b=await join(),c=await join()
+  t.after(()=>{for(const p of [a,b,c])p.ws.close()})
+  const walk=(p,x)=>p.say({place:[x,0,0,0,0]})
+  walk(a,0);walk(b,3);walk(c,20)
+  a.say({voice:true});c.say({voice:true})
+  await wait(150)
+  assert.equal(a.links,undefined)
+  b.say({voice:true})
+  await wait(150)
+  const [[id,key]]=a.links
+  assert.equal(id,b.id)
+  assert.deepEqual(b.links,[[a.id,key]])
+  const msg={type:'ice',data:'candidate:example',key}
+  a.say({...msg,to:b.id})
+  a.say({...msg,to:c.id})
+  await wait(150)
+  assert.deepEqual(b.signal,{...msg,from:a.id})
+  assert.equal(c.signal,undefined)
+  walk(b,-12)
+  await wait(150)
+  assert.deepEqual(a.links,[])
+  assert.deepEqual(b.links,[])
+  walk(b,3)
+  await wait(150)
+  assert.notEqual(a.links[0][1],key)
+  b.signal=null
+  a.say({...msg,to:b.id})
+  a.say({block:b.id})
+  await wait(150)
+  assert.equal(b.signal,null)
+  assert.deepEqual(b.links,[])
+  assert.deepEqual(a.links,[])
 })

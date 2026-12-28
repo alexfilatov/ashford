@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "test": "node --test tests/api.js tests/frontages.js",
+    "test": "node --test tests/api.js tests/frontages.js tests/voice.js",
     "live": "npx --yes wrangler@4.177.0 dev --config live/wrangler.toml --port 8787",
     "test:live": "node --test tests/live.js"
   },

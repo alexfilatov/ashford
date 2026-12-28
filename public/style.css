@@ -135,3 +135,14 @@ header .actions{gap:8px}
 #gestures button{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;box-shadow:0 3px 15px #162a2733}
 .fitting #people,.fitting #gestures{display:none}
 @media(max-width:850px){#gestures{left:12px;bottom:216px}#nearby{bottom:278px}#here{padding:9px 11px}}
+#voice-controls{display:flex;align-items:center;gap:5px;order:1;position:relative}
+#voice-controls button{width:auto;padding:0 14px;border-radius:24px}
+#voice.live{background:#a13126;color:white}
+#voice-status:not(:empty){position:absolute;bottom:54px;right:0;white-space:nowrap;padding:5px 10px;background:var(--paper);border-radius:18px;font-size:12px;font-weight:650;box-shadow:0 2px 10px #162a2733}
+#voice-dialog{width:min(380px,92vw);border:none;border-radius:20px;background:var(--paper);color:inherit;padding:24px}
+#voice-dialog::backdrop{background:#102d2b66}
+#voice-dialog h2{margin:0;font-size:22px}
+#voice-dialog .actions{justify-content:flex-end}
+#voice-start{background:var(--green);color:white}
+#voice-error{color:#a13126}
+@media(max-width:480px){#gestures{gap:4px}#gestures button{height:42px;width:42px}#voice-controls button{padding:0 10px}#voice-status:not(:empty){bottom:auto;top:48px}}

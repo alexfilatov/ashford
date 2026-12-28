@@ -1,3 +1,4 @@
+import {voiceChat} from './voice.js'
 import * as T from 'three'
 import {avatar} from './avatar.js'
 // The live server. If this address is ever empty, the site simply shows no other people.
@@ -30,13 +31,16 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
       const m=JSON.parse(data)
       if(m.you){
         you=m.you
+        voice.ready(!!m.voiceAvailable)
         wait=1000
         sent=''
+        sentAt=0
         others.clear()
         // Keep the same name, and so the same jacket, after a lost connection or a hidden tab.
         if(name||shown)say({name:name||shown})
         shown||=name||m.name
       }else if(m.name)shown=m.name
+      if(m.from||m.links)return voice.receive(m,you)
       jacket.color.set(colour(shown))
       if(m.refused)refused()
       for(const [id,label,place] of m.set||[])if(id!==you)update(id,label,place)
@@ -59,6 +63,7 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
     }
   }
   function gone(){
+    voice.ready(false)
     you=undefined
     count=0
     for(const id of [...others.keys()])drop(id)
@@ -72,6 +77,7 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
     gone()
   }
   const say=m=>{if(ws?.readyState===1)ws.send(JSON.stringify(m))}
+  const voice=voiceChat(say,others,muted)
   setInterval(()=>{if(ws?.readyState===1)ws.send('ping')},25000)
   document.addEventListener('visibilitychange',()=>document.hidden?leave():connect())
   addEventListener('online',()=>{wait=1000;if(!ws)connect()})
@@ -97,6 +103,7 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
     p.at=now
   }
   function drop(id){
+    voice.drop(id)
     others.get(id)?.tag.remove()
     others.delete(id)
   }
@@ -166,11 +173,13 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
   // Tell the others where I am, at most five times a second and only when it changes.
   function report(me){
     const now=performance.now()
-    if(!you||now-sentAt<200)return
+    if(!you)return
+    voice.move(hidden?null:me)
+    if(me&&!hidden&&now-sentAt<200)return
     const text=JSON.stringify({place:me&&!hidden?[me.x,me.z,turn(0,me.facing),me.pace,me.air].map(v=>+v.toFixed(2)):null})
     if(text===sent||(!sent&&!me))return
     sent=text
-    sentAt=now
+    sentAt=me&&!hidden?now:0
     ws?.readyState===1&&ws.send(text)
   }
   function act(kind){
@@ -228,6 +237,7 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
     node('span','Let others see my character when I walk',agree)
     box.onchange=()=>{
       hidden=!box.checked
+      if(hidden)report(null)
       localStorage.playerHidden=hidden?'1':''
       sentAt=0
     }
@@ -244,12 +254,15 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
     node('button','Go to them',section,'cta').onclick=()=>others.has(id)?visit(others.get(id).now):open()
     node('button','Hide this person',section,'card photo-start').onclick=()=>{
       muted.add(id)
+      voice.drop(id)
+      say({block:id})
       open()
       news()
     }
-    node('small','Hiding removes their character and name for you, until they or you leave.')
+    node('small','Hiding ends voice with them and removes their character and name for you, until they or you leave.')
   }
   $('#here').onclick=open
+  addEventListener('pagehide',leave)
   connect()
   return {step,place,report,act,dots:()=>visible().map(p=>[p.now.x,p.now.z,p.id]),
     mine:()=>[mine.kind,(performance.now()-mine.at)/1000],go:id=>visit(others.get(id).now),label:id=>others.get(id)?.name}
