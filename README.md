@@ -53,7 +53,7 @@ Each row of `survey/frontages.json` gives the OSM ID and edge index separated by
 
 survey/photos.py holds the Commons wall measurements including the Commons photo, the four corners of the real frontage, its height and the OSM edges it covers, measured in metres from the viewer's left. Running it downloads missing originals to survey/input/photos, straightens them and writes one JPEG per wall to public/photos. Pass wall names to rebuild only those. Heights come from the photo's proportions and are checked against LiDAR. The photographed wall sets the eaves and the roof meets it. Gables use a skyline. Edges without a photo keep generated walls.
 
-Check every new wall in Walk mode, including its neighbours and roof line, and add its credit to public/sources.html. Do not use Google Street View as a source: its terms do not allow it. The paving shader uses 35.jpg. Tree foliage is generated locally.
+Check every new wall in Walk mode, including its neighbours and roof line, and add its credit to public/sources.html. Do not use Google Street View as a source: its terms do not allow it. Tree foliage is generated locally.
 
 survey/oil.py repaints those pictures as oils, stroke by stroke, into public/oil under the same names, with a sky and a tile of loose brushwork. The page shows public/oil in place of public/photos, and public/oil.js lays the loose brushwork over everything else. Run it again after changing a Commons photograph.
 
@@ -68,6 +68,7 @@ python3 survey/prepare.py
 cp survey/input/data.json survey/features.json
 python3 survey/photos.py
 python3 survey/oil.py
+python3 survey/paving.py
 python3 survey/model.py
 bash survey/fetch-wide.sh
 python3 survey/satellite.py
@@ -80,7 +81,9 @@ Coordinates are in metres, with x = British National Grid easting − 601030, y 
 
 The district index in public/tiles/district.json contains 8 m terrain samples, satellite colours, footprints, street paths and searchable labels. Contains modified Copernicus Sentinel data 2025. The satellite script reads four TIFF blocks from the specified 25 August 2025 Sentinel-2 scene. Its ranges depend on that scene's grid. The 16 numbered 500 m tiles contain detailed roof meshes indexed against the district file. Rebuild and publish the entire directory together. The client renders simplified buildings first, downloads nearby roof tiles and fades façade details with viewing distance. The original model loads independently if the wider index is missing.
 
-The fountain, 26 benches and bollards are built by `survey/street.py`. Panoramas 41–43 show a recessed tiled basin with a metal grate and no visible jet. The fountain position, seat locations and dimensions are approximate. Scene metadata carries their walking boundaries and the 56 central tree locations into the viewer. `public/trees.js` builds branching trunks and instanced leaf sprays for those trees. Low LiDAR readings under the crowns are supplemented by estimated heights from the street views. The outer district keeps its simplified trees.
+Run `survey/paving.py` after changing street furniture or kerbs. It checks tree pits, benches and bollards against the road and parking bays and generates `public/surfaces.png` and `public/grain.png`. The shader in `public/paving.js` combines the street plan with repeating herringbone brick, stone and asphalt textures. Kerbs and markings are estimates from the panoramas.
+
+The fountain, 20 benches and bollards are built by `survey/street.py`. Panoramas 41–43 show a recessed tiled basin with a metal grate and no visible jet. The fountain position, seat locations and dimensions are approximate. Scene metadata carries their walking boundaries and the 56 central tree locations into the viewer. `public/trees.js` builds branching trunks and instanced leaf sprays for those trees. Low LiDAR readings under the crowns are supplemented by estimated heights from the street views. The outer district keeps its simplified trees.
 
 The local correction in `survey/footprints.py` closes the gap between 25 and 27 High Street in the mesh, panorama projection and walking map. The original OSM outlines remain in `survey/features.json`. Panorama 43 and the LiDAR roof heights show continuous coverage here. The rear boundary is estimated.
 

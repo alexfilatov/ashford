@@ -53,7 +53,7 @@ export function oil(material,{own=false,strength=1}={}){
   return material
 }
 export function oilAll(root){
-  root.traverse(m=>{if(m.material)oil(m.material,{strength:m.name?.startsWith('Photo')?.22:1})})
+  root.traverse(m=>{if(m.material)oil(m.material,{strength:m.name==='Ground'?.1:m.name?.startsWith('Photo')?.22:1})})
 }
 export function oilSky(done){
   const sky=new T.TextureLoader().load('/oil/sky.jpg',done)

@@ -1,5 +1,6 @@
 import {district,cx,cz,radius,roofTiles,brickwork} from './district.js'
 import * as T from 'three'
+import {streetPaving} from './paving.js'
 import {plantTrees} from './trees.js'
 import {avatar} from './avatar.js'
 import {oilAll,oilSky} from './oil.js'
@@ -478,34 +479,7 @@ load().then(model=>{
     for(let i=0;i<p.count;i++)elevation[(p.getX(i)+212)/2+213*(p.getZ(i)+108)/2]=p.getY(i)
     mesh.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     town.getObjectByName('Facades').material.map.anisotropy=4
-    const paving=new T.TextureLoader().load('/oil/35.jpg',render)
-    paving.flipY=false
-    paving.colorSpace=T.SRGBColorSpace
-    paving.anisotropy=4
-    mesh.material.onBeforeCompile=shader=>{
-      shader.uniforms.pavingPhoto={value:paving}
-      shader.fragmentShader='uniform sampler2D pavingPhoto;\n'+shader.fragmentShader.replace('#include <map_fragment>', `
-        #include <map_fragment>
-        vec2 meters = vMapUv * vec2(424.,216.);
-        vec2 local = vec2(meters.x*.98+meters.y*.2,meters.y*.98-meters.x*.2);
-        // Mirror a patch of brickwork outside Café Madeleine. Keep grass and roads clear.
-        vec2 tile=abs(fract(local/vec2(4.2,2.4))*2.-1.);
-        vec2 spot=(vec2(110.,361.)+tile*vec2(202.,69.))/vec2(360.,480.);
-        // Divide by a blurred copy, so that shadows in the photograph do not repeat down the street.
-        vec3 brick=texture2D(pavingPhoto,spot).rgb*vec3(0.304,0.237,0.227)/max(textureLod(pavingPhoto,spot,4.).rgb,vec3(.05));
-        float paved=smoothstep(.065,.13,diffuseColor.r-diffuseColor.g);
-        // Pale areas are pavement: staggered stone slabs. Roads are darker and grass is greener.
-        float slabs=(1.-paved)*smoothstep(.34,.44,diffuseColor.r)*step(diffuseColor.g,diffuseColor.r);
-        vec2 slab=meters/vec2(.75,.5);
-        slab.x+=.5*mod(floor(slab.y),2.);
-        float stone=fract(sin(dot(floor(slab),vec2(12.99,78.23)))*4375.85);
-        vec2 rim=abs(fract(slab)-.5);
-        float gap=max(step(.487,rim.x),step(.48,rim.y))*(1.-smoothstep(8.,26.,length(vViewPosition)));
-        vec3 paving=vec3(dot(diffuseColor.rgb,vec3(.33)))*vec3(.93,.89,.83)*(1.+(stone-.5)*.2*(1.-smoothstep(25.,70.,length(vViewPosition))))*(1.-gap*.38);
-        diffuseColor.rgb=mix(diffuseColor.rgb,paving,slabs);
-        diffuseColor.rgb=mix(diffuseColor.rgb,brick*1.32,paved*.96*(1.-smoothstep(10.,40.,length(vViewPosition))));
-      `)
-    }
+    streetPaving(mesh.material,render)
     plantTrees(town,originalFloor)
     // Slats and bollards are below the mesh collision slice. Rasterise their
     // footprints on the same quarter-metre grid as building walls.
@@ -513,6 +487,11 @@ load().then(model=>{
       for(let i=-5;i<=5;i++)for(let j=-1;j<=1;j++){
         walls.add(key(x+i*.18*Math.cos(a)-j*.21*Math.sin(a),z+i*.18*Math.sin(a)+j*.21*Math.cos(a)))
       }
+    }
+    // The raised grass bed between the four Park Mall seats.
+    const [lx,lz,angle]=town.userData.lawn
+    for(let i=-26;i<=26;i++)for(let j=-7;j<=7;j++){
+      walls.add(key(lx+.2*(i*Math.cos(angle)-j*Math.sin(angle)),lz+.2*(i*Math.sin(angle)+j*Math.cos(angle))))
     }
     for(const [x,z] of town.userData.bollards)walls.add(key(x,z))
     for(const [x,z] of town.userData.trees){
@@ -570,7 +549,7 @@ const views={
   'Middle Row':[-25,2,-8,6],
   'St Mary’s':[-26,39,-9,60],
   'Boots':[-7,-8,-7,-18],
-  'Fountain':[82.2,15.6,87.9,10],
+  'Fountain':[83.5,13.55,87.8,9.7],
   'Valerie’s':[103,23,105.4,29.7],
   'Lower High Street':[176,22,130,24]
 }

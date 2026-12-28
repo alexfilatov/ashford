@@ -38,7 +38,10 @@ test('central trees and street furniture have walking boundaries',()=>{
   const doc=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
   const {trees,benches,bollards,fountain}=doc.scenes[0].extras
   assert.equal(trees.length,JSON.parse(readFileSync('survey/features.json')).trees.length)
-  assert.equal(benches.length,26)
+  assert.equal(benches.length,20)
+  const bandstand=benches.filter(([x,z])=>Math.hypot(x+85.25,z+17.96)<6)
+  assert.equal(bandstand.length,2)
+  assert.ok(bandstand.every(([,z,a])=>z< -21.5 && Math.cos(a)<-.95),'Seats should face Tesco on the north side')
   assert.equal(bollards.length,7)
   const [cx,cz]=fountain
   assert.equal(benches.filter(([x,z])=>Math.hypot(x-cx,z-cz)<7).length,7)

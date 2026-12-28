@@ -125,21 +125,20 @@ for kind,n,c in data['roads']:
   brush.line(coords(c),'#89847e',65 if kind!='service' else 38,joint='curve')
  if kind in ['footway','path','pedestrian','steps']:
   brush.line(coords(c),'#d3c6b2',24 if kind!='pedestrian' else 48,joint='curve')
-for kind,n,c in data['roads']:
- if n=='High Street':
-  for w,col in [(84,'#a88d7a'),(81,'#d6c8b5'),(76,'#ad9282'),(73,'#bea596')]:brush.line(coords(c),col,w,joint='curve')
 trees=[]
 for (x,z),h in data['trees']:
+ x,z=streetscape.tree_bases.get((x,z),(x,z))
  # Heights from the survey often hit the 3.5 m minimum under deciduous crowns.
  # Match the avenue and the hanging crowns in views 12–22 and 36–51.
  kind='round'
- if -120<x<-105 and z<0 or 45<x<60 and z<10:
+ if -120<x<-105 and z<0 or 45<x<60 and -3<z<10:
   kind='weeping';h=8.4
  elif -80<x<-70 and z<0:h=11.8 if x<-74 else 8.6
  elif 25<x<160 and 0<z<27:h=9.7+1.45*sin(x*1.6)
  elif abs(x+57.5)<1 and abs(z-4)<1:h=5.6
  else:h=max(6.2,h)
  trees.append([x,z,round(h,2),kind])
+ if -120<x<190 and -33<z<29:continue
  a,b=coords([(x,z)])[0]
  brush.ellipse((a-8,b-8,a+8,b+8),'#665742')
 # Stable groups with indexed geometry and a shared material per surface.
@@ -479,7 +478,7 @@ assert photos.keys()<={(id,j) for id,c in buildings for j in range(len(c))}
 # Keep attributed photographs external to the GLB.
 doc=dict(asset=dict(version='2.0',copyright='OpenStreetMap contributors (ODbL), Environment Agency copyright and/or database right 2022. All rights reserved.'),scene=0,scenes=[dict(nodes=[])],nodes=[],meshes=[],materials=[],bufferViews=[],accessors=[],images=[],textures=[])
 doc['scenes'][0]['extras']=dict(trees=trees,benches=streetscape.benches,bollards=streetscape.bollards,
- fountain=[streetscape.X,streetscape.Z,streetscape.Y])
+ lawn=streetscape.lawn_centre,fountain=[streetscape.X,streetscape.Z,streetscape.Y])
 binary=bytearray()
 def view(chunk):
  while len(binary)%4:binary.append(0)
