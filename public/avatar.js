@@ -4,7 +4,7 @@ import * as T from 'three'
 export function avatar(){
   const root=new T.Group(),body=new T.Group()
   const mat=color=>new T.MeshLambertMaterial({color})
-  const jacket=mat(0x1d6354),jeans=mat(0x33435c),skin=mat(0xb98263),hair=mat(0x2c211c),shoe=mat(0xe9e4d8),bag=mat(0xe9a63c),sole=mat(0x3a3a3a)
+  const jacket=mat(0x1d6354),jeans=mat(0x33435c),skin=mat(0xb98263),hair=mat(0x2c211c),shoe=mat(0xe9e4d8),sole=mat(0x3a3a3a)
   function part(geometry,material,parent,x,y,z,sx=1,sy=1,sz=1){
     const m=new T.Mesh(geometry,material)
     m.position.set(x,y,z)
@@ -23,8 +23,6 @@ export function avatar(){
   part(tube(.17,.27),jacket,chest,0,.29,0,1.06,1,.66)
   part(tube(.075,.2),jacket,chest,0,.485,0,1,1,1).rotation.z=Math.PI/2
   part(tube(.055,.06),skin,chest,0,.58,0)
-  part(tube(.115,.17),bag,chest,0,.3,.145,1.05,1,.62)
-  part(tube(.075,.08),bag,chest,0,.22,.215,1,1,.55)
   const head=joint(chest,0,.6)
   part(ball,skin,head,0,.105,-.006,.088,.118,.1)
   part(ball,skin,head,0,.088,-.106,.014,.018,.018)

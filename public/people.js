@@ -3,6 +3,8 @@ import {avatar} from './avatar.js'
 // The live server. If this address is ever empty, the site simply shows no other people.
 const LIVE=['localhost','127.0.0.1'].includes(location.hostname)?'ws://127.0.0.1:8787':'wss://ashford-live.ashford-ideas.workers.dev'
 const JACKETS=[0x9c3d2e,0x2f5f8f,0x6b4a86,0xb0791f,0x3f6b3a,0x8a3f63,0x37474f,0xa65a3a]
+// Picked from the name, so that everyone sees a person in the same jacket, the wearer included.
+const colour=name=>JACKETS[[...name].reduce((h,c)=>(h*33+c.codePointAt())%9973,7)%JACKETS.length]
 const BODIES=16
 const turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a))
 const icons={
@@ -11,7 +13,7 @@ const icons={
   cheer:'<circle cx="12" cy="8" r="2.5"/><path d="m4 3 4.5 8.5V21m11.5-18-4.5 8.5V21M8.5 15h7"/>'
 }
 
-export function people({scene,ground,inside,node,section,showPanel,visit,changed}){
+export function people({scene,ground,inside,node,section,showPanel,visit,changed,jacket}){
   const $=s=>document.querySelector(s)
   const others=new Map(),muted=new Set(),bodies=[]
   let ws,you,count=0,wait=1000,timer,sent='',sentAt=0,name=localStorage.playerName||'',shown='',refused=()=>{},dirty=false
@@ -31,9 +33,11 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
         wait=1000
         sent=''
         others.clear()
-        if(name)say({name})
-      }
-      if(m.name)shown=m.name
+        // Keep the same name, and so the same jacket, after a lost connection or a hidden tab.
+        if(name||shown)say({name:name||shown})
+        shown||=name||m.name
+      }else if(m.name)shown=m.name
+      jacket.color.set(colour(shown))
       if(m.refused)refused()
       for(const [id,label,place] of m.set||[])if(id!==you)update(id,label,place)
       for(const id of m.gone||[])drop(id)
@@ -76,12 +80,15 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
     let p=others.get(id)
     const now=performance.now(),next={x,z,facing,pace,air}
     if(!p){
-      p={id,now:{...next},stride:0,actAt:-1e9,colour:JACKETS[parseInt(id.slice(0,4),16)%JACKETS.length]}
+      p={id,now:{...next},stride:0,actAt:-1e9}
       p.tag=node('button','',$('#people'),'tag')
       p.tag.onclick=()=>card(id)
       others.set(id,p)
     }
-    if(p.name!==label)p.tag.textContent=p.name=label
+    if(p.name!==label){
+      p.tag.textContent=p.name=label
+      p.colour=colour(label)
+    }
     p.from=Math.hypot(x-p.now.x,z-p.now.z)>12?next:{...p.now}
     // Glide for as long as updates have been taking, so that walking stays even.
     const gap=now-(p.at??0)

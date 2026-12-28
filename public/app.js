@@ -487,7 +487,7 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
     area=result
     $('#minimap').hidden=!walking
     photos=skins({town,area,floor,render,node,visitor,section,closePanel,showPanel:openPanel,face:faceWall,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy())})
-    crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,changed:()=>{if($('#atlas').open)chart()}})
+    crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,jacket:person.jacket,changed:()=>{if($('#atlas').open)chart()}})
     $('#gestures').hidden=!walking
     setupSearch()
     const review=new URLSearchParams(location.search).get('review')
