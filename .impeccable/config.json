@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/shopfronts.html"
+        ],
+        "createdAt": "2026-12-28T23:34:03.231Z"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "public/shopfronts.html"
+        ],
+        "createdAt": "2026-12-28T23:34:03.249Z"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "public/elevations.js"
+        ],
+        "createdAt": "2026-12-28T23:34:08.916Z"
+      }
+    ]
+  }
+}
