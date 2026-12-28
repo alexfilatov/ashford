@@ -127,6 +127,39 @@ export const roofTiles=`
   }
 `
 
+// Bricks, and sash windows with frames, for the High Street. See wall() in survey/model.py.
+export const brickwork=`
+  float wallMetres=length(vViewPosition);
+  if(vUv.y>=2999.){
+    vec2 pane=vec2(vUv.x,vUv.y-3000.),d=abs(pane-.5);
+    float soft=fwidth(pane.x)+.002,bar=max(smoothstep(.43-soft,.43,d.x),smoothstep(.455-soft,.455,d.y));
+    bar=max(bar,1.-smoothstep(.018,.018+soft,d.x));
+    bar=max(bar,1.-smoothstep(.02,.02+soft,d.y));
+    bar=max(bar,.8*(1.-smoothstep(.008,.008+soft,abs(d.y-.24))));
+    vec3 glass=mix(diffuseColor.rgb*.55,vec3(.34,.43,.48),smoothstep(.25,1.25,pane.y+pane.x*.35));
+    diffuseColor.rgb=mix(glass,vec3(.82,.79,.71),bar);
+  }else if(vUv.y>=0.){
+    vec2 brick=vUv/vec2(.225,.075);
+    brick.x+=.5*mod(floor(brick.y),2.);
+    float tone=fract(sin(dot(floor(brick),vec2(12.99,78.23)))*4375.85);
+    vec2 inside=fract(brick);
+    float close=1.-smoothstep(9.,30.,wallMetres);
+    float joint=max(step(.86,inside.y),step(.95,inside.x));
+    diffuseColor.rgb*=1.+(tone-.5)*.34*(1.-smoothstep(18.,60.,wallMetres));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.5,.43),joint*.42*close);
+    float patchy=fract(sin(dot(floor(vUv/vec2(1.35,.6)),vec2(41.3,17.7)))*951.13);
+    diffuseColor.rgb*=1.+(patchy-.5)*.05;
+  }else if(vUv.y<-500.){
+    // Painted render: soft uneven patches, damp at the foot and streaks below the eaves.
+    vec2 q=vec2(vUv.x,vUv.y+1000.);
+    float cloud=sin(q.x*1.7+sin(q.y*1.3)*1.6)*sin(q.y*2.1+sin(q.x*.9)*1.9);
+    float grain=fract(sin(dot(floor(q*42.),vec2(12.99,78.23)))*4375.85)-.5;
+    float streak=sin(q.x*9.+sin(q.x*3.7)*4.);
+    diffuseColor.rgb*=1.+cloud*.035+grain*.07*(1.-smoothstep(4.,16.,wallMetres))+streak*.018;
+    diffuseColor.rgb*=mix(vec3(.74,.73,.68),vec3(1.),smoothstep(.9,2.6,q.y+cloud*.25));
+  }
+`
+
 // Repeating bays fade out at aerial distances. Only vertical faces use UVs.
 function wallMaterial(){
   const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})

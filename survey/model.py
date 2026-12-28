@@ -1,5 +1,5 @@
 """Generate the High Street glTF from prepare.py output. Units are metres."""
-import numpy as np, json, struct, io, os, random, math
+import numpy as np, json, struct, io, os, random, math, gzip
 from math import sin,cos,pi,ceil,hypot
 from PIL import Image,ImageDraw,ImageFont,ImageColor
 from shapely.geometry import Point,Polygon,LineString
@@ -25,70 +25,96 @@ def noisy(im,n):
  a=np.array(im).astype('int16')
  a+=rng.normal(0,n,(*a.shape[:2],1)).astype('int16')
  return Image.fromarray(a.clip(0,255).astype('uint8'))
-# An atlas of illustrative facades. Each label comes from a mapped POI.
-atlas=Image.new('RGB',(4096,4096))
+# An atlas of shop signs, window displays and doors. Each sign comes from a mapped POI.
+atlas=Image.new('RGB',(4096,4096),'#252b2c')
+SIGNS={'Valeries':('252427','eac082'),'Boots':('183678','ffffff'),'Tesco Express':('154880','ffffff'),'Starbucks':('203d33','ffffff'),'The George Hotel':('39302a','f7e5be'),'Santander':('cf2022','ffffff'),'Holland & Barrett':('245038','ffffff'),'Vision Express':('1c1b20','ffffff'),'Lloyds Bank':('006b45','ffffff'),'Barclays':('f6f6f6','146ba0'),'Iceland':('c3201b','ffffff'),'Greggs':('155291','ffffff')}
 styles={}
 def facade(name,storeys=3,narrow=False):
+ # Wall colour, shopfront colour and the sign's box in the atlas. The last two only for shops.
  k=(name,storeys if not name else 0,narrow if not name else False)
  if k in styles:return styles[k]
- index=len(styles);styles[k]=index
- assert index<256
  rnd=random.Random(str(k))
  brick=rnd.choice(['a36e55','934f3d','b58769','c09577','ddc6a6','eee2c9','c59b79'])
- signs={'Valeries':('252427','eac082'),'Boots':('183678','ffffff'),'Tesco Express':('154880','ffffff'),'Starbucks':('203d33','ffffff'),'The George Hotel':('39302a','f7e5be'),'Santander':('cf2022','ffffff'),'Holland & Barrett':('245038','ffffff'),'Vision Express':('1c1b20','ffffff'),'Lloyds Bank':('006b45','ffffff'),'Barclays':('f6f6f6','146ba0'),'Iceland':('c3201b','ffffff'),'Greggs':('155291','ffffff')}
  if name in ['The George Hotel','Valeries','Miles & Barr','Haart of Ashford','Skippers','IFIX 4 YOU','Kings barber']:brick='e8dcc6'
- if name=='@church':brick='968b74';storeys=1
- if name=='@kings':brick='e6d7c3';storeys=2
- im=Image.new('RGB',(256,256),'#'+brick)
+ if name=='@kings':brick='e6d7c3'
+ if not name or name.startswith('@'):
+  styles[k]=brick,None,None
+  return styles[k]
+ bg,fg=SIGNS.get(name,(rnd.choice(['213535','2d4741','252f3a','6e3830','45383a','34485c']),'fff8eb'))
+ n=sum(1 for v in styles.values() if v[2])
+ assert n<112
+ X,Y=n%4*1024,n//4*112
+ im=Image.new('RGB',(1024,112),'#'+bg)
  d=ImageDraw.Draw(im)
- def rect(x,y,w,h,c):d.rectangle((x,y,x+w-1,y+h-1),'#'+c)
- for y in range(0,256,3):
-  for x in range(-(y%2)*4,256,8):
-   c=tuple((color(brick)+rnd.randint(-10,8)).clip(0,255))
-   d.rectangle((x,y,x+6,y+1),c)
- rect(0,0,256,7,'675448');rect(0,5,256,4,'eee0c6')
- trim='f2e8d4'
- shop=name and not name.startswith('@')
- bottom=167 if shop else 251
- rows=max(1,storeys-int(bool(shop)))
- for j in range(rows):
-  y=15+round((bottom-13)*j/rows);h=int((bottom-13)/rows*.73)
-  for x in ([108] if narrow else [26,108,190]):
-   if name=='@church':
-    rect(x-2,y,43,h+3,'afa285');rect(x,y,38,h,'363634')
-    d.polygon([(x,y),(x+18,y),(x,y+37)],fill='#968b74')
-    d.polygon([(x+20,y),(x+38,y),(x+38,y+37)],fill='#968b74')
-    for a in range(8,38,10):rect(x+a,y,2,h,'bbae93')
-    continue
-   rect(x-3,y-2,45,h+5,'684e3c')
-   rect(x,y,39,h,trim)
-   rect(x+3,y+3,33,h-6,rnd.choice(['48565a','5b6767','324349','736858']))
-   rect(x+3,y+3,33,max(1,h//4),'849093')
-   rect(x+18,y,2,h,trim);rect(x,y+h//2,39,3,trim)
-   rect(x-5,y+h,49,4,trim);rect(x-5,y-4,49,4,'d9c6ad')
- if shop:
-  bg,fg=signs.get(name,(rnd.choice(['213535','2d4741','252f3a','6e3830','45383a','34485c']),'fff8eb'))
-  rect(0,163,256,93,bg);rect(0,162,256,4,'e1d4bf');rect(0,191,256,2,'b9a37b')
-  for x,w in [(9,92),(109,38),(155,92)]:
-   rect(x,196,w,49,'17282c')
-   rect(x+2,198,w-4,21,'41525c')
-   d.polygon([(x+3,200),(x+w-3,198),(x+w-3,217),(x+3,233)],fill='#627578')
-   for i in range(6,w-5,10):
-    h=rnd.randrange(3,12)
-    rect(x+i,242-h,8,h,rnd.choice(['b79c78','71634a','786a59','4f5350','ba9060']))
-   for a in range(8,w-4,14):rect(x+a,200,5,1,'e2cb9d')
-   rect(x,242,w,2,'9a8062');rect(x+w//2,196,2,47,bg)
-  rect(109,241,38,15,'273738');rect(128,223,2,9,'e6c287')
-  label={'Valeries':'VALERIE’S','The George Hotel':'THE GEORGE'}.get(name,name)
-  font=FONTS+('/DejaVuSerif.ttf' if name in ['Valeries','The George Hotel'] else '/DejaVuSans-Bold.ttf')
-  size=20
-  while True:
-   f=ImageFont.truetype(font,size)
-   if d.textlength(label,font=f)<236 or size<8:break
-   size-=1
-  d.text((128,178),label,font=f,fill='#'+fg,anchor='mm')
- atlas.paste(noisy(im,3),((index%16)*256,(index//16)*256))
- return index
+ d.rectangle((0,0,1023,5),'#e1d4bf');d.rectangle((0,104,1023,111),'#b9a37b')
+ label={'Valeries':'VALERIE’S','The George Hotel':'THE GEORGE'}.get(name,name)
+ font=FONTS+('/DejaVuSerif.ttf' if name in ['Valeries','The George Hotel'] else '/DejaVuSans-Bold.ttf')
+ size=72
+ while d.textlength(label,font=ImageFont.truetype(font,size))>940:size-=2
+ f=ImageFont.truetype(font,size)
+ dark=tuple(int(v*.55) for v in color(bg))
+ d.text((515,59),label,font=f,fill=dark,anchor='mm')
+ d.text((512,56),label,font=f,fill='#'+fg,anchor='mm')
+ atlas.paste(noisy(im,2),(X,Y))
+ styles[k]=brick,bg,(X,Y,1024,112)
+ return styles[k]
+def display(seed):
+ # A lit shop interior behind glass, with stock on two shelves.
+ rnd=random.Random(seed);w,h=512,224
+ im=Image.new('RGB',(w,h));d=ImageDraw.Draw(im)
+ for y in range(h):d.line((0,y,w,y),fill=tuple(int(a+(b-a)*y/h) for a,b in zip((92,88,78),(34,36,37))))
+ for x in range(20,w,62):d.ellipse((x,8,x+20,14),fill='#fff2cf')
+ for x in range(0,w,rnd.choice([96,128])):d.rectangle((x,20,x+3,h),'#4d4a43')
+ stock=['b79c78','8a4f4a','786a59','5f7a86','c08a4e','d9cfb8','4d6b57','a9b4b8']
+ for base,tall in [(118,46),(212,78)]:
+  x=6
+  while x<w-14:
+   a,b=rnd.randrange(12,34),rnd.randrange(tall//3,tall)
+   if rnd.random()<.82:d.rectangle((x,base-b,x+a,base),'#'+rnd.choice(stock))
+   x+=a+rnd.randrange(3,14)
+  d.rectangle((0,base,w,base+5),'#8d7a62')
+ # The sky and the houses opposite, reflected.
+ glare=Image.new('L',(w,h),40);g=ImageDraw.Draw(glare)
+ x=0
+ while x<w:
+  a=rnd.randrange(50,120);g.rectangle((x,0,x+a,rnd.randrange(40,105)),105);x+=a
+ im=Image.composite(Image.new('RGB',(w,h),'#a9c0c9'),im,glare)
+ d=ImageDraw.Draw(im)
+ d.rectangle((w//2-4,0,w//2+4,h),'#2b2f30')
+ return im
+def door(seed):
+ rnd=random.Random(seed);w,h=256,400
+ im=Image.new('RGB',(w,h),'#2b3133');d=ImageDraw.Draw(im)
+ d.rectangle((26,24,w-26,h-70),'#4a585c')
+ d.polygon([(26,60),(w-26,24),(w-26,150),(26,235)],fill='#6d7f85')
+ d.rectangle((70,120,70+rnd.randrange(50,90),160),'#e8e2d2')
+ d.rectangle((w-22,190,w-14,262),'#c9b98f')
+ return im
+DISPLAYS,DOORS=[],[]
+for i in range(8):
+ atlas.paste(noisy(display(i),3),(i*512,3136));DISPLAYS.append((i*512,3136,512,224))
+for i in range(4):
+ atlas.paste(noisy(door(i),2),(i*256,3360));DOORS.append((i*256,3360,256,400))
+CHURCH=(1024,3360,512,512)
+def church_wall():
+ rnd=random.Random(3)
+ im=Image.new('RGB',(512,512),'#968b74');d=ImageDraw.Draw(im)
+ for y in range(0,512,16):
+  for x in range(-(y//16%2)*18,512,36):
+   d.rectangle((x,y,x+34,y+14),tuple((color('968b74')+rnd.randint(-10,8)).clip(0,255)))
+ d.rectangle((0,0,511,13),'#675448')
+ for x in [52,216,380]:
+  y,h=30,346
+  d.rectangle((x-6,y,x+82,y+h+6),'#afa285');d.rectangle((x,y,x+76,y+h),'#363634')
+  for a in range(16,76,20):d.rectangle((x+a,y,x+a+4,y+h),'#bbae93')
+  d.polygon([(x-6,y),(x+38,y),(x-6,y+76)],fill='#968b74')
+  d.polygon([(x+38,y),(x+82,y),(x+82,y+76)],fill='#968b74')
+ return im
+atlas.paste(noisy(church_wall(),3),CHURCH[:2])
+def spotted(box,u,v):
+ # A point in a box of the atlas, kept off its neighbours.
+ X,Y,w,h=box
+ return (X+1.5+(w-3)*u)/4096,(Y+1.5+(h-3)*v)/4096
 # Ground colours come from OSM land use and paths. No image tiles are copied.
 paving=Image.new('RGB',(4240,2160),'#c1b8a6')
 brush=ImageDraw.Draw(paving)
@@ -136,6 +162,19 @@ def block(c,x,y,z,w,h,d):
  a,b=[[(x+i*w/2,Y,z+j*d/2) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]] for Y in [y,y+h]]
  solid(c,*b[::-1]);solid(c,*a)
  for i in range(4):solid(c,a[i-1],b[i-1],b[i],a[i])
+PLASTER={'ddc6a6','eee2c9','e8dcc6','e6d7c3'}
+def wall(c,pts,uv):
+ # Texture coordinates are metres along and up. The page draws bricks from 0, plain render below -500 and windows from 3000.
+ shift=-1000 if c in PLASTER else 0
+ face('Walls',pts,[(*color(c),u,v+shift) for u,v in uv])
+def stack(x,z,y,ux,uz):
+ # A brick chimney with two pots, turned to match its wall.
+ def ring(h,a,b):return [(x+ux*i*a-uz*j*b,h,z+uz*i*a+ux*j*b) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+ for c,lo,hi,a,b in [('8a5a46',y-1.2,y+1,.46,.28),('a89a86',y+1,y+1.12,.54,.36)]:
+  p,q=ring(lo,a,b),ring(hi,a,b)
+  solid(c,*q[::-1])
+  for i in range(4):solid(c,p[i-1],q[i-1],q[i],p[i])
+ for i in [-.22,.22]:tube('a5573c',x+ux*i,y+1.12,z+uz*i,.1,.36,.085,8)
 for z in range(-108,108,2):
  for x in range(-212,212,2):
   q=[(x,z),(x,z+2),(x+2,z+2),(x+2,z)]
@@ -263,24 +302,87 @@ for i,(id,outline) in enumerate(buildings):
    line=[l,*(f for p in rim for f in (p[0]+1e-6,p[2]-1e-6) if l<f<r),r]
    top=min(top_at(f) for f in line)-.03
    height=top-ground(*mid)
-   index=facade(name,max(1,min(5,round(height/3.3))),(r-l)*length<3.6)
-   col,row=index%16,index//16
-   def uv(t,v):return ((col+.006+.988*(r-t)/(r-l))/16,(row+.006+.988*v)/16)
+   brick,front,sign=facade(name,max(1,min(5,round(height/3.3))),(r-l)*length<3.6)
    cuts=np.linspace(l,r,max(1,ceil((r-l)*length/2))+1)
    baseY=ground(*mid)
    bottom=baseY-.42
    divider=baseY+min(3.35,(top-baseY)*.58)
+   width=(r-l)*length
+   shop=front is not None
+   out=(dz/length,-dx/length)
+   def spot(u,y,depth=0):
+    # u is metres from the start of this piece, depth is metres out from the wall.
+    x,z=at(l+u/length)
+    return x+out[0]*depth,y,z+out[1]*depth
+   def quad(put,c,u,U,y,Y,d=0,D=None):
+    # An upright rectangle, or a sill or soffit when the depth changes.
+    D=d if D is None else D
+    if d!=D and u!=U:pts=[spot(u,y,d),spot(u,Y,D),spot(U,Y,D),spot(U,y,d)]
+    else:pts=[spot(u,y,d),spot(u,Y,d),spot(U,Y,D),spot(U,y,D)]
+    if put is wall:wall(c,pts,[(u,y-bottom+1),(u,Y-bottom+1),(U,Y-bottom+1),(U,y-bottom+1)])
+    else:solid(c,*pts)
+   def cut(put,c,y,Y,holes):
+    # A wall with rectangular openings, on one grid so that no cracks show.
+    us=sorted({0,width,*(k for h in holes for k in h[:2])})
+    ys=sorted({y,Y,*(k for h in holes for k in h[2:4])})
+    for u,U in zip(us,us[1:]):
+     for v,V in zip(ys,ys[1:]):
+      if not any(h[0]<=u and U<=h[1] and h[2]<=v and V<=h[3] for h in holes):quad(put,c,u,U,v,V)
+   def reveal(c,u,U,y,Y,depth):
+    quad(solid,c,u,u,y,Y,0,-depth);quad(solid,c,U,U,y,Y,0,-depth)
+    quad(solid,c,u,U,Y,Y,0,-depth);quad(solid,c,u,U,y,y,0,-depth)
+   def hidden(u):return any(sh.contains_xy(n,*spot(u,0,.6)[::2]) for n in blocked)
+   if church:
+    for s,t in zip(cuts,cuts[1:]):
+     (x,z),(X,Z)=at(s),at(t)
+     face('Facades',[(x,bottom,z),(x,top,z),(X,top,Z),(X,bottom,Z)],[spotted(CHURCH,(r-f)/(r-l),v) for f,v in [(s,1),(s,0),(t,0),(t,1)]])
+   else:
+    low=divider if shop else baseY
+    rows=max(1,round((top-low)/3.2));step=(top-low)/rows
+    count=max(1,round(width/2.8))
+    w,h=min(1.08,width*.5),min(1.75,step*.56)
+    rnd=random.Random(f'{id} {j} {l:.3f}')
+    holes=[]
+    if width>1.3 and step>1.7:
+     for m in range(count):
+      u=width*(m+.5)/count
+      if hidden(u):continue
+      for n in range(rows):
+       y=low+step*(n+(.24 if shop or n else .3))
+       holes.append((u-w/2,u+w/2,y,y+h))
+    cut(wall,brick,low if shop else bottom,top,holes)
+    side='%02x%02x%02x'%tuple(int(v*.82) for v in color(brick))
+    for u,U,y,Y in holes:
+     reveal(side,u,U,y,Y,.13)
+     tint=color(rnd.choice(['48565a','5b6767','324349','4d5a55']))
+     face('Walls',[spot(u,y,-.13),spot(u,Y,-.13),spot(U,Y,-.13),spot(U,y,-.13)],[(*tint,a,3000+b) for a,b in [(0,0),(0,1),(1,1),(1,0)]])
+     # Sill and lintel
+     quad(solid,'d9ccb4',u-.05,U+.05,Y,Y+.16,.02)
+     L,R,v=u-.07,U+.07,y-.09
+     quad(solid,'e6dcc8',L,R,v,y,.1);quad(solid,'e6dcc8',L,R,y,y,0,.1);quad(solid,'b9ad97',L,R,v,v,0,.1)
+     for k in (L,R):quad(solid,'e6dcc8',k,k,v,y,0,.1)
+    if width>5 and not hidden(.12):
+     x,_,z=spot(.12,0,.07);y=divider+.1 if shop else baseY-.2
+     tube('34373a',x,y,z,.04,top-.25-y,n=5)
+   if shop:
+    def across(px):return width*(1-px/256)
+    def level(px):return divider-(divider-bottom)*(px-163)/93
+    def picture(box,px,PX,py,PY,d):
+     u,U,y,Y=across(PX),across(px),level(PY),level(py)
+     face('Facades',[spot(u,y,d),spot(u,Y,d),spot(U,Y,d),spot(U,y,d)],[spotted(box,a,b) for a,b in [(1,1),(1,0),(0,0),(0,1)]])
+     return u,U,y,Y
+    # The sign stands proud of the wall, the glass and the door sit back from it.
+    u,U,y,Y=picture(sign,0,256,163,191,.13)
+    quad(solid,front,u,U,y,y,0,.13)
+    for k in (u,U):quad(solid,front,k,k,y,Y,0,.13)
+    glass=[(*picture(rnd.choice(box),px,PX,196,PY,-d),d) for box,px,PX,PY,d in [(DISPLAYS,9,101,236,.2),(DOORS,109,147,256,.6),(DISPLAYS,155,247,236,.2)]]
+    cut(solid,front,bottom,level(191),glass)
+    for g in glass:reveal(front,*g)
+    solid('554e44',spot(0,divider),spot(0,divider,.22),spot(width,divider,.22),spot(width,divider))
+    solid('d0bd9e',spot(0,divider,.22),spot(0,divider+.1,.22),spot(width,divider+.1,.22),spot(width,divider,.22))
+    solid('d0bd9e',spot(0,divider+.1),spot(0,divider+.1,.22),spot(width,divider+.1,.22),spot(width,divider+.1))
    for s,t in zip(cuts,cuts[1:]):
     x,z=at(s);X,Z=at(t)
-    def panel(lo,hi,v1,v2):
-     face('Facades',[(x,lo,z),(x,hi,z),(X,hi,Z),(X,lo,Z)],[uv(s,v1),uv(s,v2),uv(t,v2),uv(t,v1)])
-    if name and not name.startswith('@') and not church:
-     panel(bottom,divider,1,.636)
-     panel(divider,top,.636,0)
-     offx,offz=.22*dz/length,-.22*dx/length
-     solid('554e44',(x,divider,z),(x+offx,divider,z+offz),(X+offx,divider,Z+offz),(X,divider,Z))
-     solid('d0bd9e',(x+offx,divider,z+offz),(x+offx,divider+.1,z+offz),(X+offx,divider+.1,Z+offz),(X+offx,divider,Z+offz))
-    else:panel(bottom,top,1,0)
     # Projecting string courses and lintels cast fine shadows at street level.
     ox,oz=dz/length,-dx/length
     def trim(level,width,depth,c):
@@ -294,7 +396,6 @@ for i,(id,outline) in enumerate(buildings):
     trim(top-.23,.19,.18,'cfbfa5')
     if name=='@kings':trim(divider,.23,.23,'efe4d4')
     if name and not name.startswith('@'):
-     trim(divider-.98,.055,.065,'655c50')
      if s==l:
       for f in [.015,.41,.59,.985]:
        u,v=at(l+(r-l)*f)
@@ -302,12 +403,21 @@ for i,(id,outline) in enumerate(buildings):
    for s,t in zip(line,line[1:]):
     (x,z),(X,Z)=at(s),at(t)
     h,H=max(top,top_at(s)),max(top,top_at(t))
-    if max(h,H)>top+.03:solid('927763' if not church else '968b74',(x,top,z),(x,h,z),(X,H,Z),(X,top,Z))
+    pts=[(x,top,z),(x,h,z),(X,H,Z),(X,top,Z)]
+    if max(h,H)>top+.03:
+     if church:solid('968b74',*pts)
+     else:wall(brick,pts,[((f-l)*length,y-bottom+1) for f,(_,y,_) in zip((s,s,t,t),pts)])
+  # A chimney on the point of each gable
+  peak=max((p for q in rim for p in (q[:2],q[2:])),key=lambda p:p[1])
+  if not church and length>4 and .2<peak[0]<.8 and peak[1]>max(rim[0][1],rim[-1][3])+1.2:
+   x,z=at(peak[0]);stack(x-.34*dz/length,z+.34*dx/length,peak[1],dx/length,dz/length)
  base=color('605c55' if church else random.choice(['695750','6e6963','5b5755','805849','665f5a','74564c']))
  for ring,plane in cover:
   roof(ring,plane,base)
  for p,h,q,H,low in roofs.steps(cover,poly):
-  solid('968b74' if church else '8b7362',(p[0],low,p[1]),(p[0],h,p[1]),(q[0],H,q[1]),(q[0],low,q[1]))
+  pts=[(p[0],low,p[1]),(p[0],h,p[1]),(q[0],H,q[1]),(q[0],low,q[1])]
+  if church:solid('968b74',*pts)
+  else:wall('a36e55',pts,[(m,y-low+1) for m,(_,y,_) in zip((0,0,math.dist(p,q),math.dist(p,q)),pts)])
 # Central tower from the DSM plateau and the footprint of the octagonal bandstand.
 x,z=-4.7,61.6
 y=ground(x,z)
@@ -416,7 +526,7 @@ for name,(table,indices) in groups.items():
   mat['baseColorTexture']=dict(index=tex)
   attrs['TEXCOORD_0']=attr(arr[:,3:],'VEC2',5126)
  else:
-  if name=='Roofs':attrs['TEXCOORD_0']=attr(arr[:,6:],'VEC2',5126)
+  if name in ['Roofs','Walls']:attrs['TEXCOORD_0']=attr(arr[:,6:],'VEC2',5126)
   rgb=np.round((arr[:,3:6]/255)**2.2*255).astype('uint8')
   rgba=np.column_stack([rgb,np.full(len(rgb),255,dtype='uint8')])
   attrs['COLOR_0']=attr(rgba,'VEC4',5121,normalized=True)
@@ -429,5 +539,5 @@ while len(binary)%4:binary.append(0)
 doc['buffers']=[dict(byteLength=len(binary))]
 header=json.dumps(doc).encode()
 header+=b' '*(-len(header)%4)
-open('public/ashford.glb','wb').write(struct.pack('<4sIII4s',b'glTF',2,28+len(header)+len(binary),len(header),b'JSON')+header+struct.pack('<I4s',len(binary),b'BIN\0')+binary)
+open('public/ashford.glbz','wb').write(gzip.compress(struct.pack('<4sIII4s',b'glTF',2,28+len(header)+len(binary),len(header),b'JSON')+header+struct.pack('<I4s',len(binary),b'BIN\0')+binary,mtime=0))
 json.dump(dict(ref=data['ref'],places=places,buildings=len(buildings),trees=len(data['trees'])),open('public/places.json','w'),ensure_ascii=False)

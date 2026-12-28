@@ -18,7 +18,7 @@ createServer(async(req,res)=>{
       return res.end(Buffer.from(await response.arrayBuffer()))
     }
     const file=url.pathname==='/'?'/index.html':url.pathname
-    const type={jpg:'image/jpeg',json:'application/json',js:'text/javascript',css:'text/css',html:'text/html',glb:'model/gltf-binary'}[file.split('.').pop()]
+    const type={jpg:'image/jpeg',json:'application/json',js:'text/javascript',css:'text/css',html:'text/html',glb:'model/gltf-binary',glbz:'application/octet-stream'}[file.split('.').pop()]
     if(!type)throw Error()
     res.setHeader('Content-Type',type)
     res.end(await readFile('public'+file))

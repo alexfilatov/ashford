@@ -1,4 +1,4 @@
-import {district,cx,cz,radius,roofTiles} from './district.js'
+import {district,cx,cz,radius,roofTiles,brickwork} from './district.js'
 import * as T from 'three'
 import {avatar} from './avatar.js'
 import {paint} from './minimap.js'
@@ -441,7 +441,14 @@ function tick(now){
   render()
 }
 resize()
-new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
+// The High Street is stored compressed, which halves the download.
+const load=async()=>{
+  const r=await fetch(legacy?'/legacy.glb':'/ashford.glbz')
+  if(!r.ok)throw Error()
+  const file=legacy?r:new Response(r.body.pipeThrough(new DecompressionStream('gzip')))
+  return new GLTFLoader().parseAsync(await file.arrayBuffer(),'/')
+}
+load().then(model=>{
   town=model.scene
   town.updateMatrixWorld(true)
   if(!legacy){
@@ -462,22 +469,35 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
         vec2 local = vec2(meters.x*.98+meters.y*.2,meters.y*.98-meters.x*.2);
         // Mirror a patch of brickwork outside Café Madeleine. Keep grass and roads clear.
         vec2 tile=abs(fract(local/vec2(4.2,2.4))*2.-1.);
-        vec3 brick=texture2D(pavingPhoto,(vec2(110.,361.)+tile*vec2(202.,69.))/vec2(360.,480.)).rgb;
+        vec2 spot=(vec2(110.,361.)+tile*vec2(202.,69.))/vec2(360.,480.);
+        // Divide by a blurred copy, so that shadows in the photograph do not repeat down the street.
+        vec3 brick=texture2D(pavingPhoto,spot).rgb*vec3(0.304,0.237,0.227)/max(textureLod(pavingPhoto,spot,4.).rgb,vec3(.05));
         float paved=smoothstep(.065,.13,diffuseColor.r-diffuseColor.g);
+        // Pale areas are pavement: staggered stone slabs. Roads are darker and grass is greener.
+        float slabs=(1.-paved)*smoothstep(.34,.44,diffuseColor.r)*step(diffuseColor.g,diffuseColor.r);
+        vec2 slab=meters/vec2(.75,.5);
+        slab.x+=.5*mod(floor(slab.y),2.);
+        float stone=fract(sin(dot(floor(slab),vec2(12.99,78.23)))*4375.85);
+        vec2 rim=abs(fract(slab)-.5);
+        float gap=max(step(.487,rim.x),step(.48,rim.y))*(1.-smoothstep(8.,26.,length(vViewPosition)));
+        vec3 paving=vec3(dot(diffuseColor.rgb,vec3(.33)))*vec3(.93,.89,.83)*(1.+(stone-.5)*.2*(1.-smoothstep(25.,70.,length(vViewPosition))))*(1.-gap*.38);
+        diffuseColor.rgb=mix(diffuseColor.rgb,paving,slabs);
         diffuseColor.rgb=mix(diffuseColor.rgb,brick*1.32,paved*.96*(1.-smoothstep(10.,40.,length(vViewPosition))));
       `)
     }
   }
-  const tiled=town.getObjectByName('Roofs')?.material
-  if(!legacy&&tiled){
-    tiled.defines={...tiled.defines,USE_UV:''}
-    tiled.onBeforeCompile=shader=>{
-      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+roofTiles)
+  if(!legacy)for(const [name,pattern] of [['Roofs',roofTiles],['Walls',brickwork]]){
+    const {material}=town.getObjectByName(name)
+    material.defines={...material.defines,USE_UV:''}
+    // The two shaders differ only here, so each needs its own key.
+    material.customProgramCacheKey=()=>name
+    material.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+pattern)
     }
   }
   town.traverse(m=>{
     if(m.name.startsWith('Photo') && m.material?.map)m.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
-    if(m.isMesh){m.receiveShadow=true;m.castShadow=m.name!=='Ground';if(legacy||m.name.startsWith('Photo')||['Detail','Facades'].includes(m.name))collisions(m)}
+    if(m.isMesh){m.receiveShadow=true;m.castShadow=m.name!=='Ground';if(legacy||m.name.startsWith('Photo')||['Detail','Facades','Walls'].includes(m.name))collisions(m)}
   })
   scene.add(town)
   reset(walking)
@@ -498,7 +518,7 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
     $('#search').placeholder='Wider map unavailable'
     hint.textContent='High Street only · Reload to retry the wider map'
   })
-},undefined,()=>hint.textContent='Model unavailable. Reload to try again.')
+}).catch(()=>hint.textContent='Model unavailable. Reload to try again.')
 
 function locationText([x,_,z]){
   const near=dataset.places.map(p=>[Math.hypot(x-p.point[0],z-p.point[1]),p]).sort((a,b)=>a[0]-b[0])[0]

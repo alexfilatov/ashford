@@ -1,6 +1,6 @@
 # Ashford Together
 
-Walk through a map-based reconstruction of Ashford High Street, Kent and suggest changes at specific locations. The model covers a 1 km radius from the High Street bandstand, including the original 424 × 216 metre centre. Street layout and building footprints come from OpenStreetMap. Terrain and roof estimates use Environment Agency LiDAR. Selected walls on 32 footprints use street photography from 2017–2026. Remaining shopfronts are illustrative. Keep public/photos alongside ashford.glb and retain the credits and licence links in public/sources.html. See [data sources and limitations](public/sources.html).
+Walk through a map-based reconstruction of Ashford High Street, Kent and suggest changes at specific locations. The model covers a 1 km radius from the High Street bandstand, including the original 424 × 216 metre centre. Street layout and building footprints come from OpenStreetMap. Terrain and roof estimates use Environment Agency LiDAR. Selected walls on 32 footprints use street photography from 2017–2026. Remaining shopfronts are illustrative. Keep public/photos alongside ashford.glbz and retain the credits and licence links in public/sources.html. See [data sources and limitations](public/sources.html).
 
 ## Deploy on Netlify
 
@@ -53,7 +53,7 @@ Check every new wall in Walk mode, including its neighbours and roof line, and a
 
 ## Model pipeline
 
-The site serves the committed GLB. No Python build step or Google key is required. Rebuilding the map is optional. Use Python 3.12 and the DejaVu fonts. They are read from /usr/share/fonts/truetype/dejavu, or from the folder in the FONTS environment variable.
+The site serves the committed model, public/ashford.glbz, a gzipped GLB that the page unpacks. No Python build step or Google key is required. Rebuilding the map is optional. Use Python 3.12 and the DejaVu fonts. They are read from /usr/share/fonts/truetype/dejavu, or from the folder in the FONTS environment variable.
 
 ```sh
 python3 -m pip install -r survey/requirements.txt
@@ -73,6 +73,6 @@ Coordinates are in metres, with x = British National Grid easting − 601030, y 
 
 The district index in public/tiles/district.json contains 8 m terrain samples, satellite colours, footprints, street paths and searchable labels. Contains modified Copernicus Sentinel data 2025. The satellite script reads four TIFF blocks from the specified 25 August 2025 Sentinel-2 scene. Its ranges depend on that scene's grid. The 16 numbered 500 m tiles contain detailed roof meshes indexed against the district file. Rebuild and publish the entire directory together. The client renders simplified buildings first, downloads nearby roof tiles and fades façade details with viewing distance. The original model loads independently if the wider index is missing.
 
-The High Street mesh uses clipped exterior polygons and a smoothed two-metre terrain mesh. survey/roofs.py fits flat, lean-to, gabled and hipped roofs to the one-metre surface heights, for the High Street and the wider map alike, and photographed walls set the eaves. Run it on its own to check known shapes. Roof type and slope come from the survey; tiles, felt and colours are illustrative. Some courtyards, trees, canopies and narrow alleyways may be missing or distorted. Sign assignments use nearby business points. Storeys, facade materials, windows, shop widths and street furniture are illustrative.
+The High Street mesh uses clipped exterior polygons and a smoothed two-metre terrain mesh. survey/roofs.py fits flat, lean-to, gabled and hipped roofs to the one-metre surface heights, for the High Street and the wider map alike, and photographed walls set the eaves. Run it on its own to check known shapes. Roof type and slope come from the survey; tiles, felt and colours are illustrative. Some courtyards, trees, canopies and narrow alleyways may be missing or distorted. Sign assignments use nearby business points. survey/model.py cuts windows, doors and shopfronts into walls without a photograph, and public/district.js draws their bricks, render and window frames. Storeys, facade materials, windows, window displays, chimneys, paving slabs, shop widths and street furniture are illustrative.
 
 © OpenStreetMap contributors. The processed map data is distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). © Environment Agency copyright and/or database right 2022. All rights reserved. [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains OS data © Crown copyright and database right 2026.
