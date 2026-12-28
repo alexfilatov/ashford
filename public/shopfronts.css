@@ -51,3 +51,17 @@ h1{font-size:52pt}h2{font-size:31pt}.lead{font-size:16pt}
 footer{margin-top:auto}
 #samples div{font-size:9pt}
 }
+.studies img{display:block;width:100%;height:auto}
+.studies h2{margin-bottom:.58em}
+.studies h3{font:normal 1.65em Georgia,serif;margin-bottom:.45em}
+.studies article+article{margin-top:1.5em}
+.studies figcaption{padding-right:0}
+.studies figure a{display:block;cursor:zoom-in}
+@media print{
+.studies h2{margin:.45em 0}
+.studies h3{font-size:16pt}
+.studies figcaption{padding-top:6px;font-size:9.8pt}
+.studies article+article{margin-top:1em}
+.studies article{padding-top:.5em}
+.studies .note{margin:.85em 0}
+}
