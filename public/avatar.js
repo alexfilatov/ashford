@@ -58,7 +58,8 @@ export function avatar(){
   root.add(shadow)
 
   // phase: stride angle. run: 0 walking to 1 running. effort: 0 standing to 1 moving.
-  function pose(phase,run,effort,air){
+  // act: a gesture that began `since` seconds ago and lasts 2.4 seconds.
+  function pose(phase,run,effort,air,act='',since=9){
     const swing=(.48+.42*run)*effort,flying=Math.min(1,air*4)
     legs.forEach(([hip,knee],i)=>{
       const p=phase+i*Math.PI
@@ -70,6 +71,22 @@ export function avatar(){
       shoulder.rotation.x=Math.sin(p)*swing*.85*(1-flying)+flying*.5
       elbow.rotation.x=.14+(.2+1.15*run)*effort*(1-flying)+flying*.6
     })
+    const raised=Math.min(1,since*5,Math.max(0,(2.4-since)*4)),mix=(a,b)=>a+(b-a)*raised
+    arms.forEach(([shoulder,elbow],i)=>{
+      const base=i?.1:-.1
+      shoulder.rotation.z=base
+      elbow.rotation.z=0
+      if(!act||!raised||(act!=='cheer'&&!i))return
+      const [x,z,bend,swing]={
+        wave:[2.75,.35,.35,Math.sin(since*13)*.55],
+        point:[1.5,0,.02,0],
+        cheer:[2.85+Math.sin(since*14)*.18,i?.4:-.4,.2,0]
+      }[act]
+      shoulder.rotation.x=mix(shoulder.rotation.x,x)
+      shoulder.rotation.z=mix(base,z)
+      elbow.rotation.x=mix(elbow.rotation.x,bend)
+      elbow.rotation.z=swing*raised
+    })
     chest.rotation.x=-(.03+.16*run)*effort
     chest.rotation.y=Math.sin(phase)*.09*effort
     head.rotation.x=.1*run*effort
@@ -79,5 +96,5 @@ export function avatar(){
     shadow.material.opacity=1-Math.min(.6,air*.5)
   }
   pose(0,0,0,0)
-  return {root,pose}
+  return {root,pose,jacket}
 }

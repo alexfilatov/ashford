@@ -6,8 +6,9 @@ Walk through a map-based reconstruction of Ashford High Street, Kent and suggest
 
 1. Import the GitHub repository into Netlify and choose main as the production branch.
 2. Keep the repository root as the base directory. The included netlify.toml sets the build command to `npm run build`, the publish directory to `public`, and the functions directory to `netlify/functions`.
-3. Set ADMIN_PASSWORD (12 characters or more) in the site's environment variables. Visitors can send photos only once it is set. `node dev.js` uses a local one, written in that file.
-4. Deploy the project. Netlify Blobs provides the shared store. No separate database credentials are needed. Use a Git build so the function and dependencies are deployed with the browser assets.
+3. To let visitors see each other, deploy the live server with `npx wrangler@4.177.0 deploy --config live/wrangler.toml` and put its address in `LIVE` in `public/people.js`. To try it locally, run `npm run live` beside `node dev.js`, then `npm run test:live`.
+4. Set ADMIN_PASSWORD (12 characters or more) in the site's environment variables. Visitors can send photos only once it is set. `node dev.js` uses a local one, written in that file.
+5. Deploy the project. Netlify Blobs provides the shared store. No separate database credentials are needed. Use a Git build so the function and dependencies are deployed with the browser assets.
 4. Open the deployed site in two browser profiles. Post an idea, open it from the second profile, vote, add a comment and reload both profiles. Confirm the idea survives a redeploy.
 
 ## Getting around

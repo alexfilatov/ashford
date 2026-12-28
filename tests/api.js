@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {memory} from './store.js'
 import {handle} from '../netlify/functions/ideas.mjs'
 import {handle as skins} from '../netlify/functions/skins.mjs'
+import {cleanName,cleanPlace,allowed} from '../live/rules.js'
 import {straighten,convex} from '../public/straighten.js'
 test('shared map, concurrent votes, replies and input checks',async()=>{
   const store=memory()
@@ -130,4 +131,14 @@ test('straightening maps the corners of a slanted wall to a rectangle',()=>{
   assert.deepEqual([...out.slice(0,4)],[255,0,0,255])
   assert.deepEqual([...out.slice(39*4,40*4)],[0,0,255,255])
   assert.ok(convex(corners)&&!convex([corners[1],corners[0],corners[2],corners[3]]))
+})
+
+test('live names and places are checked',()=>{
+  assert.equal(cleanName('  Zoë   O\'Neil '),"Zoë O'Neil")
+  for(const bad of ['','...','<>','Sh1t','f u c k','fuuuck','A.d.m.i.n','see x.com','www evil',5,null])assert.equal(cleanName(bad),undefined,String(bad))
+  assert.equal(cleanName('a'.repeat(50)).length,20)
+  assert.deepEqual(cleanPlace([1.234,2,3,4,0]),[1.23,2,3,4,0])
+  for(const bad of [[1,2,3,4],[1e9,0,0,0,0],[0,0,0,0,NaN],{},'x'])assert.equal(cleanPlace(bad),undefined)
+  assert.ok(allowed('https://ashford-together.netlify.app')&&allowed('http://127.0.0.1:8123'))
+  assert.ok(!allowed('https://ashford-together.netlify.app.evil.com')&&!allowed('https://evil.com')&&!allowed(null))
 })

@@ -39,7 +39,7 @@ export function plan({layers,buildings,core}){
 }
 
 // Draw the plan around x,z. turn rotates it so that the walker's view points up.
-export function paint(canvas,image,{x,z,scale,turn=0,ideas=[],me,facing=0}){
+export function paint(canvas,image,{x,z,scale,turn=0,ideas=[],people=[],me,facing=0}){
   const ratio=Math.min(devicePixelRatio,2),w=canvas.clientWidth,h=canvas.clientHeight
   if(!w||!h)return
   if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
@@ -67,6 +67,14 @@ export function paint(canvas,image,{x,z,scale,turn=0,ideas=[],me,facing=0}){
     c.fillStyle='#ffbf58'
     c.fill()
     c.strokeStyle='#143937'
+    c.stroke()
+  }
+  for(const [a,b] of people){
+    c.beginPath()
+    c.arc(...place(a,b),6,0,7)
+    c.fillStyle='#2b62a8'
+    c.fill()
+    c.strokeStyle='#fffdf6'
     c.stroke()
   }
   if(!me)return

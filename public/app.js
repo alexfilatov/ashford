@@ -3,11 +3,12 @@ import * as T from 'three'
 import {avatar} from './avatar.js'
 import {paint} from './minimap.js'
 import {skins} from './skins.js'
+import {people} from './people.js'
 import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
 const legacy=new URLSearchParams(location.search).has('legacy')
-let area,focusPoint,photos
+let area,focusPoint,photos,crowd
 const limits=legacy?[100,56]:[212,108]
 const dataset=legacy?null:await fetch('/places.json').then(r=>r.json())
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
@@ -47,6 +48,7 @@ function reset(walk=false){
   stick.x=stick.y=pace=air=rise=0
   $('#stick').hidden=$('#jump').hidden=!walk||!touch.matches
   $('#minimap').hidden=!walk||!area
+  $('#gestures').hidden=!walk||!crowd
   $('#map').classList.toggle('on',!walk)
   $('#walk').classList.toggle('on',walk)
   yaw=walk?-Math.PI/2:2.91
@@ -153,6 +155,7 @@ function render(){
   area?.update(centre.x,centre.z,walking?0:distance)
   const near=walking?.08:Math.max(.08,distance/1000)
   if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix()}
+  crowd?.place(camera,canvas,walking)
   renderer.render(scene,camera)
   const labels=$('#districtLabels')
   labels.hidden=walking||distance<1250||!area||!panel.hidden
@@ -292,6 +295,16 @@ $('#walk').onclick=()=>{
   if(!area||(!focusPoint&&target.x===-21&&target.z===-4))return reset(true)
   walkTo(target.x,target.z)
 }
+// Stand a few steps away from someone, facing them.
+function meet({x,z}){
+  leap(()=>{
+    for(let r=2.4;r<8;r+=.8)for(let j=0;j<12;j++){
+      const a=x+r*Math.sin(j*Math.PI/6),b=z+r*Math.cos(j*Math.PI/6)
+      if(free(a,b))return arrive(a,b,x,z)
+    }
+    walkTo(x,z)
+  })
+}
 function walkTo(x,z){
   const path=area.pathNear(x,z,free)
   if(path){
@@ -321,6 +334,7 @@ window.onkeydown=e=>{
     else keys.add(k)
   }
   if(k==='m'&&!e.repeat)atlas()
+  if(crowd&&!e.repeat&&'123'.includes(k))crowd.act(['wave','point','cheer'][k-1])
   if(k==='e'&&!e.repeat&&!$('#nearby').hidden){e.preventDefault();$('#nearby').click()}
 }
 window.onkeyup=e=>keys.delete(keyName(e))
@@ -343,6 +357,8 @@ $('#jump').onclick=e=>{if(!e.detail)jump()}
 const walls=new Set()
 const elevation=new Float32Array(213*109)
 function floor(x,z){return area?area.floor(x,z):originalFloor(x,z)}
+// Floor height including the bandstand's platform.
+const ground=(x,z)=>floor(x,z)+(Math.hypot(x+85.25,z+17.96)<3.45?.5:0)
 function originalFloor(x,z){
   if(legacy)return 0
   const u=T.MathUtils.clamp((x+212)/2,0,211.999)
@@ -375,15 +391,24 @@ function free(x,z){
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(walls.has(key(x+i*.25,z+j*.25)))return false
   return true
 }
+// From high above only the name tags move, so there is no need to redraw the town.
+function refresh(){
+  if(walking||distance<220)render()
+  else crowd.place(camera,canvas,false)
+}
 let last=0
 function tick(now){
   requestAnimationFrame(tick)
   const dt=Math.min(.04,(now-last)/1000)
   last=now
-  if(!town||!walking)return
+  if(!town)return
+  const lively=crowd?.step(now,dt)
+  crowd?.report(walking?{x:eye.x,z:eye.z,facing,pace,air}:null)
+  if(lively&&$('#atlas').open)chart()
+  if(!walking)return lively&&refresh()
   const d=new T.Vector3(keys.has('d')-keys.has('a')+stick.x,0,keys.has('s')-keys.has('w')+stick.y)
   const push=Math.min(1,d.length()),moving=push>.12
-  if(!moving&&pace<.02&&!air&&!rise&&!easing)return
+  if(!moving&&pace<.02&&!air&&!rise&&!easing&&!lively)return
   const run=keys.has('shift')||Math.hypot(stick.x,stick.y)>.88
   pace+=((moving?(run?7.4:3.1*push):0)-pace)*(1-Math.exp(-dt*9))
   if(!moving&&pace<.02)pace=0
@@ -408,10 +433,10 @@ function tick(now){
   }
   const speed=T.MathUtils.clamp((pace-3.1)/4.3,0,1)
   stride+=pace*dt*Math.PI*2/(1.55+1.5*speed)
-  person.pose(stride,speed,Math.min(1,pace/1.6),air)
+  person.pose(stride,speed,Math.min(1,pace/1.6),air,...(crowd?.mine()||[]))
   if(easing)reach+=(fit()-reach)*(1-Math.exp(-dt*5))
   eye.y=legacy?(Math.hypot(eye.x+33,eye.z+21)<5?2.5:1.75):
-    floor(eye.x,eye.z)+1.68+(Math.hypot(eye.x+85.25,eye.z+17.96)<3.45?.5:0)
+    ground(eye.x,eye.z)+1.68
   eye.y+=air
   render()
 }
@@ -462,6 +487,8 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
     area=result
     $('#minimap').hidden=!walking
     photos=skins({town,area,floor,render,node,visitor,section,closePanel,showPanel:openPanel,face:faceWall,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy())})
+    crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,changed:()=>{if($('#atlas').open)chart()}})
+    $('#gestures').hidden=!walking
     setupSearch()
     const review=new URLSearchParams(location.search).get('review')
     if(review&&sessionStorage.owner)photos.review(review)
@@ -578,7 +605,7 @@ function setupSearch(){
   }
 }
 // Walking overlays: mini-map, the idea within reach and the full map.
-let atlasScale=1
+let atlasScale=1,chart=()=>{}
 const spots=()=>ideas.map(row=>[row.point[0],row.point[2]])
 function overlay(){
   const button=$('#nearby')
@@ -591,19 +618,22 @@ function overlay(){
     node('span','Read “'+close[1].title+'”',button)
     button.onclick=()=>detail(close[1].id)
   }
-  if(walking&&area)paint($('#minimap canvas'),area.plan,{x:eye.x,z:eye.z,scale:.85,turn:yaw,ideas:spots(),me:[eye.x,eye.z],facing})
+  if(walking&&area)paint($('#minimap canvas'),area.plan,{x:eye.x,z:eye.z,scale:.85,turn:yaw,ideas:spots(),people:crowd?.dots(),me:[eye.x,eye.z],facing})
 }
 function atlas(){
   if(!area)return
   keys.clear()
   if(!$('#atlas').open)$('#atlas').showModal()
-  const chart=$('#atlas canvas'),wide=$('#far').classList.contains('on')
+  const sheet=$('#atlas canvas'),wide=$('#far').classList.contains('on')
   const [x,z]=wide?[cx,cz]:[12,0]
-  atlasScale=wide?Math.min(chart.clientWidth,chart.clientHeight)/2010:Math.min(chart.clientWidth/424,chart.clientHeight/216)
-  paint(chart,area.plan,{x,z,scale:atlasScale,ideas:spots(),me:walking?[eye.x,eye.z]:null,facing})
-  chart.onclick=e=>{
-    const r=chart.getBoundingClientRect()
+  atlasScale=wide?Math.min(sheet.clientWidth,sheet.clientHeight)/2010:Math.min(sheet.clientWidth/424,sheet.clientHeight/216)
+  chart=()=>paint(sheet,area.plan,{x,z,scale:atlasScale,ideas:spots(),people:crowd?.dots(),me:walking?[eye.x,eye.z]:null,facing})
+  chart()
+  sheet.onclick=e=>{
+    const r=sheet.getBoundingClientRect()
     const a=x+(e.clientX-r.left-r.width/2)/atlasScale,b=z+(e.clientY-r.top-r.height/2)/atlasScale
+    const [near]=(crowd?.dots()||[]).map(([p,q,id])=>[Math.hypot(p-a,q-b)*atlasScale,id]).sort((p,q)=>p[0]-q[0])
+    if(near?.[0]<18)return crowd.go(near[1])
     if(radius(a,b)>995)return
     leap(()=>walkTo(a,b))
   }

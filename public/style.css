@@ -125,3 +125,13 @@ input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(
 .reply{margin:10px 0 0 22px}
 @media(max-width:650px){.photo{grid-template-columns:1fr}}
 .fitting #pins,.fitting #hint,.fitting #places,.fitting #lookup,.fitting .modes,.fitting .tools{display:none}
+/* Other people */
+header .actions{gap:8px}
+#here{display:flex;align-items:center;gap:7px;background:#e8eee7;padding:9px 14px}
+#people{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;padding:4px 10px;font-size:12px;white-space:nowrap;color:white;background:#1f4f8ce6;border-radius:12px}
+.tag:before{content:'';position:absolute;inset:-9px -4px}
+#gestures{position:absolute;left:20px;bottom:244px;display:flex;gap:8px}
+#gestures button{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;box-shadow:0 3px 15px #162a2733}
+.fitting #people,.fitting #gestures{display:none}
+@media(max-width:850px){#gestures{left:12px;bottom:216px}#nearby{bottom:278px}#here{padding:9px 11px}}
