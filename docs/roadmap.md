@@ -1,7 +1,7 @@
 # Roadmap
 
 1. Roofs that look like roofs. Done, live.
-2. Public photos on buildings, approved by the owner first. Built: choosing a wall, fitting by hand, approval page. Next: AI corners and blurring. Design in [photo-skins.md](photo-skins.md).
+2. Public photos on buildings, approved by the owner first. Live: choosing a wall, fitting by hand, approval page. Next: AI corners and blurring. Design in [photo-skins.md](photo-skins.md).
 3. Remove abusive posts (built, on the owner's page) and limit how fast ideas and comments can be posted.
 4. Take recognisable passers-by off the existing wall photos.
 5. Multiplayer. No video. Needs a real-time server, because Netlify Functions cannot hold live connections.
