@@ -1,5 +1,6 @@
 import {district,cx,cz,radius,roofTiles,brickwork} from './district.js'
 import * as T from 'three'
+import {plantTrees} from './trees.js'
 import {avatar} from './avatar.js'
 import {oilAll,oilSky} from './oil.js'
 import {paint} from './minimap.js'
@@ -21,6 +22,7 @@ const sun=new T.DirectionalLight(0xffefd5,2.2)
 sun.position.set(-135,280,165)
 sun.castShadow=true
 Object.assign(sun.shadow.camera,{left:-245,right:245,top:215,bottom:-215,near:1,far:720})
+sun.shadow.camera.updateProjectionMatrix()
 sun.shadow.mapSize.set(3072,3072)
 sun.shadow.normalBias=.085
 sun.shadow.bias=-.00025
@@ -360,7 +362,17 @@ const walls=new Set()
 const elevation=new Float32Array(213*109)
 function floor(x,z){return area?area.floor(x,z):originalFloor(x,z)}
 // Floor height including the bandstand's platform.
-const ground=(x,z)=>floor(x,z)+(Math.hypot(x+85.25,z+17.96)<3.45?.5:0)
+function ground(x,z){
+  const y=floor(x,z)
+  if(Math.hypot(x+85.25,z+17.96)<3.45)return y+.5
+  if(!town?.userData.fountain)return y
+  const [cx,cz,level]=town.userData.fountain
+  const r=Math.hypot(x-cx,z-cz)
+  if(r<.82)return level+.04
+  if(r<2.78)return level-.19+.027*r
+  if(r<4.8)return Math.max(y,level+.05-.155*Math.max(0,r-3.19))
+  return y
+}
 function originalFloor(x,z){
   if(legacy)return 0
   const u=T.MathUtils.clamp((x+212)/2,0,211.999)
@@ -448,7 +460,7 @@ const load=async()=>{
   const r=await fetch(legacy?'/legacy.glb':'/ashford.glbz')
   if(!r.ok)throw Error()
   const file=legacy?r:new Response(r.body.pipeThrough(new DecompressionStream('gzip')))
-  // Every photograph has a painted twin under the same name.
+  // Only Commons photos have painted twins. Street panoramas load directly.
   const manager=new T.LoadingManager().setURLModifier(url=>legacy?url:url.replace('/photos/','/oil/'))
   return new GLTFLoader(manager).parseAsync(await file.arrayBuffer(),'/')
 }
@@ -457,6 +469,11 @@ load().then(model=>{
   town.updateMatrixWorld(true)
   if(!legacy){
     const mesh=town.getObjectByName('Ground')
+    // The exporter omits normals on flat meshes. Shadow lookup still
+    // needs vertex normals even when lighting uses face derivatives.
+    mesh.geometry.computeVertexNormals()
+    town.getObjectByName('Detail').geometry.computeVertexNormals()
+    mesh.material.flatShading=false
     const p=mesh.geometry.attributes.position
     for(let i=0;i<p.count;i++)elevation[(p.getX(i)+212)/2+213*(p.getZ(i)+108)/2]=p.getY(i)
     mesh.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
@@ -488,6 +505,18 @@ load().then(model=>{
         diffuseColor.rgb=mix(diffuseColor.rgb,paving,slabs);
         diffuseColor.rgb=mix(diffuseColor.rgb,brick*1.32,paved*.96*(1.-smoothstep(10.,40.,length(vViewPosition))));
       `)
+    }
+    plantTrees(town,originalFloor)
+    // Slats and bollards are below the mesh collision slice. Rasterise their
+    // footprints on the same quarter-metre grid as building walls.
+    for(const [x,z,a] of town.userData.benches){
+      for(let i=-5;i<=5;i++)for(let j=-1;j<=1;j++){
+        walls.add(key(x+i*.18*Math.cos(a)-j*.21*Math.sin(a),z+i*.18*Math.sin(a)+j*.21*Math.cos(a)))
+      }
+    }
+    for(const [x,z] of town.userData.bollards)walls.add(key(x,z))
+    for(const [x,z] of town.userData.trees){
+      for(const s of [-.15,.15])for(const t of [-.15,.15])walls.add(key(x+s,z+t))
     }
   }
   if(!legacy)for(const [name,pattern] of [['Roofs',roofTiles],['Walls',brickwork]]){
@@ -541,7 +570,7 @@ const views={
   'Middle Row':[-25,2,-8,6],
   'St Mary’s':[-26,39,-9,60],
   'Boots':[-7,-8,-7,-18],
-  'Fountain':[75,19,82,12.65],
+  'Fountain':[82.2,15.6,87.9,10],
   'Valerie’s':[103,23,105.4,29.7],
   'Lower High Street':[176,22,130,24]
 }
@@ -556,7 +585,7 @@ if(legacy){
     if(!town||!select.value)return
     const [x,z,X,Z]=views[select.value]
     closePanel()
-    arrive(x,z,X,Z,select.value==='St Mary’s'?-.3:0)
+    arrive(x,z,X,Z,select.value==='St Mary’s'?-.3:select.value==='Fountain'?.26:0)
     select.value=''
   }
   $('#street').onclick=()=>{

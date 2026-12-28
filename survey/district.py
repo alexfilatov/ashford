@@ -7,7 +7,7 @@ from shapely.geometry import Point,LineString,Polygon,box
 from shapely.ops import linemerge
 from scipy.ndimage import gaussian_filter,median_filter,map_coordinates
 from multiprocessing import get_context
-import roofs
+import roofs,footprints
 
 src=Path('survey/input')
 out=Path('public/tiles')
@@ -146,4 +146,4 @@ with get_context('fork').Pool() as pool:
 for key,rows in tiles.items():write(key,rows)
 print('buildings',len(ids),'pieces',len(buildings),'places',len(names),'trees',len(trees),'objects',len(objects),'tiles',len(tiles))
 print([s for s in names if 'International' in s or 'Victoria Park' in s][:12])
-write('district',dict(core=[c for id,c in json.loads(Path('survey/features.json').read_text())['buildings'] if id!='1138024704'],terrain=terrain,satellite=satellite,buildings=buildings,trees=trees,objects=objects,layers=layers,names=names))
+write('district',dict(core=[c for id,c in footprints.corrected(json.loads(Path('survey/features.json').read_text())['buildings']) if id!='1138024704'],terrain=terrain,satellite=satellite,buildings=buildings,trees=trees,objects=objects,layers=layers,names=names))

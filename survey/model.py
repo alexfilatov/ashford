@@ -5,12 +5,11 @@ from PIL import Image,ImageDraw,ImageFont,ImageColor
 from shapely.geometry import Point,Polygon,LineString
 import shapely as sh
 from scipy.ndimage import map_coordinates,median_filter
-from scipy.spatial import ConvexHull
+import street as streetscape
 from collections import defaultdict
 from photos import panels,skyline,MARGIN
-import roofs,oil
+import roofs,oil,panoramas,footprints
 FONTS=os.environ.get('FONTS','/usr/share/fonts/truetype/dejavu')
-leaves=random.Random(12)
 random.seed(33)
 rng=np.random.default_rng(5)
 data=json.load(open('survey/input/data.json'))
@@ -129,7 +128,18 @@ for kind,n,c in data['roads']:
 for kind,n,c in data['roads']:
  if n=='High Street':
   for w,col in [(84,'#a88d7a'),(81,'#d6c8b5'),(76,'#ad9282'),(73,'#bea596')]:brush.line(coords(c),col,w,joint='curve')
+trees=[]
 for (x,z),h in data['trees']:
+ # Heights from the survey often hit the 3.5 m minimum under deciduous crowns.
+ # Match the avenue and the hanging crowns in views 12–22 and 36–51.
+ kind='round'
+ if -120<x<-105 and z<0 or 45<x<60 and z<10:
+  kind='weeping';h=8.4
+ elif -80<x<-70 and z<0:h=11.8 if x<-74 else 8.6
+ elif 25<x<160 and 0<z<27:h=9.7+1.45*sin(x*1.6)
+ elif abs(x+57.5)<1 and abs(z-4)<1:h=5.6
+ else:h=max(6.2,h)
+ trees.append([x,z,round(h,2),kind])
  a,b=coords([(x,z)])[0]
  brush.ellipse((a-8,b-8,a+8,b+8),'#665742')
 # Stable groups with indexed geometry and a shared material per surface.
@@ -179,10 +189,12 @@ def stack(x,z,y,ux,uz):
 for z in range(-108,108,2):
  for x in range(-212,212,2):
   q=[(x,z),(x,z+2),(x+2,z+2),(x+2,z)]
-  face('Ground',[(u,ground(u,v),v) for u,v in q],[((u+212)/424,(v+108)/216) for u,v in q])
+  face('Ground',[(u,streetscape.paving_level(u,v,ground(u,v)),v) for u,v in q],[((u+212)/424,(v+108)/216) for u,v in q])
 # Match addresses to the street-facing edge of the building containing the mapped point.
-buildings=data['buildings']
-photos=panels({(id,j):math.dist(a,c[(j+1)%len(c)]) for id,c in buildings for j,a in enumerate(c)})
+buildings=footprints.corrected(data["buildings"])
+lengths={(id,j):math.dist(a,c[(j+1)%len(c)]) for id,c in buildings for j,a in enumerate(c)}
+photos=panels(lengths)
+panoramas.add_panels(photos,lengths)
 edges=[]
 for i,(id,c) in enumerate(buildings):
  for j,a in enumerate(c):
@@ -458,42 +470,16 @@ for kind,(x,z) in data['things']:
  y=ground(x,z)
  if kind=='post_box':
   tube('b11e22',x,y,z,.27,1.24);tube('931c21',x,y+1.24,z,.31,.12,.18)
- elif kind=='fountain':
-  tube('999383',x,y,z,1.85,.34,n=24);tube('567e86',x,y+.35,z,1.62,.04,n=24)
-  tube('736a5b',x,y+.39,z,.35,1.45,.22)
  elif kind=='bicycle_parking':
   for s in [-.45,.45]:tube('717479',x+s,y,z,.045,.82,n=6)
   block('747779',x,y+.8,z,.98,.07,.07)
-for (x,z),h in data['trees']:
- y=ground(x,z)
- h=max(h,4.8)
- tube('65503b',x,y-.15,z,h*.024,h*.74,h*.009,7)
- for j in range(12):
-  a=j*2*pi/11
-  X=x+cos(a)*h*.15 if j<11 else x
-  Z=z+sin(a)*h*.15 if j<11 else z
-  Y=y+h*(random.uniform(.61,.83) if j<11 else .8)
-  random.randrange(5) # preserve the original cluster size sequence
-  R=h*random.uniform(.11,.18)
-  # Irregular ellipsoidal clusters break up the silhouette at walking height.
-  points=[]
-  for k in range(19):
-   v=(k+.5)/9.5-1
-   theta=k*2.39996+j
-   radius=R*math.sqrt(1-v*v)*leaves.uniform(.87,1.12)
-   points.append((X+radius*cos(theta),Y+v*R,Z+radius*sin(theta)))
-  hull=ConvexHull(points)
-  for indices,plane in zip(hull.simplices,hull.equations):
-   # Project along the dominant face normal to avoid thin streaks.
-   axis=np.argmax(np.abs(plane[:3]))
-   uv=[]
-   for k in indices:
-    a,b=np.delete((np.array(points[k])-[X,Y,Z])/R,axis)
-    uv.append(((23+19*a)/360,(70+29*b)/270))
-   face('Photo2',[points[k] for k in indices],uv)
+streetscape.fountain(solid,tube)
+streetscape.furniture(solid,tube,ground)
 assert photos.keys()<={(id,j) for id,c in buildings for j in range(len(c))}
 # Keep attributed photographs external to the GLB.
 doc=dict(asset=dict(version='2.0',copyright='OpenStreetMap contributors (ODbL), Environment Agency copyright and/or database right 2022. All rights reserved.'),scene=0,scenes=[dict(nodes=[])],nodes=[],meshes=[],materials=[],bufferViews=[],accessors=[],images=[],textures=[])
+doc['scenes'][0]['extras']=dict(trees=trees,benches=streetscape.benches,bollards=streetscape.bollards,
+ fountain=[streetscape.X,streetscape.Z,streetscape.Y])
 binary=bytearray()
 def view(chunk):
  while len(binary)%4:binary.append(0)
@@ -512,9 +498,10 @@ for name,(table,indices) in groups.items():
  attrs=dict(POSITION=attr(pos,'VEC3',5126,min=pos.min(axis=0).tolist(),max=pos.max(axis=0).tolist()))
  mat=dict(metallicFactor=0,roughnessFactor=.9)
  if name.startswith('Photo'):
-  assert os.path.exists('public/photos/'+name[5:]+'.jpg'),name
+  folder='street/' if name.startswith('Photostreet-') else 'photos/'
+  assert os.path.exists('public/'+folder+name[5:]+'.jpg'),name
   tex=len(doc['images'])
-  doc['images'].append(dict(uri='photos/'+name[5:]+'.jpg'))
+  doc['images'].append(dict(uri=folder+name[5:]+'.jpg'))
   doc['textures'].append(dict(source=tex))
   mat['baseColorTexture']=dict(index=tex)
   attrs['TEXCOORD_0']=attr(arr[:,3:],'VEC2',5126)

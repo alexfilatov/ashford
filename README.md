@@ -1,6 +1,6 @@
 # Ashford Together
 
-Walk through a map-based reconstruction of Ashford High Street, Kent and suggest changes at specific locations. The model covers a 1 km radius from the High Street bandstand, including the original 424 × 216 metre centre. Street layout and building footprints come from OpenStreetMap. Terrain and roof estimates use Environment Agency LiDAR. Selected walls on 32 footprints use street photography from 2017–2026. Remaining shopfronts are illustrative. Keep public/photos alongside ashford.glbz and retain the credits and licence links in public/sources.html. See [data sources and limitations](public/sources.html).
+Walk through a map-based reconstruction of Ashford High Street, Kent and suggest changes at specific locations. The model covers a 1 km radius from the High Street bandstand, including the original 424 × 216 metre centre. Street layout and building footprints come from OpenStreetMap. Terrain and roof estimates use Environment Agency LiDAR. Selected walls on 63 footprints use street photography from 2017–2026. Remaining shopfronts are illustrative. Keep public/street, public/photos and public/oil alongside ashford.glbz and retain the credits and licence links in public/sources.html. See [data sources and limitations](public/sources.html).
 
 ## Deploy on Netlify
 
@@ -47,11 +47,15 @@ Text and names are public. There is no automated moderation, abuse throttling or
 
 ## Photography
 
-survey/photos.py holds every photographed wall: the Commons photo, the four corners of the real frontage, its height and the OSM edges it covers, measured in metres from the viewer's left. Running it downloads missing originals to survey/input/photos, straightens them and writes one JPEG per wall to public/photos. Pass wall names to rebuild only those. Heights come from the photo's proportions and are checked against LiDAR. The photographed wall sets the eaves and the roof meets it. Gables use a skyline. Edges without a photo keep generated walls.
+The 53 Google panoramas in `../screenshots` supply 97 textures on 54 footprints. Run `python3 survey/panoramas.py` from the repository root to regenerate `public/street` from the paired JPEG and JSON files. An optional argument selects another source directory. The model build uses the generated textures directly and does not need the original panoramas. Verify permission for the Google imagery before publishing.
 
-Check every new wall in Walk mode, including its neighbours and roof line, and add its credit to public/sources.html. Do not use Google Street View as a source: its terms do not allow it. 2.jpg (foliage) and 35.jpg (paving) are shared samples loaded by the trees and app.js.
+Each row of `survey/frontages.json` gives the OSM ID and edge index separated by a dot, panorama number, start and end along the wall (null means the end of the edge), model height, left and right sampling offsets, and bottom and top sampling heights. All distances are metres from the viewer’s left or above the pavement. The projection uses the map reference points, a 2.55 m camera height and the panorama heading, tilt and roll. It expects a 360° image with the bottom quarter of the sphere omitted. Check the crops after changing footprints or camera data. A panorama assignment replaces the Commons selection for that edge.
 
-survey/oil.py repaints those pictures as oils, stroke by stroke, into public/oil under the same names, with a sky and a tile of loose brushwork. The page shows public/oil in place of public/photos, and public/oil.js lays the loose brushwork over everything else. Run it again after changing a photograph.
+survey/photos.py holds the Commons wall measurements including the Commons photo, the four corners of the real frontage, its height and the OSM edges it covers, measured in metres from the viewer's left. Running it downloads missing originals to survey/input/photos, straightens them and writes one JPEG per wall to public/photos. Pass wall names to rebuild only those. Heights come from the photo's proportions and are checked against LiDAR. The photographed wall sets the eaves and the roof meets it. Gables use a skyline. Edges without a photo keep generated walls.
+
+Check every new wall in Walk mode, including its neighbours and roof line, and add its credit to public/sources.html. Do not use Google Street View as a source: its terms do not allow it. The paving shader uses 35.jpg. Tree foliage is generated locally.
+
+survey/oil.py repaints those pictures as oils, stroke by stroke, into public/oil under the same names, with a sky and a tile of loose brushwork. The page shows public/oil in place of public/photos, and public/oil.js lays the loose brushwork over everything else. Run it again after changing a Commons photograph.
 
 ## Model pipeline
 
@@ -75,6 +79,10 @@ The fetch script downloads live data, so a later run can produce different outli
 Coordinates are in metres, with x = British National Grid easting − 601030, y = elevation above Ordnance Datum − 55, z = 142805 − northing. The bng1 key holds the mapped scene. The town key holds the previous model, generated by legacy.py. Keep these coordinate systems separate.
 
 The district index in public/tiles/district.json contains 8 m terrain samples, satellite colours, footprints, street paths and searchable labels. Contains modified Copernicus Sentinel data 2025. The satellite script reads four TIFF blocks from the specified 25 August 2025 Sentinel-2 scene. Its ranges depend on that scene's grid. The 16 numbered 500 m tiles contain detailed roof meshes indexed against the district file. Rebuild and publish the entire directory together. The client renders simplified buildings first, downloads nearby roof tiles and fades façade details with viewing distance. The original model loads independently if the wider index is missing.
+
+The fountain, 26 benches and bollards are built by `survey/street.py`. Panoramas 41–43 show a recessed tiled basin with a metal grate and no visible jet. The fountain position, seat locations and dimensions are approximate. Scene metadata carries their walking boundaries and the 56 central tree locations into the viewer. `public/trees.js` builds branching trunks and instanced leaf sprays for those trees. Low LiDAR readings under the crowns are supplemented by estimated heights from the street views. The outer district keeps its simplified trees.
+
+The local correction in `survey/footprints.py` closes the gap between 25 and 27 High Street in the mesh, panorama projection and walking map. The original OSM outlines remain in `survey/features.json`. Panorama 43 and the LiDAR roof heights show continuous coverage here. The rear boundary is estimated.
 
 The High Street mesh uses clipped exterior polygons and a smoothed two-metre terrain mesh. survey/roofs.py fits flat, lean-to, gabled and hipped roofs to the one-metre surface heights, for the High Street and the wider map alike, and photographed walls set the eaves. Run it on its own to check known shapes. Roof type and slope come from the survey; tiles, felt and colours are illustrative. Some courtyards, trees, canopies and narrow alleyways may be missing or distorted. Sign assignments use nearby business points. survey/model.py cuts windows, doors and shopfronts into walls without a photograph, and public/district.js draws their bricks, render and window frames. Storeys, facade materials, windows, window displays, chimneys, paving slabs, shop widths and street furniture are illustrative.
 
