@@ -1,60 +1,88 @@
 <!doctype html>
 <html lang="en-GB">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>High Street shopfronts · Ashford Together</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:4vw;color:#183f35;background:#fcf8ee;font:17px/1.55 system-ui}
-nav,footer{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;border-block:1px solid #babaac;padding:14px 0}
-h1,h2{font:normal clamp(32px,6vw,76px)/1 Georgia;margin:.55em 0}h2{font-size:32px}p{max-width:65ch}a,button{color:inherit;font:inherit}
-button{background:none;border:0;text-decoration:underline;cursor:pointer}
-#row,#paints,section{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#row{margin:32px 0}figure{margin:0;border:7px solid var(--paint);background:var(--paint);color:var(--ink)}
-figcaption{text-align:center;font:bold clamp(14px,2.6vw,30px)/2 Georgia;border:1px solid var(--trim)}
-.window{margin:8px 0 14px;aspect-ratio:1.55;background-size:cover,200% auto;background-image:linear-gradient(90deg,transparent 31%,var(--paint) 31% 33%,transparent 33% 67%,var(--paint) 67% 69%,transparent 69%),url(/interiors.png)}
-#paints{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#paints div{padding:18px 14px;color:var(--ink);font-size:15px}
-section{grid-template-columns:1fr 1fr;gap:0 36px;margin:30px 0}article{border-top:1px solid #babaac;break-inside:avoid}
-footer{font-size:14px} @media(max-width:600px){#row,section{grid-template-columns:1fr}figcaption{font-size:24px}}
-@media print{body{print-color-adjust:exact;font:10pt/1.32 system-ui;padding:0}#row,section{margin:12px 0}nav,footer{padding:5px 0;font-size:9pt}p{margin:8px 0;max-width:none}h1,h2{margin:10px 0}#row{grid-template-columns:repeat(3,1fr)}section{grid-template-columns:1fr 1fr}figcaption{font-size:15pt}.window{aspect-ratio:1.9}button{display:none}h1{font-size:38pt}h2{font-size:17pt}#paints div{padding:6px}#paints{grid-template-columns:repeat(5,1fr)}}
-</style>
-<nav><a href="/?vision=future">← Ashford Together</a>Community concept · Edition 01<button onclick="window.print()">Print or save PDF</button></nav>
-<h1>High Street shopfronts</h1>
-<p>A proposed visual guide for Ashford. Start with the proportions of each building. Give the shop a single, legible name and let the display tell people what they can find inside.</p>
-<div id="row"></div>
-<h2>Five colours for painted timber</h2>
-<p>Choose one main paint for the frame, sign and canopy. Use warm ivory for lettering and a fine brass line for detail. Compare samples on the street in daylight and after dusk.</p>
-<div id="paints"></div>
+<title>Ashford High Street · Shopfront style book</title>
+<link rel="stylesheet" href="/shopfronts.css">
+<script type="module" src="/elevations.js"></script>
+</head>
+<body>
+<nav><a href="/?vision=future">← Ashford Together</a><a href="#example">Worked example</a><a href="#materials">Finishes</a><a href="#review">Review</a><a href="/ashford-shopfront-guide.pdf" download>Download PDF</a><button onclick="window.print()">Print</button></nav>
+<main>
 <section>
-<article><h2>01 · Frame the shop</h2><p>Keep the sign between the two uprights and below the cornice. Preserve upper windows, brickwork and original mouldings. Follow the slope of the street one shop at a time.</p></article>
-<article><h2>02 · Make the name readable</h2><p>Use Georgia Bold in mixed case for the examples here. Aim for capitals about a third of the sign height. Leave at least 8% clear on each side. Shorten a long trading name before shrinking the letters.</p></article>
-<article><h2>03 · Let people see in</h2><p>Keep the centre of the window clear. Place bread, flowers or books near the glass. Keep opening hours and menus beside the entrance. Leave room to recognise the door and reach its handle.</p></article>
-<article><h2>04 · Light the display</h2><p>Use warm pendants and shielded lights aimed down at the lettering. Check glare from opposite flats and at seated eye level. Keep fabric awnings within each bay and check headroom on site.</p></article>
+<header><b>Ashford Together</b> Community proposal · Edition 02</header>
+<h1>High Street<br>shopfronts</h1>
+<p class="lead">You should recognise the street from a distance and the individual shop as you approach. Start with the building, then choose how the business introduces itself.</p>
+<div class="parade">
+<figure><div data-front="bakery"></div><figcaption><b>01 &nbsp; Georgian rhythm</b>Follow the spacing of the upper windows. A slim painted board and fine lettering suit a narrow bakery. Keep the original door position.</figcaption></figure>
+<figure><div data-front="books"></div><figcaption><b>02 &nbsp; Victorian detail</b>Repair the carved side posts and cornice. Recess the door where the original plan allows. A small hanging sign helps a book café catch passing trade.</figcaption></figure>
+<figure><div data-front="optics"></div><figcaption><b>03 &nbsp; Modern parade</b>Keep the broad panes and simple metal frame. Use individual letters, a clear side entrance and a single display at eye level.</figcaption></figure>
+</div>
+<p class="note">These drawings illustrate three building types. Check the actual building and its history before choosing a treatment.</p>
+<h2>First, look up</h2>
+<p>Photograph the whole building and its neighbours. Trace the lines of the windows, columns and shop signs. Look behind later cladding for original details worth saving. Where one business spans two buildings, keep the break between them visible.</p>
+<h3>From afternoon to evening</h3>
+<p>At the book café, turn a reading table towards the window and display tonight’s programme beside the door. At a restaurant, let people see the dining room. Leave room for passers-by between outdoor seating and the rest of the street.</p>
+<footer><span>Ashford High Street · Design principles</span>01 / 04</footer>
 </section>
-<h2>Which shops should stay?</h2>
-<p>Start with everyday trips. Keep the pharmacy, optician, post office, repair shops and banks recognisable. Give each its own window display under the shared lettering. The model uses the photo survey as a baseline, so some names may have changed.</p>
-<p>Our proposal groups most fashion shopping at County Square, with a tailor and shoe shop on High Street. A book café could offer evening readings alongside <a href="https://countysquareshoppingcentre.com/store/waterstones/">Waterstones in County Square</a>. Test new uses in vacant units first and discuss any move with traders.</p>
-<p><strong>Before installation</strong> Photograph the full building and its neighbours. Mark dimensions, finishes, lighting, step-free access and servicing on a drawing. Review it with the landlord, access groups and Ashford planning officers. Check what permissions apply.</p>
-<footer>These are community proposals. The shop names illustrate possible uses.<a href="https://www.westminster.gov.uk/businesses/business-support-and-guidance/westminster-shopfront-design-toolkit">Design reference · Westminster City Council</a></footer>
-<script type="module">
-import {paints,lettering,trim} from './frontage-style.js'
-const css=document.body.style
-css.setProperty('--ink',lettering)
-css.setProperty('--trim',trim)
-for(const [name,colour] of Object.entries({...paints,Ivory:lettering,Brass:trim})){
- const sample=document.createElement('div')
- sample.style.background=colour
- if([lettering,trim].includes(colour))sample.style.color=paints['Bottle green']
- sample.append(name,document.createElement('br'),colour.toUpperCase())
- document.querySelector('#paints').append(sample)
-}
-for(const [name,paint,position] of [['Kings Bakehouse','Bottle green','left top'],['Via Roma','Oxblood','right top'],['Cantina Sera','Ink blue','left bottom']]){
- const fig=document.createElement('figure'),title=document.createElement('figcaption'),glass=document.createElement('div')
- fig.style.setProperty('--paint',paints[paint])
- title.textContent=name
- glass.className='window'
- glass.style.backgroundPosition=position
- fig.append(title,glass)
- document.querySelector('#row').append(fig)
-}
-</script>
-</html>
+<section id="example">
+<header><b>Worked example</b> Illustrative redesign · Holland &amp; Barrett</header>
+<h2>Make the entrance unmistakable</h2>
+<p class="lead">In the earlier model the same display repeats across the glass. At walking speed the door disappears into the shelves.</p>
+<div class="compare">
+<figure><div data-front="before"></div><figcaption><b>Earlier model · schematic</b>Heavy lettering dominates the sign. Reflected displays continue through the entrance.</figcaption></figure>
+<figure><div data-front="health"></div><figcaption><b>Proposed · schematic</b>A green frame encloses two distinct displays. A recessed glazed door has a visible handle and a clear approach.</figcaption></figure>
+</div>
+<div class="grid">
+<article><h3>01 &nbsp; Fit the name</h3>Set the fascia, the board above the shop, between the two outer posts. Keep the projecting top moulding visible. Use lightly raised ivory letters with space above and below.</article>
+<article><h3>02 &nbsp; Give the door depth</h3>Use a shallow recess with angled sides where space allows. Keep a level threshold, contrasting frame and easy-to-see handle. Keep the door swing clear of displays.</article>
+<article><h3>03 &nbsp; Tell two stories</h3>Show a small group of supplements on the left and refill jars or wholefoods on the right. Leave a view into the aisle. Put opening hours beside the handle.</article>
+<article><h3>04 &nbsp; Finish at the pavement</h3>Use a low panel below each window, called a stallriser, to protect the glass. Align it with surviving details next door. Stop it at the entrance.</article>
+</div>
+<p class="note">An independent study for Ashford Together. The proposed lettering and colours are illustrative and carry no retailer endorsement.</p>
+<footer><span>Ashford High Street · Door and display</span>02 / 04</footer>
+</section>
+<section id="materials">
+<header><b>Materials &amp; lettering</b> Sample board · Edition 02</header>
+<h2>A family of finishes</h2>
+<p class="lead">Choose one main finish for each shop. Let a business keep its recognisable lettering or signature colour where it sits well with the building.</p>
+<div id="samples"></div>
+<p class="note">Screen references for the model. Compare physical samples against the brick or stone in daylight and after dusk. Other colours can work equally well.</p>
+<div class="signs"><div>Flour &amp; Field</div><div>THE READING ROOM</div><div>focus optics</div></div>
+<div class="grid">
+<article><h3>Lettering</h3>Try a painted serif, spaced capitals or clean individual letters. Print the longest name at scale. Read it from the opposite pavement and along the street. Reduce secondary text before squeezing the name.</article>
+<article><h3>Materials</h3>Repair sound timber. Use a low-sheen paint on traditional joinery or a satin metal finish on modern frames. Reserve brass for a handle or a fine edge. Avoid glossy plastic panels.</article>
+<article><h3>Canopies and hanging signs</h3>Fit a retractable fabric awning inside one bay. Keep the name visible when it opens. If a sign is needed for a side view, sketch one small projecting sign and check clearance, fixings and sight lines.</article>
+<article><h3>After dark</h3>Use shielded light on the lettering and small pools of warm light on displays. Let the doorway stand out. Check reflections from a seated position and from opposite homes. Dim lights after closing.</article>
+</div>
+<h3>When the shutters come down</h3>
+<p>Keep a view into the shop after closing. Explore internal open grilles or suitable security glazing with the insurer. A solid external shutter leaves a blank wall on an evening walk.</p>
+<footer><span>Ashford High Street · Finishes and lighting</span>03 / 04</footer>
+</section>
+<section id="review">
+<header><b>Street review</b> Site worksheet · Edition 02</header>
+<h2>Walk the frontage twice</h2>
+<p class="lead">Visit in daylight and after dusk. Take one photograph from across the street and one from each direction of approach.</p>
+<div class="fields"><span>Address</span><span>Date and reviewer</span></div>
+<ul>
+<li>Mark the original features to repair and the later additions to remove.</li>
+<li>Draw the sign below the cornice and between the uprights. Check it against both neighbouring shops.</li>
+<li>Find the door from both approaches. Check the threshold, handle, clear opening and reflections with people who use the route.</li>
+<li>Show how the window display relates to the business. Keep posters out of the main sight line.</li>
+<li>Check that awnings, furniture and projecting signs leave a clear route, including when customers queue.</li>
+<li>Check glare, security and the view after closing. Agree who will clean, repaint and maintain the frontage.</li>
+</ul>
+<div class="fields"><span>Next change</span><span>Owner and review date</span></div>
+<h3>Keep everyday trips on the street</h3>
+<p>Protect the entrance to County Square. Keep the pharmacy, optician, post office, banks and repair shops recognisable. The proposal groups most fashion shops inside County Square and retains a tailor and shoe shop on High Street. A book café could host evening readings. Explore vacant spaces first and discuss any move with the traders involved.</p>
+<h3>Before commissioning work</h3>
+<p>Bring a measured elevation, material samples, lighting details and an access plan to the landlord and Ashford planning team. Confirm the permissions for the specific site. This community guide has no formal planning status.</p>
+<aside><b>Design references</b>
+<a href="https://www.ashford.gov.uk/media/e53d2j2w/adopted-town-centre-conservation-area-appraisal-and-management-plan.pdf#page=63">Ashford Borough Council · Town Centre Conservation Area Appraisal, 2016, p. 63</a>
+<a href="https://www.westminster.gov.uk/sites/default/files/media/documents/westminster-shopfront-design-toolkit.pdf#page=17">Westminster City Council · Shopfront Design Toolkit, sections 3.2–3.10</a>
+</aside>
+<footer><span>Ashford High Street · Review and references</span>04 / 04</footer>
+</section>
+</main>
+</body></html>
