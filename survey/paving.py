@@ -35,7 +35,7 @@ def between(edge,x):return float(np.interp(x,*zip(*edge)))
 def trace(edge,start,end,offset=0):
     return [(x,between(edge,x)+offset) for x in [start,*[x for x,z in edge if start<x<end],end]]
 
-def plan(trees):
+def plan(trees,future=False):
     im=Image.new('RGB',(400*S,56*S))
     d=ImageDraw.Draw(im)
     def line(ps,col,w):d.line(points(ps),col,round(w*S),joint='curve')
@@ -142,6 +142,16 @@ def plan(trees):
         for i in range(stamp.width):
             for j in range(stamp.height):
                 if stamp.getpixel((i,j))>110:d.point(pixel(*at(1.75+(i-S)/S,(j-1.5*S)/S)),white)
+    if future:
+        # Pave the entire carriageway and parking, preserving the cross street.
+        for shape in traffic[1:]:
+            poly(list(shape.buffer(.24).exterior.coords),clay)
+        stripe(centre,3.25,'#b69e83')
+        stripe(centre,3.02,stone)
+        stripe(centre,2.65,'#a79d8e')
+        for x,z,r in [(-85.25,-17.96,5.6),(86,10,6.6)]:
+            for radius,col in [(r,'#c1aa8b'),(r-.22,clay)]:
+                poly([(x+radius*cos(t),z+radius*sin(t)) for t in np.arange(0,2*pi,.05)],col)
     # Validate against the same lane and parking boundaries that we draw.
     road=sh.union_all(traffic)
     for x,z,a in street.benches:
@@ -189,3 +199,5 @@ if __name__=='__main__':
     layout=np.array(plan(trees))
     Image.fromarray(np.vstack(np.hsplit(layout,2))).save('public/surfaces.png')
     Image.fromarray(grain()).save('public/grain.png')
+    layout=np.array(plan(trees,True))
+    Image.fromarray(np.vstack(np.hsplit(layout,2))).save('public/promenade.png')

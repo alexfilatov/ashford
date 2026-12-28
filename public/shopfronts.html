@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>High Street shopfronts · Ashford Together</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:4vw;color:#183f35;background:#fcf8ee;font:17px/1.55 system-ui}
+nav,footer{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;border-block:1px solid #babaac;padding:14px 0}
+h1,h2{font:normal clamp(32px,6vw,76px)/1 Georgia;margin:.55em 0}h2{font-size:32px}p{max-width:65ch}a,button{color:inherit;font:inherit}
+button{background:none;border:0;text-decoration:underline;cursor:pointer}
+#row,#paints,section{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#row{margin:32px 0}figure{margin:0;border:7px solid var(--paint);background:var(--paint);color:var(--ink)}
+figcaption{text-align:center;font:bold clamp(14px,2.6vw,30px)/2 Georgia;border:1px solid var(--trim)}
+.window{margin:8px 0 14px;aspect-ratio:1.55;background-size:cover,200% auto;background-image:linear-gradient(90deg,transparent 31%,var(--paint) 31% 33%,transparent 33% 67%,var(--paint) 67% 69%,transparent 69%),url(/interiors.png)}
+#paints{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#paints div{padding:18px 14px;color:var(--ink);font-size:15px}
+section{grid-template-columns:1fr 1fr;gap:0 36px;margin:30px 0}article{border-top:1px solid #babaac;break-inside:avoid}
+footer{font-size:14px} @media(max-width:600px){#row,section{grid-template-columns:1fr}figcaption{font-size:24px}}
+@media print{body{print-color-adjust:exact;font:10pt/1.32 system-ui;padding:0}#row,section{margin:12px 0}nav,footer{padding:5px 0;font-size:9pt}p{margin:8px 0;max-width:none}h1,h2{margin:10px 0}#row{grid-template-columns:repeat(3,1fr)}section{grid-template-columns:1fr 1fr}figcaption{font-size:15pt}.window{aspect-ratio:1.9}button{display:none}h1{font-size:38pt}h2{font-size:17pt}#paints div{padding:6px}#paints{grid-template-columns:repeat(5,1fr)}}
+</style>
+<nav><a href="/?vision=future">← Ashford Together</a>Community concept · Edition 01<button onclick="window.print()">Print or save PDF</button></nav>
+<h1>High Street shopfronts</h1>
+<p>A proposed visual guide for Ashford. Start with the proportions of each building. Give the shop a single, legible name and let the display tell people what they can find inside.</p>
+<div id="row"></div>
+<h2>Five colours for painted timber</h2>
+<p>Choose one main paint for the frame, sign and canopy. Use warm ivory for lettering and a fine brass line for detail. Compare samples on the street in daylight and after dusk.</p>
+<div id="paints"></div>
+<section>
+<article><h2>01 · Frame the shop</h2><p>Keep the sign between the two uprights and below the cornice. Preserve upper windows, brickwork and original mouldings. Follow the slope of the street one shop at a time.</p></article>
+<article><h2>02 · Make the name readable</h2><p>Use Georgia Bold in mixed case for the examples here. Aim for capitals about a third of the sign height. Leave at least 8% clear on each side. Shorten a long trading name before shrinking the letters.</p></article>
+<article><h2>03 · Let people see in</h2><p>Keep the centre of the window clear. Place bread, flowers or books near the glass. Keep opening hours and menus beside the entrance. Leave room to recognise the door and reach its handle.</p></article>
+<article><h2>04 · Light the display</h2><p>Use warm pendants and shielded lights aimed down at the lettering. Check glare from opposite flats and at seated eye level. Keep fabric awnings within each bay and check headroom on site.</p></article>
+</section>
+<p><strong>Before installation</strong> Photograph the full building and its neighbours. Mark dimensions, finishes, lighting, step-free access and servicing on a drawing. Review it with the landlord, access groups and Ashford planning officers. Check what permissions apply.</p>
+<footer>These are community proposals. The shop names illustrate possible uses.<a href="https://www.westminster.gov.uk/businesses/business-support-and-guidance/westminster-shopfront-design-toolkit">Design reference · Westminster City Council</a></footer>
+<script type="module">
+import {paints,lettering,trim} from './frontage-style.js'
+const css=document.body.style
+css.setProperty('--ink',lettering)
+css.setProperty('--trim',trim)
+for(const [name,colour] of Object.entries({...paints,Ivory:lettering,Brass:trim})){
+ const sample=document.createElement('div')
+ sample.style.background=colour
+ if([lettering,trim].includes(colour))sample.style.color=paints['Bottle green']
+ sample.append(name,document.createElement('br'),colour.toUpperCase())
+ document.querySelector('#paints').append(sample)
+}
+for(const [name,paint,position] of [['Kings Bakehouse','Bottle green','left top'],['Via Roma','Oxblood','right top'],['Cantina Sera','Ink blue','left bottom']]){
+ const fig=document.createElement('figure'),title=document.createElement('figcaption'),glass=document.createElement('div')
+ fig.style.setProperty('--paint',paints[paint])
+ title.textContent=name
+ glass.className='window'
+ glass.style.backgroundPosition=position
+ fig.append(title,glass)
+ document.querySelector('#row').append(fig)
+}
+</script>
+</html>

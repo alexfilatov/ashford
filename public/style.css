@@ -159,3 +159,17 @@ header .actions{gap:8px}
 #voice-start{background:var(--green);color:white}
 #voice-error{color:#a13126}
 @media(max-width:480px){#gestures{gap:4px}#gestures button{height:42px;width:42px}#voice-controls button{padding:0 10px}#voice-status:not(:empty){bottom:auto;top:48px}}
+#versions button{color:#143937}
+#versions button.on{color:white}
+#concept{left:20px;top:128px;transform:none;background:#fff4d9;color:#51340d}
+#plan-open{right:80px;top:20px}
+.guide{display:block;font-weight:650;color:#174f43;margin:6px 0 14px}
+@media(max-width:1050px){#plan-open{top:178px;right:14px}#concept{top:124px}}
+@media(max-width:850px){
+  header:has(#versions:not([hidden])){height:105px;align-items:flex-start;padding-top:10px}
+  body:has(#versions:not([hidden])) main{top:105px}
+  #versions{position:absolute;left:12px;top:55px}
+  #versions button{font-size:13px;padding:7px 10px}
+  #plan-open{position:fixed;top:55px;right:12px;padding:9px 13px}
+  #concept{top:174px;left:12px;font-size:11px}
+}

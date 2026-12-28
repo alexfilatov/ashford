@@ -13,6 +13,7 @@ import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
 const legacy=new URLSearchParams(location.search).has('legacy')
+$("#versions").hidden=legacy
 let area,focusPoint,photos,crowd
 const limits=legacy?[100,56]:[212,108]
 const dataset=legacy?null:await fetch('/places.json').then(r=>r.json())
@@ -33,7 +34,7 @@ const ambient=new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85)
 scene.add(sun,ambient)
 const sky=legacy?null:oilSky(()=>render())
 const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
-let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null,future=false,setPaving=()=>{},setFurniture=()=>{}
+let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null,future=false,setPaving=()=>{},evening
 const keys=new Set(),fingers=new Map()
 // Third-person walker. boom is the chosen camera distance and reach the one that fits between walls.
 const person=avatar(),stick={x:0,y:0},touch=matchMedia('(pointer:coarse)')
@@ -76,8 +77,8 @@ function reset(walk=false){
   camera.far=legacy?Math.max(1200,distance*2):12000
   camera.updateProjectionMatrix()
   hint.textContent=walk?(touch.matches?'Push the stick further to run · Drag to look · Tap a surface to add an idea':'WASD to move · Shift to run · Space to jump · M for map · Click a surface to add an idea'):'Drag to rotate · Pinch or scroll to zoom · Tap a place to add an idea'
-  scene.background=legacy?walk?new T.Color(0xc8e4ee):null:sky
-  scene.fog=walk?new T.FogExp2(legacy?0xc8e4ee:0xd5ded8,.006):null
+  scene.background=legacy?walk?new T.Color(0xc8e4ee):null:future?evening.sky:sky
+  scene.fog=walk?new T.FogExp2(legacy?0xc8e4ee:future?0x84768b:0xd5ded8,.006):null
   if(!town)hint.textContent='Loading High Street…'
   facing=yaw
   reach=boom
@@ -94,10 +95,14 @@ function setVersion(value,explain=true){
   $('#concept').hidden=!future
   $('#plan-open').hidden=!future
   setPaving(future)
-  setFurniture(future)
-  sun.intensity=future?1.12:2.2
-  ambient.intensity=future?1.25:1.85
-  if(!legacy){scene.background=future?new T.Color(0x526171):sky;if(scene.fog)scene.fog.color.set(future?0x526171:0xd5ded8)}
+  if(future&&town&&!evening)evening=futureStreet(scene,town,originalFloor,render)
+  if(evening)evening.root.visible=future
+  if(!future&&mode==='future-plan')closePanel()
+  sun.intensity=future?.55:2.2
+  sun.color.set(future?0xffac78:0xffefd5)
+  ambient.color.set(future?0xa5b8f8:0xfffaf4)
+  ambient.intensity=future?1.05:1.85
+  if(!legacy){scene.background=future?evening?.sky:sky;if(scene.fog)scene.fog.color.set(future?0x84768b:0xd5ded8)}
   document.body.classList.toggle('future-view',future)
   const url=new URL(location.href)
   future?url.searchParams.set('vision','future'):url.searchParams.delete('vision')
@@ -156,7 +161,7 @@ function faceWall(centre,nx,nz,width,height){
 }
 // Longest camera distance with no building between the walker and the camera.
 function fit(){
-  const flat=Math.cos(pitch),blocked=(x,z)=>area?area.inside(x,z):!free(x,z)
+  const flat=Math.cos(pitch),blocked=(x,z)=>(future&&evening?.underAwning(x,z))||(area?area.inside(x,z):!free(x,z))
   for(let d=.25;d<=boom+.25;d+=.25){
     if(blocked(eye.x+Math.sin(yaw)*flat*d,eye.z+Math.cos(yaw)*flat*d))return Math.max(0,d-.5)
   }
@@ -248,6 +253,10 @@ function pick(e){
   const r=canvas.getBoundingClientRect()
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
   const hit=ray.intersectObject(town,true)[0]
+  if(future&&evening){
+    const shop=ray.intersectObjects(evening.shops,false)[0]
+    if(shop&&shop.distance<(hit?.distance??Infinity))return showFuturePlan(futureActions.find(a=>a.id===shop.object.userData.action))
+  }
   if(hit&&(legacy||radius(hit.point.x,hit.point.z)<=1000))compose(hit.point.toArray().map(n=>+n.toFixed(3)),hit)
 }
 function zoom(f){
@@ -355,7 +364,7 @@ function walkTo(x,z){
 window.onresize=()=>{resize();render()}
 const keyName=e=>({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'}[e.key]||e.key.toLowerCase())
 window.onkeydown=e=>{
-  if($('#voice-dialog').open)return
+  if($('#voice-dialog').open||$('#vision-intro').open)return
   if(e.key==='Escape'){closePanel();$('#matches').hidden=true}
   if(e.target.matches('input,textarea,select'))return
   if(!walking||!panel.hidden||$('#atlas').open||e.ctrlKey||e.metaKey||e.altKey)return
@@ -430,6 +439,7 @@ function collisions(mesh){
   }
 }
 function free(x,z){
+  if(future&&evening?.blocked(x,z))return false
   if(area?(radius(x,z)>999||area.inside(x,z)):Math.abs(x)>limits[0]-1||Math.abs(z)>limits[1]-1)return false
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(walls.has(key(x+i*.25,z+j*.25)))return false
   return true
@@ -509,7 +519,6 @@ load().then(model=>{
     town.getObjectByName('Facades').material.map.anisotropy=4
     streetPaving(mesh.material,render)
     setPaving=mesh.material.userData.setFuture||(()=>{})
-    setFurniture=futureStreet(scene,originalFloor)
     setVersion(new URLSearchParams(location.search).get('vision')==='future',false)
     plantTrees(town,originalFloor)
     // Slats and bollards are below the mesh collision slice. Rasterise their
@@ -789,8 +798,13 @@ $('#vision-ok').onclick=()=>$('#vision-intro').close()
 $('#plan-open').onclick=()=>showFuturePlan()
 function showFuturePlan(selectedAction){
   openPanel('future-plan')
+  $('#back').style.visibility='hidden'
+  const guide=node('a','High Street style book ↗',section,'guide')
+  guide.href='/shopfronts.html'
+  guide.target='_blank'
+  if(selectedAction)node('button','‹ All actions',section,'card').onclick=()=>showFuturePlan()
   node('h1',selectedAction?.title||'High Street action plan')
-  node('p','Possible future · concept for discussion. Proposed changes need site checks and agreement from the relevant owners and authorities.')
+  node('p','These shop names and changes of use are illustrative. Any move would need willing traders and landlords.')
   if(selectedAction){
     node('p',selectedAction.area,section,'plan-area')
     node('p',selectedAction.status,section,'plan-status')
@@ -807,7 +821,8 @@ function showFuturePlan(selectedAction){
     button.onclick=()=>{
       showFuturePlan(action)
       if(action.where){
-        walkTo(action.where[0],action.where[1])
+        const stop={'pedestrian-street':[103,23,130,26],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
+        arrive(...stop[action.id])
       }
     }
   }
