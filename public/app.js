@@ -2,11 +2,12 @@ import {district,cx,cz,radius,roofTiles} from './district.js'
 import * as T from 'three'
 import {avatar} from './avatar.js'
 import {paint} from './minimap.js'
+import {skins} from './skins.js'
 import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
 const legacy=new URLSearchParams(location.search).has('legacy')
-let area,focusPoint
+let area,focusPoint,photos
 const limits=legacy?[100,56]:[212,108]
 const dataset=legacy?null:await fetch('/places.json').then(r=>r.json())
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
@@ -34,6 +35,9 @@ function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight
   renderer.setSize(w,h,false)
   camera.aspect=w/h
+  // Keep a shifted view in proportion when a phone's address bar slides away.
+  const v=camera.view
+  if(v?.enabled)camera.setViewOffset(w,h,v.offsetX*w/v.fullWidth,v.offsetY*h/v.fullHeight,w,h)
   camera.updateProjectionMatrix()
 }
 function reset(walk=false){
@@ -78,6 +82,43 @@ function arrive(x,z,X,Z,tilt=.1){
   pitch=tilt
   reach=fit()
   render()
+}
+// Look straight at a wall, clear of the open panel. Returns a way back to the earlier view.
+function faceWall(centre,nx,nz,width,height){
+  const before={walking,yaw,pitch,distance,target:target.clone(),eye:eye.clone()}
+  const w=canvas.clientWidth,h=canvas.clientHeight,small=innerWidth<=850
+  // The part of the screen the panel leaves free.
+  const freeW=small||panel.hidden?w:w-400,freeH=small&&!panel.hidden?Math.max(120,h-innerHeight*.6):h
+  reset()
+  target.copy(centre)
+  yaw=Math.atan2(nx,nz)
+  const tan=Math.tan(camera.fov*Math.PI/360)
+  distance=Math.max(9,1.35*Math.max(width*h/freeW,height*h/freeH)/2/tan+2)
+  // Rise until no building across the street is in the way.
+  for(pitch=.12;pitch<1.1;pitch+=.12){
+    const v=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
+    // The foot of the wall must be in sight as well as its middle.
+    const side=new T.Vector3(nz,0,-nx).setLength(width*.45),at=centre.clone().addScaledVector(v,distance)
+    const clear=[[0,0],[-1,-.42],[1,-.42]].every(([s,up])=>{
+      const from=centre.clone().addScaledVector(side,s),to=at.clone()
+      from.y+=height*up
+      to.sub(from).normalize()
+      ray.set(from.addScaledVector(to,1),to)
+      return !ray.intersectObject(town,true).some(hit=>hit.distance<at.distanceTo(from))
+    })
+    if(clear)break
+  }
+  camera.setViewOffset(w,h,(w-freeW)/2,(h-freeH)/2,w,h)
+  render()
+  return ()=>{
+    camera.clearViewOffset()
+    if(before.walking)reset(true)
+    ;({yaw,pitch,distance}=before)
+    facing=yaw
+    target.copy(before.target)
+    eye.copy(before.eye)
+    render()
+  }
 }
 // Longest camera distance with no building between the walker and the camera.
 function fit(){
@@ -168,11 +209,11 @@ function pins(){
   render()
 }
 function pick(e){
-  if(!town)return
+  if(!town||mode==='photo')return
   const r=canvas.getBoundingClientRect()
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
   const hit=ray.intersectObject(town,true)[0]
-  if(hit&&(legacy||radius(hit.point.x,hit.point.z)<=1000))compose(hit.point.toArray().map(n=>+n.toFixed(3)))
+  if(hit&&(legacy||radius(hit.point.x,hit.point.z)<=1000))compose(hit.point.toArray().map(n=>+n.toFixed(3)),hit)
 }
 function zoom(f){
   if(walking){
@@ -420,7 +461,10 @@ new GLTFLoader().load(legacy?'/legacy.glb':'/ashford.glb',model=>{
   if(!legacy)district(town,originalFloor,render).then(result=>{
     area=result
     $('#minimap').hidden=!walking
+    photos=skins({town,area,floor,render,node,visitor,section,closePanel,showPanel:openPanel,face:faceWall,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy())})
     setupSearch()
+    const review=new URLSearchParams(location.search).get('review')
+    if(review&&sessionStorage.owner)photos.review(review)
     render()
   }).catch(error=>{
     console.error(error)
@@ -620,11 +664,13 @@ function node(tag,text,root=section,cls=''){
   const n=document.createElement(tag)
   n.textContent=text
   n.className=cls
-  root.append(n)
+  root?.append(n)
   return n
 }
 function openPanel(next){
+  photos?.stop()
   mode=next
+  document.body.classList.toggle('fitting',mode==='photo')
   keys.clear()
   panel.hidden=false
   section.replaceChildren()
@@ -632,7 +678,9 @@ function openPanel(next){
   $('#back').style.visibility=mode==='list'?'hidden':'visible'
 }
 function closePanel(){
+  photos?.stop()
   mode=''
+  document.body.classList.remove('fitting')
   panel.hidden=true
   draft=null
   selected=null
@@ -698,13 +746,19 @@ function formFor(type){
     button.disabled=false
   }
 }
-function compose(point){
+function compose(point,hit){
   openPanel('compose')
   draft=point
   selected=null
   pins()
   node('h1','New idea')
   node('small',legacy?'Original model':locationText(point))
+  const wall=hit&&photos?.find(hit)
+  if(wall){
+    const by=photos.credit(hit)
+    if(by)node('small',' · Photo by '+by)
+    node('button','Add a photo of this wall',section,'card photo-start').onclick=()=>photos.start(wall)
+  }
   formFor('idea')
 }
 function detail(id){

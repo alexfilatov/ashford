@@ -6,7 +6,8 @@ Walk through a map-based reconstruction of Ashford High Street, Kent and suggest
 
 1. Import the GitHub repository into Netlify and choose main as the production branch.
 2. Keep the repository root as the base directory. The included netlify.toml sets the build command to `npm run build`, the publish directory to `public`, and the functions directory to `netlify/functions`.
-3. Deploy the project. Netlify Blobs provides the shared store. No separate database credentials are needed. Use a Git build so the function and dependencies are deployed with the browser assets.
+3. Set ADMIN_PASSWORD (12 characters or more) in the site's environment variables. Visitors can send photos only once it is set. `node dev.js` uses a local one, written in that file.
+4. Deploy the project. Netlify Blobs provides the shared store. No separate database credentials are needed. Use a Git build so the function and dependencies are deployed with the browser assets.
 4. Open the deployed site in two browser profiles. Post an idea, open it from the second profile, vote, add a comment and reload both profiles. Confirm the idea survives a redeploy.
 
 ## Getting around
@@ -18,6 +19,8 @@ Walk through a map-based reconstruction of Ashford High Street, Kent and suggest
 - Click the round map or press M to jump to a listed place or any point on the map. Near an idea, press E or tap its label to read it. Take me there on an idea walks you to it.
 - The home button resets your current view.
 - Tap a surface to pin an idea. Select a marker or open Ideas to find a discussion. The list sorts by votes. Tap Vote again to remove your vote.
+- Tap a wall and choose Add a photo of this wall. Drag the corners onto the building front, set the ends and height, and send it. It appears once the owner approves it.
+- The owner checks photos and removes posts at /admin.html.
 - Use Go to a place to visit a landmark. Street View opens a Google panorama near your walking position or orbit target. The camera heading is approximate. Google chooses the nearest available panorama.
 - Choose Original model to see pre-mapping discussions. The old site used an arbitrary layout so moving pins automatically would misrepresent their locations.
 

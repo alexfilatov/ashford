@@ -1,4 +1,5 @@
 import { storeName } from '../../store-name.js'
+import { owner } from '../../admin.js'
 import { getStore } from '@netlify/blobs'
 import { createHash, randomUUID } from 'node:crypto'
 
@@ -26,8 +27,9 @@ export async function handle(req,store){
   if(raw.length>6000)return fail('Please shorten your post.')
   let input
   try{input=JSON.parse(raw)}catch{return fail('Invalid JSON')}
-  if(!input || !['idea','reply','vote'].includes(input.type))return fail('Unknown action')
+  if(!input || !['idea','reply','vote','remove'].includes(input.type))return fail('Unknown action')
   const {type,id,point,active}=input
+  if(type==='remove'&&!await owner(req))return fail('That password is not right.',401)
   const name=clean(input.name,36)||'Neighbour'
   const text=clean(input.text,1200)
   const title=clean(input.title,90)
@@ -45,7 +47,10 @@ export async function handle(req,store){
     }else{
       const idea=rows.find(row=>row.id===id)
       if(!idea)return fail('This idea is no longer available.',404)
-      if(type==='reply'){
+      if(type==='remove'){
+        if(input.reply)idea.replies=idea.replies.filter(r=>r.id!==input.reply)
+        else rows.splice(rows.indexOf(idea),1)
+      }else if(type==='reply'){
         if(!text)return fail('Write a comment first.')
         idea.replies.push(item)
       }else{

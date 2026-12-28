@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {memory} from './store.js'
 import {handle} from '../netlify/functions/ideas.mjs'
+import {handle as skins} from '../netlify/functions/skins.mjs'
+import {straighten,convex} from '../public/straighten.js'
 test('shared map, concurrent votes, replies and input checks',async()=>{
   const store=memory()
   const call=async(user,body)=>handle(new Request('https://localhost/',{
@@ -64,4 +66,68 @@ test('district tiles reference valid footprints, roof faces and walls',async()=>
       assert.ok(steps.every(s=>s.length===7&&s.every(Number.isFinite)))
     }
   }
+})
+
+test('photos wait for the owner, and only the owner can approve or remove',async()=>{
+  process.env.ADMIN_PASSWORD='a-test-password'
+  const store=memory(),admin={authorization:'Bearer a-test-password'}
+  const call=async(query,body,headers={})=>skins(new Request('https://localhost/'+query,{
+    headers:{'content-type':'application/json','x-visitor':'a'.repeat(36),...headers},
+    method:body?'POST':'GET',body:body&&JSON.stringify(body)}),store)
+  const jpeg=(w,h)=>Buffer.from([0xff,0xd8,0xff,0xc0,0,17,8,h>>8,h&255,w>>8,w&255,3,0,0,0,0,0,0,0,0,0,0]).toString('base64')
+  const photo={type:'add',a:[0,0],b:[8,0],top:9,out:.05,credit:' Sam ',agreed:true,image:jpeg(640,480)}
+  for(const bad of [{agreed:false},{image:'aGVsbG8='},{image:jpeg(9000,480)},{a:[5000,0]},{b:[0,0]},{top:'9'}])
+    assert.equal((await call('',{...photo,...bad})).status,400)
+  assert.equal((await call('',photo)).status,200)
+  assert.deepEqual(await (await call('')).json(),[])
+  assert.equal((await call('?all')).status,401)
+  assert.equal((await call('?all',null,{authorization:'Bearer wrong'})).status,401)
+  const [{id,credit}]=await (await call('?all',null,admin)).json()
+  assert.equal(credit,'Sam')
+  assert.equal((await call('?image='+id)).status,404)
+  assert.equal((await call('?image='+id,null,admin)).status,200)
+  assert.equal((await call('',{type:'approve',id})).status,401)
+  assert.equal((await call('',{type:'approve',id},admin)).status,200)
+  assert.equal((await call('?image='+id)).headers.get('content-type'),'image/jpeg')
+  const [shown]=await (await call('')).json()
+  assert.deepEqual(Object.keys(shown),['id','a','b','top','out','credit'])
+  // A newer photo of the same stretch replaces it, and removing that brings the first back.
+  await new Promise(r=>setTimeout(r,2))
+  await call('',{...photo,a:[2,0],b:[9,0]})
+  const newer=(await (await call('?all',null,admin)).json()).find(r=>r.id!==id).id
+  await call('',{type:'approve',id:newer},admin)
+  assert.deepEqual((await (await call('')).json()).map(r=>r.id),[newer])
+  await call('',{type:'remove',id:newer},admin)
+  assert.deepEqual((await (await call('')).json()).map(r=>r.id),[id])
+  assert.equal((await call('?image='+newer)).status,404)
+  for(let i=0;i<9;i++)await call('',photo)
+  assert.equal((await call('',photo)).status,429)
+  delete process.env.ADMIN_PASSWORD
+  assert.equal((await call('',photo)).status,503)
+  assert.equal((await call('?all',null,{authorization:'Bearer undefined'})).status,503)
+})
+
+test('only the owner can remove ideas and comments',async()=>{
+  process.env.ADMIN_PASSWORD='a-test-password'
+  const store=memory()
+  const call=async(body,headers)=>(await handle(new Request('https://localhost/',{method:'POST',body:JSON.stringify(body),
+    headers:{'content-type':'application/json','x-visitor':'a'.repeat(36),...headers}}),store))
+  const admin={authorization:'Bearer a-test-password'}
+  const [{id}]=await (await call({type:'idea',title:'Rude',text:'Rude',point:[1,2,3]})).json()
+  const [{replies:[reply]}]=await (await call({type:'reply',id,text:'Rude too'})).json()
+  assert.equal((await call({type:'remove',id})).status,401)
+  assert.equal((await (await call({type:'remove',id,reply:reply.id},admin)).json())[0].replies.length,0)
+  assert.deepEqual(await (await call({type:'remove',id},admin)).json(),[])
+  delete process.env.ADMIN_PASSWORD
+})
+
+test('straightening maps the corners of a slanted wall to a rectangle',()=>{
+  // Left half red, right half blue, inside a slanted outline.
+  const width=200,height=100,data=new Uint8ClampedArray(width*height*4)
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++)data.set(x<100?[255,0,0,255]:[0,0,255,255],4*(y*width+x))
+  const corners=[[60,20],[140,10],[140,90],[60,80]]
+  const out=straighten({data,width,height},corners,40,20)
+  assert.deepEqual([...out.slice(0,4)],[255,0,0,255])
+  assert.deepEqual([...out.slice(39*4,40*4)],[0,0,255,255])
+  assert.ok(convex(corners)&&!convex([corners[1],corners[0],corners[2],corners[3]]))
 })

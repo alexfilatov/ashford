@@ -317,6 +317,22 @@ export async function district(town,original,render){
       return Math.hypot(a+t*(c-a)-x,b+t*(d-b)-z)<4
     })
   }
+  // The nearest wall to a tapped point, as the whole side of one building.
+  function edge(x,z){
+    let best=null,near=.9
+    const seen=new Set()
+    for(const i of [-1,0,1])for(const j of [-1,0,1])for(const rings of cells.get(cell(Math.floor(x/20)+i,Math.floor(z/20)+j))||[]){
+      if(seen.has(rings))continue
+      seen.add(rings)
+      for(const r of rings)r.forEach(([a,b],k)=>{
+        const [c,d]=r[(k+1)%r.length],length=(c-a)**2+(d-b)**2
+        if(length<1)return
+        const t=clamp(((x-a)*(c-a)+(z-b)*(d-b))/length,0,1),off=Math.hypot(a+t*(c-a)-x,b+t*(d-b)-z)
+        if(off<near){near=off;best=[[a,b],[c,d]]}
+      })
+    }
+    return best
+  }
   function pathNear(x,z,free){
     // Choose the closest reachable sample on a mapped pedestrian route.
     let best,score=120
@@ -335,5 +351,5 @@ export async function district(town,original,render){
     }
     return best
   }
-  return {floor,inside,update,pathNear,names:data.names,plan:plan(data)}
+  return {floor,inside,edge,core,update,pathNear,names:data.names,plan:plan(data)}
 }
