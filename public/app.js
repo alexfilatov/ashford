@@ -579,6 +579,7 @@ function locationText([x,_,z]){
   return near[0]<15?'Near '+near[1].name:'Grid E '+Math.round(601030+x)+' N '+Math.round(142805-z)
 }
 const views={
+  'County Square':[-137,-35,-136,-27],
   'Bandstand':[-101,-23,-85.25,-17.96],
   'Kings Parade':[-73,-21,-52,-12],
   'County Hotel':[157,25,159,13],
@@ -821,7 +822,7 @@ function showFuturePlan(selectedAction){
     button.onclick=()=>{
       showFuturePlan(action)
       if(action.where){
-        const stop={'pedestrian-street':[103,23,130,26],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
+        const stop={'business-mix':[-137,-35,-136,-27],'pedestrian-street':[103,23,130,26],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
         arrive(...stop[action.id])
       }
     }

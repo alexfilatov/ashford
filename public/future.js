@@ -26,7 +26,10 @@ export function futureStreet(scene,town,ground,render){
   const retail=new T.TextureLoader().load('/retail.png',render)
   retail.colorSpace=T.SRGBColorSpace
   retail.anisotropy=8
-  const windows=[atlas,retail].map(map=>new T.MeshBasicMaterial({map}))
+  const services=new T.TextureLoader().load('/services.png',render)
+  services.colorSpace=T.SRGBColorSpace
+  services.anisotropy=8
+  const windows=[atlas,retail,services].map(map=>new T.MeshBasicMaterial({map}))
   const box=new T.BoxGeometry(),round=new T.CylinderGeometry(.5,.5,1,14),ball=new T.SphereGeometry(.5,10,8)
   const matte=new T.MeshStandardMaterial(),lit=new T.MeshBasicMaterial()
   const frame=new T.Object3D(),part=new T.Object3D()
@@ -48,9 +51,11 @@ export function futureStreet(scene,town,ground,render){
   const palette=Object.values(paints)
   const examples={'Kings Bakehouse':0,'Via Roma':1,'Cantina Sera':2}
   // Taller fascias in the original photographs need a deeper backing board.
-  const backing={'Pistachio':.8,'Trattoria Bella':1.28,'The Bookshop':.91,'Juniper':.91,'Quill':.91,
-    'Silk':.91,'The Music Room':.73,'Brioche':.52,'Dolce':.48,'The Tea Rooms':.55,
-    'Sicilia':.48,'Portofino':.44,'Market Grill':.46,'Tesco Express':.45,'North Street Café':.56}
+  const backing={'Trattoria Bella':1.28,'TGJones • Post Office':.91,'Metro Bank':.91,
+    'DEBRA • Home':.73,'Nail Forever':.52,'Cake Box':.48,'Shoe Zone':.57,'The Music Room':.68,'The Gorge':.48,
+    'Momo Kingdom':.44,'Market Grill':.46,'Tesco Express':.45,'Boots':.56}
+  // Keep adjacent returns in the same paint as the main sign.
+  const families={r13378414:2,380786336:0,849785172:2,1278881115:1,380788641:3}
   let index=0
   for(const [name,[title,kind]] of Object.entries(venues)){
     const wall=town.getObjectByName(name)
@@ -61,13 +66,29 @@ export function futureStreet(scene,town,ground,render){
       if(pos.getX(i)<x){x=pos.getX(i);z=pos.getZ(i)}
       if(pos.getX(i)>X){X=pos.getX(i);Z=pos.getZ(i)}
     }
+    // Nationwide and the glazed County Square entrance share one photo.
+    // Leave the western side of the image and the original doors exposed.
+    if(title==='Nationwide'){
+      const dx=(X-x)*.41,dz=(Z-z)*.41
+      base(x+dx/2,ground(x+dx/2,z+dz/2),z+dz/2,Math.atan2(dz,-dx))
+      const entrance=texture(640,84,c=>{
+        c.fillStyle=paints['Ink blue'];c.fillRect(0,0,640,84)
+        c.strokeStyle=trim;c.lineWidth=2;c.strokeRect(5,5,630,74)
+        c.fillStyle=lettering;c.textAlign='center';c.font='bold 48px Georgia,serif'
+        c.fillText('County Square',320,58)
+      })
+      panel(new T.MeshBasicMaterial({map:entrance}),0,2.94,.2,Math.hypot(dx,dz),.66,'business-mix')
+      x=X-(X-x)*.59
+      z=Z-(Z-z)*.59
+    }
     // The photo exporter runs along the outside of each footprint.
     const side=pos.getX(0)>pos.getX(2)?1:-1
     const width=Math.hypot(X-x,Z-z)-.06,a=Math.atan2(-side*(Z-z),side*(X-x))
     const y=Math.min(ground(x,z),ground(X,Z))-.09
     base((x+X)/2,y,(z+Z)/2,a)
     const corner=name.startsWith('Photokings')||title==='Vino'
-    const paint=palette[corner?1:examples[title]??(index++ + kind*2)%5]
+    const building=name.split('-')[2]
+    const paint=palette[corner?1:examples[title]??families[building]??(index++ + kind*2)%5]
     const display=corner?2:kind
     const height=3.65+Math.abs(ground(x,z)-ground(X,Z))*.5
     const doorWidth=width>3&&title?1.3:0,panes=Math.max(1,Math.round((width-doorWidth)/3.6)),span=(width-doorWidth)/panes
@@ -75,14 +96,17 @@ export function futureStreet(scene,town,ground,render){
     put(box,paint,0,(height-.8)/2,.06,width,height-.8,.1)
     for(let j=0;j<panes+Number(!!doorWidth);j++){
       const door=j===entry,w=door?1.3:span,u=-width/2+Math.min(j,entry)*span+Math.max(0,j-entry-1)*span+(j>entry?1.3:0)+w/2
-      const uv=panel(windows[display>>2],u,1.63,.13,w-.13,2.32,'evening-offer')
+      const grid=display>=8?4:2,tile=display>=8?display-8:display%4
+      const uv=panel(windows[Math.min(2,display>>2)],u,1.63,.13,w-.13,2.32,
+        display>=4?'business-mix':'evening-offer')
       const bay=door?0:j>entry?j-1:j
       for(let k=0;k<4;k++){
         let t=uv.getX(k)
         if(door)t=.36+t*.28
         else if(bay%2)t=1-t
         const crop=door?1:.82+.08*(bay%3)
-        uv.setXY(k,(display%2)*.5+.008+t*.484,(display%4<2?.5:0)+.008+(1-crop)*.26+uv.getY(k)*.484*crop)
+        const ySample=(1-crop)*.5+uv.getY(k)*crop
+        uv.setXY(k,(tile%grid+.02+t*.96)/grid,(grid-1-Math.floor(tile/grid)+.02+ySample*.96)/grid)
       }
       for(const s of [-1,1])put(box,paint,u+s*(w/2-.064),1.46,.16,.125,2.92,.21)
       put(box,paint,u,2.32,.17,w,.065,.12)
@@ -101,18 +125,18 @@ export function futureStreet(scene,town,ground,render){
     })
     put(box,paint,0,height-.42,.14,width,.86,.24)
     panel(new T.MeshBasicMaterial({map:sign}),0,height-.42,.27,width,.84,'shopfront-guide')
-    const extra=backing[title]||.15
+    const extra=backing[title]||(building==='r13378414'&&kind===10&&title!=='Nationwide'?.91:.15)
     put(box,paint,0,height+extra/2,.085,width,extra,.15)
     put(box,paint,0,height,.19,width+.04,.1,.4)
     put(box,trim,0,height-.065,.39,width,.032,.04)
-    if(title&&kind!==2&&width>4&&width<16){
+    if(title&&kind!==2&&kind<8&&width>4&&width<16){
       canopies.push([(x+X)/2,(z+Z)/2,Math.cos(a),Math.sin(a),width/2])
       put(box,paint,0,height-1.01,.69,width-.16,.07,1.18,.29)
       put(box,paint,0,height-1.25,1.24,width-.16,.19,.065)
       put(box,trim,0,height-1.33,1.28,width-.16,.018,.02)
     }
   }
-  const terraces=[[-154, -42, 0.34], [-139, -37, 0.34], [-126, -34, 0.32], [-98, -27, 0.26], [-95, -26, 0.26], [-92, -25, 0.26], [-98, -14, 0.4], [-94, -13, 0.4], [-77, -23, 0.18], [-66, -22, 0.15], [-43, -19, 0.18], [-30, -16, 0.2], [-17, -14, 0.2], [14, -8, 0.2], [30, 4, 0.24], [45, 14, 0.22], [53, 15, 0.2], [58, 2, 0.15], [71, 17, 0.2], [75, 18, 0.2], [87, 2, 0.15], [96, 23, 0.25], [103, 25, 0.25], [111, 27, 0.2], [119, 28, 0.17], [131, 29, 0.05], [146, 28, -0.1], [152, 28, -0.1], [160, 16, 0.18], [170, 26, -0.1], [176, 20, 0.1]]
+  const terraces=[[-154, -42, 0.34], [-126, -34, 0.32], [-98, -27, 0.26], [-95, -26, 0.26], [-92, -25, 0.26], [-98, -14, 0.4], [-94, -13, 0.4], [-66, -22, 0.15], [-30, -16, 0.2], [14, -8, 0.2], [30, 4, 0.24], [45, 14, 0.22], [53, 15, 0.2], [71, 17, 0.2], [75, 18, 0.2], [96, 23, 0.25], [103, 25, 0.25], [111, 27, 0.2], [119, 28, 0.17], [131, 29, 0.05], [146, 28, -0.1], [160, 16, 0.18], [170, 26, -0.1], [176, 20, 0.1]]
   const wood='#ac6a3e',iron='#26312f',gold='#ffcf77'
   function bulb(x,y,z,r){
     put(ball,'#fff0ad',x,y,z,r,r,r,0,0,lit)
