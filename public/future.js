@@ -1,3 +1,6 @@
+import {interiors} from './studio-windows.js'
+import {lateOpening} from './late-opening.js'
+import {conservation} from './conservation.js'
 import * as T from 'three'
 import {venues} from './venues.js'
 import {paints,lettering,trim} from './frontage-style.js'
@@ -20,16 +23,7 @@ export function futureStreet(scene,town,ground,render){
     c.fillStyle=g;c.fillRect(0,0,512,512)
   })
   sky.mapping=T.EquirectangularReflectionMapping
-  const atlas=new T.TextureLoader().load('/interiors.png',render)
-  atlas.colorSpace=T.SRGBColorSpace
-  atlas.anisotropy=8
-  const retail=new T.TextureLoader().load('/retail.png',render)
-  retail.colorSpace=T.SRGBColorSpace
-  retail.anisotropy=8
-  const services=new T.TextureLoader().load('/services.png',render)
-  services.colorSpace=T.SRGBColorSpace
-  services.anisotropy=8
-  const windows=[atlas,retail,services].map(map=>new T.MeshBasicMaterial({map}))
+  const windows=interiors(render)
   const box=new T.BoxGeometry(),round=new T.CylinderGeometry(.5,.5,1,14),ball=new T.SphereGeometry(.5,10,8)
   const matte=new T.MeshStandardMaterial(),lit=new T.MeshBasicMaterial()
   const frame=new T.Object3D(),part=new T.Object3D()
@@ -48,6 +42,21 @@ export function futureStreet(scene,town,ground,render){
     m.userData.action=id;root.add(m);shops.push(m)
     return m.geometry.attributes.uv
   }
+  const hours=new Map()
+  function openingSign(title,width){
+    const [until,x]=lateOpening[title]
+    if(!hours.has(until)){
+      const map=texture(384,148,c=>{
+        c.fillStyle='#16382f';c.fillRect(0,0,384,148)
+        c.strokeStyle=trim;c.lineWidth=5;c.strokeRect(6,6,372,136)
+        c.fillStyle=lettering;c.textAlign='center';c.font='600 44px system-ui'
+        c.fillText('OPEN UNTIL',192,60)
+        c.font='bold 62px Georgia';c.fillText((until-12)+' pm',192,119)
+      })
+      hours.set(until,new T.MeshBasicMaterial({map}))
+    }
+    panel(hours.get(until),(x-.5)*width,1.52,.29,.82,.316,'late-opening')
+  }
   const palette=Object.values(paints)
   const examples={'Kings Bakehouse':0,'Via Roma':1,'Cantina Sera':2}
   // Taller fascias in the original photographs need a deeper backing board.
@@ -56,6 +65,7 @@ export function futureStreet(scene,town,ground,render){
     'Momo Kingdom':.44,'Market Grill':.46,'Tesco Express':.45,'Boots':.56}
   // Keep adjacent returns in the same paint as the main sign.
   const families={r13378414:2,380786336:0,849785172:2,1278881115:1,380788641:3}
+  const treat=conservation(root,shops,render,windows)
   let index=0
   for(const [name,[title,kind]] of Object.entries(venues)){
     const wall=town.getObjectByName(name)
@@ -86,6 +96,10 @@ export function futureStreet(scene,town,ground,render){
     const width=Math.hypot(X-x,Z-z)-.06,a=Math.atan2(-side*(Z-z),side*(X-x))
     const y=Math.min(ground(x,z),ground(X,Z))-.09
     base((x+X)/2,y,(z+Z)/2,a)
+    if(lateOpening[title])openingSign(title,width)
+    wall.geometry.computeBoundingBox()
+    const bounds=wall.geometry.boundingBox
+    if(treat(name,title,kind,frame.matrix,width,bounds.max.y-y))continue
     const corner=name.startsWith('Photokings')||title==='Vino'
     const building=name.split('-')[2]
     const paint=palette[corner?1:examples[title]??families[building]??(index++ + kind*2)%5]
@@ -99,13 +113,11 @@ export function futureStreet(scene,town,ground,render){
       const grid=display>=8?4:2,tile=display>=8?display-8:display%4
       const uv=panel(windows[Math.min(2,display>>2)],u,1.63,.13,w-.13,2.32,
         display>=4?'business-mix':'evening-offer')
-      const bay=door?0:j>entry?j-1:j
       for(let k=0;k<4;k++){
         let t=uv.getX(k)
-        if(door)t=.36+t*.28
-        else if(bay%2)t=1-t
-        const crop=door?1:.82+.08*(bay%3)
-        const ySample=(1-crop)*.5+uv.getY(k)*crop
+        // One continuous interior across all the panes and entrance.
+        t=(u+width/2+(t-.5)*w)/width
+        const ySample=uv.getY(k)
         uv.setXY(k,(tile%grid+.02+t*.96)/grid,(grid-1-Math.floor(tile/grid)+.02+ySample*.96)/grid)
       }
       for(const s of [-1,1])put(box,paint,u+s*(w/2-.064),1.46,.16,.125,2.92,.21)
@@ -117,10 +129,10 @@ export function futureStreet(scene,town,ground,render){
     const pixels=Math.round(width*100)
     const sign=texture(pixels,84,c=>{
       c.fillStyle=paint;c.fillRect(0,0,pixels,84)
-      c.strokeStyle=trim;c.lineWidth=2;c.strokeRect(5,5,pixels-10,74)
+
       c.fillStyle=lettering;c.textAlign='center';c.textBaseline='middle'
-      c.font='bold 44px Georgia,serif'
-      if(c.measureText(title).width>pixels*.84)c.font='bold '+Math.floor(44*pixels*.84/c.measureText(title).width)+'px Georgia,serif'
+      c.font='38px Georgia,serif'
+      if(c.measureText(title).width>pixels*.84)c.font=Math.floor(38*pixels*.84/c.measureText(title).width)+'px Georgia,serif'
       c.fillText(title,pixels/2,43)
     })
     put(box,paint,0,height-.42,.14,width,.86,.24)

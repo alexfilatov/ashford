@@ -191,6 +191,8 @@ function wallMaterial(){
 
 const palette=['#b47859','#c99e7f','#bd9174','#e3d7c3','#ac7862','#c0ada0','#d6c8b2'].map(c=>new T.Color(c))
 const slates=['#746b64','#775750','#827b74','#5f6061','#95887b'].map(c=>new T.Color(c))
+// Survey 153 passes under the building at the north end of North Street.
+const passage=ring=>ring[0][0]===19.42&&ring[0][1]===-172.3&&ring[1][0]===18.76
 function batch(data,ids,details,floor,material){
   const pos=[],colors=[],uv=[]
   function put(p,c,u=0,v=-1){
@@ -207,12 +209,18 @@ function batch(data,ids,details,floor,material){
       const p=[[a[0],low,a[1]],[a[0],h,a[1]],[b[0],H,b[1]],[b[0],Low,b[1]]]
       for(const k of [0,1,2,2,3,0])put(p[k],wall,...(uv?.[k]||[]))
     }
+    const covered=passage(rings[0])
+    if(covered)for(const k of [0,1,2,2,3,0]){
+      const [x,z]=rings[0][k]
+      put([x,floor(x,z)+3.15,z],flat)
+    }
+    const base=covered?3.15:-.55
     let edge=0
     for(const ring of rings)for(let k=0;k<ring.length;k++){
       const a=ring[k],b=ring[(k+1)%ring.length],pieces=walls?.[edge++]
       const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
       for(const [s,h,t,H] of pieces?.length?pieces:[[0,y,1,y]]){
-        const p=at(s),q=at(t),low=floor(...p)-.55,Low=floor(...q)-.55
+        const p=at(s),q=at(t),low=floor(...p)+base,Low=floor(...q)+base
         const eaves=Math.max(Math.min(h,H),low+2.35)
         const w=Math.max(1,Math.round(Math.hypot(p[0]-q[0],p[1]-q[1])/2.7))
         const rows=Math.max(1,Math.round((eaves-low)/3.4))
@@ -298,6 +306,7 @@ export async function district(town,original,render){
   data.buildings.concat(data.core.map(r=>[null,0,[r]])).forEach(([id,,rings],i)=>{
     if(id&&!tiles.has(id))tiles.set(id,{ids:[]})
     if(id)tiles.get(id).ids.push(i)
+    if(passage(rings[0]))return
     const xs=rings[0].map(p=>Math.floor(p[0]/20)),zs=rings[0].map(p=>Math.floor(p[1]/20))
     for(let a=Math.min(...xs);a<=Math.max(...xs);a++)for(let b=Math.min(...zs);b<=Math.max(...zs);b++){
       const k=cell(a,b)

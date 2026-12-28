@@ -98,3 +98,22 @@ The local correction in `survey/footprints.py` closes the gap between 25 and 27 
 The High Street mesh uses clipped exterior polygons and a smoothed two-metre terrain mesh. survey/roofs.py fits flat, lean-to, gabled and hipped roofs to the one-metre surface heights, for the High Street and the wider map alike, and photographed walls set the eaves. Run it on its own to check known shapes. Roof type and slope come from the survey; tiles, felt and colours are illustrative. Some courtyards, trees, canopies and narrow alleyways may be missing or distorted. Sign assignments use nearby business points. survey/model.py cuts windows, doors and shopfronts into walls without a photograph, and public/district.js draws their bricks, render and window frames. Storeys, facade materials, windows, window displays, chimneys, paving slabs, shop widths and street furniture are illustrative.
 
 © OpenStreetMap contributors. The processed map data is distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). © Environment Agency copyright and/or database right 2022. All rights reserved. [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains OS data © Crown copyright and database right 2026.
+
+### Bank Street, North Street and shopfront proposals
+
+From this directory run `python survey/side_streets.py` with the survey dependencies,
+the prepared terrain grid and the original JPEG/JSON pairs in `../screenshots2`.
+Keep the district tiles and survey export in sync. The script projects cameras
+91–135 and 136–161 plus six connecting views onto the footprint edges. Review
+the selected walls again if the footprints or survey change. The numbered
+photographs in `public/side-streets` correspond to entries in `walls.json`
+(camera, left x/z, right x/z, height, clearance). Viewpoint corrections and
+occlusion exclusions are in the generator. Sign positions refer to those wall IDs.
+
+The High Street review in `public/shop-review.js` uses the mesh names from
+`public/venues.js`. Unreviewed walls keep their original architecture. The six
+design studies use UV corners in clockwise order from the upper left of each
+proposal. Their August 2024 Google Street View source cameras are 14 (health),
+10 (bakery), 32 (optics), 42 (café), 46 (barber) and 47 (cakes).
+The future rota and service destinations are illustrative. Edit
+`public/late-opening.js`, `public/destinations.js` and `public/vision.js` together.

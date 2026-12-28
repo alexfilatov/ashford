@@ -52,3 +52,58 @@ test('central trees and street furniture have walking boundaries',()=>{
     }
   }
 })
+
+import {shopReview} from '../public/shop-review.js'
+import {venues} from '../public/venues.js'
+
+test('both complete street surveys have unique wall textures and valid spans',()=>{
+  const walls=JSON.parse(readFileSync('public/side-streets/walls.json'))
+  const cameras=new Set(),seen=new Set()
+  for(const [id,[camera,x,z,X,Z,h,base]] of Object.entries(walls)){
+    cameras.add(camera)
+    assert.ok(Math.hypot(X-x,Z-z)>1&&h>base, id)
+    const key=[x,z,X,Z].join(',')
+    assert.ok(!seen.has(key),key)
+    seen.add(key)
+    const jpeg=readFileSync('public/side-streets/'+id+'.jpg')
+    assert.equal(jpeg.readUInt16BE(0),0xffd8)
+  }
+  for(let k=91;k<=161;k++)assert.ok(cameras.has(k),'Missing survey camera '+k)
+  assert.equal(seen.size,readdirSync('public/side-streets').filter(f=>f.endsWith('.jpg')).length)
+})
+
+test('review preserves the listed pair and maps six shopfront studies',()=>{
+  assert.deepEqual(Object.keys(shopReview).sort(),Object.keys(venues).sort())
+  assert.equal(shopReview['Photostreet-43-444769365-3'][0],'arches')
+  assert.equal(shopReview['Photostreet-44-444769366-1'][0],'split')
+  assert.equal(shopReview['Photostreet-42-444769363-1'][0],'return')
+  const studies=Object.values(shopReview).filter(([kind])=>kind==='study')
+  assert.equal(studies.length,6)
+  const html=readFileSync('public/shopfronts.html','utf8')
+  for(const [,name,l,r,top,quad] of studies){
+    assert.ok(r>l&&top>0&&top<1&&quad.length===8&&quad.every(v=>v>=0&&v<=1))
+    for(const suffix of ['.jpg','-proposal.jpg']){
+      const file='/comparisons/'+name+suffix
+      assert.ok(html.includes(file))
+      assert.equal(readFileSync('public'+file).readUInt16BE(0),0xffd8)
+    }
+  }
+})
+
+import {destinations} from '../public/destinations.js'
+import {lateOpening} from '../public/late-opening.js'
+import {actions} from '../public/vision.js'
+
+test('proposed opening times and grouped destinations have matching routes',()=>{
+  const names=new Set(Object.values(venues).map(([title])=>title))
+  for(const [title,[hour,position]] of Object.entries(lateOpening)){
+    assert.ok(names.has(title),title)
+    assert.ok([20,22].includes(hour)&&position>0&&position<1)
+  }
+  assert.equal(new Set(destinations.map(d=>d.label)).size,4)
+  for(const {view} of destinations){
+    assert.equal(view.length,4)
+    assert.ok(view.every(Number.isFinite))
+  }
+  for(const id of ['late-opening','service-groups'])assert.ok(actions.some(a=>a.id===id))
+})

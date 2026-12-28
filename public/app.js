@@ -1,3 +1,5 @@
+import {destinations} from './destinations.js'
+import {sideStreets} from './side-streets.js'
 import {district,cx,cz,radius,roofTiles,brickwork} from './district.js'
 import * as T from 'three'
 import {streetPaving} from './paving.js'
@@ -14,7 +16,7 @@ const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
 const legacy=new URLSearchParams(location.search).has('legacy')
 $("#versions").hidden=legacy
-let area,focusPoint,photos,crowd
+let updateStreets,area,focusPoint,photos,crowd
 const limits=legacy?[100,56]:[212,108]
 const dataset=legacy?null:await fetch('/places.json').then(r=>r.json())
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
@@ -189,6 +191,7 @@ function render(){
     camera.lookAt(target)
   }
   const centre=walking?eye:target
+  updateStreets?.(centre.x,centre.z,walking?0:distance,future)
   area?.update(centre.x,centre.z,walking?0:distance)
   const near=walking?.08:Math.max(.08,distance/1000)
   if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix()}
@@ -558,6 +561,7 @@ load().then(model=>{
   requestAnimationFrame(tick)
   if(!legacy)district(town,originalFloor,render).then(result=>{
     area=result
+    sideStreets(town,floor,render).then(update=>{updateStreets=update;render()}).catch(console.error)
     oilAll(scene)
     $('#minimap').hidden=!walking
     photos=skins({town,area,floor,render,node,visitor,section,closePanel,showPanel:openPanel,face:faceWall,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy())})
@@ -655,10 +659,18 @@ function setupSearch(){
     matches.replaceChildren()
     const q=normal(input.value)
     if(!q){matches.hidden=true;return}
+    const proposals=future?destinations.filter(d=>normal(d.label+' '+d.area).includes(q)):[]
+    for(const d of proposals)node('button',d.label+' · Proposed · '+d.area,matches).onclick=()=>{
+      input.value=''
+      matches.hidden=true
+      input.blur()
+      closePanel()
+      arrive(...d.view)
+    }
     const rows=entries.filter(e=>e.key.includes(q)).sort((a,b)=>
       a.key.indexOf(q)-b.key.indexOf(q)||a.key.length-b.key.length).slice(0,6)
     for(const row of rows)node('button',row.label,matches).onclick=()=>visit(row)
-    if(!rows.length)node('p','No mapped matches within 1 km',matches)
+    if(!rows.length&&!proposals.length)node('p','No mapped matches within 1 km',matches)
     matches.hidden=false
   }
   input.onkeydown=e=>{
@@ -715,6 +727,7 @@ function atlas(){
   $('#stops').replaceChildren()
   const stops=wide?area.stops.map(([label,point])=>[label,()=>walkTo(...point)]):
     Object.entries(views).map(([label,[a,b,c,d]])=>[label,()=>arrive(a,b,c,d,label==='St Mary’s'?-.3:0)])
+  if(future)for(const d of destinations)stops.push([d.label+' · Proposed',()=>arrive(...d.view)])
   for(const [label,go] of stops)node('button',label,$('#stops')).onclick=()=>leap(go)
 }
 function leap(go){
@@ -811,6 +824,23 @@ function showFuturePlan(selectedAction){
     node('p',selectedAction.status,section,'plan-status')
     node('h2','Next step')
     node('p',selectedAction.next)
+    if(selectedAction.id==='service-groups'){
+      for(const d of destinations){
+        const visit=node('button','Visit '+d.label.toLowerCase()+' · '+d.area,section,'card')
+        visit.onclick=()=>{closePanel();arrive(...d.view)}
+        node('p',d.detail)
+      }
+      for(const [label,url] of [
+        ['Ashford town centre support','https://www.ashford.gov.uk/your-council/council-projects/town-centre-improvements/'],
+        ['Planning and changes of use','https://www.gov.uk/guidance/when-is-permission-required'],
+        ['Tattoo registration in Ashford','https://www.ashford.gov.uk/licensing/other-licensing/skin-piercing']
+      ]){
+        const link=node('a',label,section,'guide')
+        link.href=url
+        link.target='_blank'
+        link.rel='noopener'
+      }
+    }
     node('h2','People and checks')
     node('p',selectedAction.tags.join(' · '))
   }
@@ -822,7 +852,7 @@ function showFuturePlan(selectedAction){
     button.onclick=()=>{
       showFuturePlan(action)
       if(action.where){
-        const stop={'business-mix':[-137,-35,-136,-27],'pedestrian-street':[103,23,130,26],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
+        const stop={'late-opening':[-103,-20,-103,-12],'business-mix':[-137,-35,-136,-27],'pedestrian-street':[103,23,130,26],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
         arrive(...stop[action.id])
       }
     }
