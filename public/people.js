@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {avatar} from './avatar.js'
-// The live server. Until its address is filled in, the live site simply shows no other people.
-const LIVE=['localhost','127.0.0.1'].includes(location.hostname)?'ws://127.0.0.1:8787':''
+// The live server. If this address is ever empty, the site simply shows no other people.
+const LIVE=['localhost','127.0.0.1'].includes(location.hostname)?'ws://127.0.0.1:8787':'wss://ashford-live.ashford-ideas.workers.dev'
 const JACKETS=[0x9c3d2e,0x2f5f8f,0x6b4a86,0xb0791f,0x3f6b3a,0x8a3f63,0x37474f,0xa65a3a]
 const BODIES=16
 const turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a))
