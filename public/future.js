@@ -13,7 +13,7 @@ export function futureStreet(scene,ground){
   const at=(edge,x)=>{let i=0;while(i<edge.length-2&&edge[i+1][0]<x)i++;const t=(x-edge[i][0])/(edge[i+1][0]-edge[i][0]);return edge[i][1]*(1-t)+edge[i+1][1]*t}
   const positions=[],uv=[],indices=[]
   for(let i=0;i<=368;i++)for(let j=0;j<=8;j++){
-    const x=9+i*.5,t=j/8,z=at(north,x)*(1-t)+at(south,x)*t
+    const x=9+i*.5,t=j/8,z=(at(north,x)-5)*(1-t)+(at(south,x)+5)*t
     positions.push(x,ground(x,z)+.085,z);uv.push(x/4.4,t*3.1)
     if(i<368&&j<8){const a=i*9+j,b=a+9;indices.push(a,a+1,b,b,a+1,b+1)}
   }
@@ -21,7 +21,17 @@ export function futureStreet(scene,ground){
   roadGeometry.setAttribute('position',new T.Float32BufferAttribute(positions,3))
   roadGeometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
   roadGeometry.setIndex(indices);roadGeometry.computeVertexNormals()
-  const pavingTexture=new T.TextureLoader().load('/grain.png')
+  const sheet=document.createElement('canvas')
+  sheet.width=sheet.height=512
+  const brush=sheet.getContext('2d')
+  brush.fillStyle='#8c897f';brush.fillRect(0,0,512,512)
+  for(let row=0;row<8;row++)for(let col=0;col<4;col++){
+    const x=col*128+(row%2)*64,y=row*64
+    const v=180+((row*7+col*11)%19)
+    brush.fillStyle=`rgb(${v},${v-2},${v-7})`;brush.fillRect(x+2,y+2,124,60)
+  }
+  const pavingTexture=new T.CanvasTexture(sheet)
+  pavingTexture.colorSpace=T.SRGBColorSpace
   pavingTexture.wrapS=pavingTexture.wrapT=T.RepeatWrapping
   pavingTexture.repeat.set(16,2)
   const paving=new T.Mesh(roadGeometry,new T.MeshStandardMaterial({color:0xaaa69c,map:pavingTexture,roughness:.93}))
