@@ -1,9 +1,10 @@
 import * as T from 'three'
+import {oil} from './oil.js'
 
 // A jointed figure 1.75 m tall. The origin is between the feet and it faces -z.
 export function avatar(){
   const root=new T.Group(),body=new T.Group()
-  const mat=color=>new T.MeshLambertMaterial({color})
+  const mat=color=>oil(new T.MeshLambertMaterial({color}),{own:true,strength:.7})
   const jacket=mat(0x1d6354),jeans=mat(0x33435c),skin=mat(0xb98263),hair=mat(0x2c211c),shoe=mat(0xe9e4d8),sole=mat(0x3a3a3a)
   function part(geometry,material,parent,x,y,z,sx=1,sy=1,sz=1){
     const m=new T.Mesh(geometry,material)

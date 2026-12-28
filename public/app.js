@@ -1,6 +1,7 @@
 import {district,cx,cz,radius,roofTiles,brickwork} from './district.js'
 import * as T from 'three'
 import {avatar} from './avatar.js'
+import {oilAll,oilSky} from './oil.js'
 import {paint} from './minimap.js'
 import {skins} from './skins.js'
 import {people} from './people.js'
@@ -24,6 +25,7 @@ sun.shadow.mapSize.set(3072,3072)
 sun.shadow.normalBias=.085
 sun.shadow.bias=-.00025
 scene.add(sun,new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85))
+const sky=legacy?null:oilSky(()=>render())
 const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
 let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null
 const keys=new Set(),fingers=new Map()
@@ -68,8 +70,8 @@ function reset(walk=false){
   camera.far=legacy?Math.max(1200,distance*2):12000
   camera.updateProjectionMatrix()
   hint.textContent=walk?(touch.matches?'Push the stick further to run · Drag to look · Tap a surface to add an idea':'WASD to move · Shift to run · Space to jump · M for map · Click a surface to add an idea'):'Drag to rotate · Pinch or scroll to zoom · Tap a place to add an idea'
-  scene.background=walk?new T.Color(0xc8e4ee):null
-  scene.fog=walk?new T.FogExp2(0xc8e4ee,.006):null
+  scene.background=legacy?walk?new T.Color(0xc8e4ee):null:sky
+  scene.fog=walk?new T.FogExp2(legacy?0xc8e4ee:0xd5ded8,.006):null
   if(!town)hint.textContent='Loading High Street…'
   facing=yaw
   reach=boom
@@ -446,7 +448,9 @@ const load=async()=>{
   const r=await fetch(legacy?'/legacy.glb':'/ashford.glbz')
   if(!r.ok)throw Error()
   const file=legacy?r:new Response(r.body.pipeThrough(new DecompressionStream('gzip')))
-  return new GLTFLoader().parseAsync(await file.arrayBuffer(),'/')
+  // Every photograph has a painted twin under the same name.
+  const manager=new T.LoadingManager().setURLModifier(url=>legacy?url:url.replace('/photos/','/oil/'))
+  return new GLTFLoader(manager).parseAsync(await file.arrayBuffer(),'/')
 }
 load().then(model=>{
   town=model.scene
@@ -457,7 +461,7 @@ load().then(model=>{
     for(let i=0;i<p.count;i++)elevation[(p.getX(i)+212)/2+213*(p.getZ(i)+108)/2]=p.getY(i)
     mesh.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     town.getObjectByName('Facades').material.map.anisotropy=4
-    const paving=new T.TextureLoader().load('/photos/35.jpg',render)
+    const paving=new T.TextureLoader().load('/oil/35.jpg',render)
     paving.flipY=false
     paving.colorSpace=T.SRGBColorSpace
     paving.anisotropy=4
@@ -499,12 +503,14 @@ load().then(model=>{
     if(m.name.startsWith('Photo') && m.material?.map)m.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     if(m.isMesh){m.receiveShadow=true;m.castShadow=m.name!=='Ground';if(legacy||m.name.startsWith('Photo')||['Detail','Facades','Walls'].includes(m.name))collisions(m)}
   })
+  if(!legacy)oilAll(town)
   scene.add(town)
   reset(walking)
   renderer.shadowMap.autoUpdate=false
   requestAnimationFrame(tick)
   if(!legacy)district(town,originalFloor,render).then(result=>{
     area=result
+    oilAll(scene)
     $('#minimap').hidden=!walking
     photos=skins({town,area,floor,render,node,visitor,section,closePanel,showPanel:openPanel,face:faceWall,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy())})
     crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,jacket:person.jacket,changed:()=>{if($('#atlas').open)chart()}})

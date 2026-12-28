@@ -51,6 +51,8 @@ survey/photos.py holds every photographed wall: the Commons photo, the four corn
 
 Check every new wall in Walk mode, including its neighbours and roof line, and add its credit to public/sources.html. Do not use Google Street View as a source: its terms do not allow it. 2.jpg (foliage) and 35.jpg (paving) are shared samples loaded by the trees and app.js.
 
+survey/oil.py repaints those pictures as oils, stroke by stroke, into public/oil under the same names, with a sky and a tile of loose brushwork. The page shows public/oil in place of public/photos, and public/oil.js lays the loose brushwork over everything else. Run it again after changing a photograph.
+
 ## Model pipeline
 
 The site serves the committed model, public/ashford.glbz, a gzipped GLB that the page unpacks. No Python build step or Google key is required. Rebuilding the map is optional. Use Python 3.12 and the DejaVu fonts. They are read from /usr/share/fonts/truetype/dejavu, or from the folder in the FONTS environment variable.
@@ -61,6 +63,7 @@ bash survey/fetch.sh
 python3 survey/prepare.py
 cp survey/input/data.json survey/features.json
 python3 survey/photos.py
+python3 survey/oil.py
 python3 survey/model.py
 bash survey/fetch-wide.sh
 python3 survey/satellite.py

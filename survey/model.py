@@ -8,7 +8,7 @@ from scipy.ndimage import map_coordinates,median_filter
 from scipy.spatial import ConvexHull
 from collections import defaultdict
 from photos import panels,skyline,MARGIN
-import roofs
+import roofs,oil
 FONTS=os.environ.get('FONTS','/usr/share/fonts/truetype/dejavu')
 leaves=random.Random(12)
 random.seed(33)
@@ -90,11 +90,12 @@ def door(seed):
  d.rectangle((70,120,70+rnd.randrange(50,90),160),'#e8e2d2')
  d.rectangle((w-22,190,w-14,262),'#c9b98f')
  return im
+def oiled(im):return Image.fromarray(oil.paint(np.array(im)[...,::-1].copy(),1,(17,9,5))[...,::-1])
 DISPLAYS,DOORS=[],[]
 for i in range(8):
- atlas.paste(noisy(display(i),3),(i*512,3136));DISPLAYS.append((i*512,3136,512,224))
+ atlas.paste(oiled(display(i)),(i*512,3136));DISPLAYS.append((i*512,3136,512,224))
 for i in range(4):
- atlas.paste(noisy(door(i),2),(i*256,3360));DOORS.append((i*256,3360,256,400))
+ atlas.paste(oiled(door(i)),(i*256,3360));DOORS.append((i*256,3360,256,400))
 CHURCH=(1024,3360,512,512)
 def church_wall():
  rnd=random.Random(3)
