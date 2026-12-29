@@ -345,3 +345,28 @@ a.cta{text-decoration:none}
 .admin details summary{cursor:pointer;font-weight:650}
 .admin details select{font:inherit;padding:8px}
 .admin details textarea{margin-bottom:10px}
+.designing main :is(.modes,.vision-controls,#places,#lookup,#find,#hint,#social,#gestures,#minimap,#pins,#stick,#jump),.previewing main :is(#hint,#pins,#lookup,#places){display:none}
+.layoutControls .choices,.editRow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.layoutControls button,.layoutControls select{font:600 14px system-ui;min-height:44px;padding:9px 12px;flex:auto;border-radius:12px;background:#e8eee7;color:var(--green)}
+.layoutControls select{border:1px solid #78968a;max-width:100%}
+.layoutControls [aria-pressed=true],.layoutControls .review{background:var(--green);color:white}
+.layoutControls .review{width:100%;margin:6px 0 12px}
+.layoutControls button:disabled{opacity:.45}
+.layoutControls .issue{color:#873427;font-weight:600}
+.layoutControls .instruction{min-height:44px;margin:8px 0}
+@media(max-width:850px) and (min-height:501px){
+  .designing aside,.previewing aside{max-height:48dvh}
+  .designing aside{padding:6px 14px 20px}
+  .designing .bar{top:-6px;padding:0}
+  .layoutControls h1{font-size:22px;margin:0}
+  .layoutControls button,.layoutControls select{padding:6px 9px;font-size:13px}
+  .layoutControls .instruction{font-size:14px}
+}
+.layoutControls .siteChoice{width:100%}
+.layoutControls .choices button{flex:1 1 26%}
+.layoutControls .choices [data-kind=rack]{flex-basis:42%}
+@media(max-width:850px) and (min-height:501px){
+  .layoutControls .choices,.layoutControls .editRow{margin:5px 0}
+  .layoutControls h1{display:none}
+  .layoutControls .instruction{min-height:0}
+}

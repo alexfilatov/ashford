@@ -1,3 +1,4 @@
+import {describe} from './layout.js'
 import {stage,activity,unread,following,markRead} from './participation.js'
 import {topics} from './topics.js'
 
@@ -41,7 +42,7 @@ function feed(){
   const updates=rows.filter(unread).length
   $('updates').hidden=!updates||!!shopId||$('filter').value==='Unread updates'
   $('showUpdates').textContent='See '+count(updates,'followed discussion')+' with updates →'
-  const choices=[()=>true,r=>!r.project,r=>!r.replies.length,saved,r=>r.poll,following,unread,r=>r.updates?.length]
+  const choices=[()=>true,r=>!r.project,r=>!r.replies.length,saved,r=>r.poll,following,unread,r=>r.updates?.length,r=>r.layout]
   const rank=[activity,r=>r.created||0,r=>r.score,r=>r.replies.length][$('sort').selectedIndex]
   const list=rows.filter(r=>!shopId||r.shop===shopId).filter(choices[$('filter').selectedIndex]).filter(r=>
     [r.title,r.text,r.name,place(r),r.category].join(' ').toLowerCase().includes(query))
@@ -67,6 +68,7 @@ function feed(){
     add(link,'small',place(row)+(row.project?' · Ashford Together':' · '+row.name),'place')
     add(link,'h2',row.title)
     add(link,'p',row.text)
+    if(row.layout)add(body,'strong','3D layout · '+describe(row.layout),'pollCount')
     if(row.poll)add(body,'strong','Poll · '+count(row.poll.counts.reduce((sum,n)=>sum+n,0),'response'),'pollCount')
     if(row.updates?.length)add(body,'strong','Progress · '+stage(row),'pollCount')
     add(body,'small',count(row.score,'vote')+' · '+count(row.replies.length,'comment')+
@@ -140,6 +142,7 @@ function thread(){
       add(figure,'figcaption','Possible future · An illustration from the 3D model')
     }
     add(post,'p',row.text)
+    if(row.layout)add(post,'strong','3D layout · '+describe(row.layout),'place')
     $('visit').href='/?idea='+encodeURIComponent(id)+(row.project?'&vision=future':'')
   }
   if(following(row)&&!document.hidden)markRead(row)

@@ -241,3 +241,20 @@ test('only the administrator can append public progress notes',async()=>{
     assert.deepEqual(rows.find(r=>r.id===data.id).updates.map(u=>u.stage),['Under review','On hold'])
   }finally{delete process.env.ADMIN_PASSWORD}
 })
+
+test('street layouts round trip with discussion votes and keep only allowed properties',async()=>{
+  const store=memory()
+  const bench={kind:'bench',x:60,z:9,angle:30}
+  const post={type:'idea',point:[60,1,9],title:'Seats',text:'More rest stops',future:true}
+  for(const layout of [[],null,[null],Array(9).fill(bench),[{...bench,kind:'building'}],[{...bench,x:61}],
+    [bench,bench],[bench,{...bench,x:90}],[{...bench,angle:360}],[{...bench,angle:1.2}],[{...bench,z:'9'}]]){
+    assert.equal((await community(store,{...post,layout})).status,400)
+  }
+  const layout=[{...bench,extra:'ignore'},{kind:'tree',x:64,z:9,angle:0}]
+  assert.equal((await community(store,{...post,shop:'n13330925492',layout})).status,400)
+  const [row]=await (await community(store,{...post,layout})).json()
+  const [other]=await (await community(store,{type:'vote',id:row.id,active:true},'b')).json()
+  assert.deepEqual(other.layout,[bench,layout[1]])
+  assert.equal(other.future,true)
+  assert.equal(other.score,1)
+})

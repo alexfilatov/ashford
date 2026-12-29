@@ -151,3 +151,9 @@ Residents can attach a two-to-five choice poll to a Community post. Poll respons
 Businesses link to /community.html?shop=ID. New business-specific posts use directory IDs and coordinates. Older untagged pins are not assigned automatically. Followed threads and read times are stored locally. Check Community for new comments or progress updates. No emails or push messages are sent.
 
 In /admin.html, expand Progress on a mapped idea, choose the stage and publish a dated note. Notes are public and append to the history. Check any formal decision before marking a proposal approved.
+
+## Propose a layout
+
+Choose Design in 3D from Community or tap open ground in the original High Street area of the mapped model. Community starts in Possible future. The ground shortcut keeps the current version. Tap the ground to move the selected object, use Add for another and select existing objects from the list. Choose Describe and post to publish the layout with an idea.
+
+The preview is scoped to the selected thread. Positions and angles are saved in metres and degrees, with eight objects at most within an 18 metre span. The server validates dimensions, object types and spacing. The browser checks mapped obstacles during placement. This is a visual study, not a site access assessment.

@@ -64,3 +64,4 @@ body.community{background:#f7faf9;overflow:auto;color:#153934}
 #post{padding:0;border:0}
 #history article{border-top:0}
 #post+#poll:not([hidden])+#history{border-top:0;padding-top:0}
+.startIdea{display:flex;align-items:center;gap:16px;flex-wrap:wrap}

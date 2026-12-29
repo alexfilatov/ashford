@@ -1,3 +1,4 @@
+import {layoutError} from '../../public/layout.js'
 import directory from '../../public/businesses.json' with {type:'json'}
 import {polls,stages} from '../../public/participation.js'
 import {topics} from '../../public/topics.js'
@@ -70,6 +71,15 @@ export async function handle(req,store){
         !point.every((v,k)=>Number.isFinite(v)&&v>=min[k]&&v<=max[k])||
         (mapped&&Math.hypot(point[0]+85.25,point[2]+17.96)>1000.001))
         return fail('Choose a place and add a title and description.')
+      if(input.layout!==undefined){
+        if(!mapped||shop)return fail('Choose a spot on the street for this layout.')
+        const issue=layoutError(input.layout)
+        if(issue)return fail(issue)
+        const first=input.layout[0]
+        if(first.x!==point[0]||first.z!==point[2])return fail('Place the pin at the first object.')
+        item.layout=input.layout.map(({kind,x,z,angle})=>({kind,x,z,angle}))
+        item.future=input.future===true
+      }
       if(mapped&&input.options!==undefined){
         if(!Array.isArray(input.options)||input.options.length<2||input.options.length>5)
           return fail('Provide two to five poll choices.')

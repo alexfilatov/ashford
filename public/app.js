@@ -1,3 +1,6 @@
+import {layoutEditor} from './layout-editor.js'
+import {layoutModels} from './layout-models.js'
+import {furniture,describe} from './layout.js'
 import {unread} from './participation.js'
 import {restorationExample} from './restoration.js'
 import {alignShopPhotos} from './high-street-bays.js'
@@ -44,6 +47,8 @@ scene.add(sun,ambient)
 const sky=legacy?null:oilSky(()=>render())
 const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
 let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null,future=false,setPaving=()=>{},evening
+const showLayout=layoutModels(scene,floor)
+let editor=null,proposal,reviewing=false,layoutVisible=true
 const keys=new Set(),fingers=new Map()
 // Third-person walker. boom is the chosen camera distance and reach the one that fits between walls.
 const person=avatar(),stick={x:0,y:0},touch=matchMedia('(pointer:coarse)')
@@ -228,7 +233,7 @@ function render(){
   const near=walking?.08:Math.max(.08,distance/1000)
   if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix()}
   crowd?.place(camera,canvas,walking)
-  marks?.place(camera,canvas.clientHeight,!future&&mode!=='photo')
+  marks?.place(camera,canvas.clientHeight,!editor&&!reviewing&&!future&&mode!=='photo')
   renderer.render(scene,camera)
   const labels=$('#districtLabels')
   labels.hidden=walking||distance<1250||!area||!panel.hidden
@@ -274,7 +279,7 @@ function render(){
 function pins(){
   $('#pins').replaceChildren()
   for(const row of [...ideas,...(draft?[{point:draft}]:[])]){
-    if(row.project&&row.id!==selected)continue
+    if(editor||reviewing||row.project&&row.id!==selected)continue
     const el=document.createElement('button')
     el.className='pin'
     el.textContent=row.id?'▲ '+row.score:'+'
@@ -287,11 +292,15 @@ function pins(){
 }
 function pick(e){
   if(!town||mode==='photo')return
-  const shop=marks?.at(e,camera,canvas,town)
+  const shop=!editor&&marks?.at(e,camera,canvas,town)
   if(shop)return business(shop)
   const r=canvas.getBoundingClientRect()
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
   const hit=ray.intersectObject(town,true)[0]
+  if(editor){
+    if(mode==='layout')editor.place(hit?.object.name==='Ground'?hit.point:null)
+    return
+  }
   if(future&&evening){
     const shop=ray.intersectObjects(evening.shops,false)[0]
     if(shop&&shop.distance<(hit?.distance??Infinity)){
@@ -621,6 +630,7 @@ load().then(model=>{
     crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,jacket:person.jacket,changed:()=>{if($('#atlas').open)chart()}})
     $('#gestures').hidden=!walking
     setupSearch()
+    if(!sharedIdea&&new URLSearchParams(location.search).has('design')&&!selected)design()
     marks=shopMarks(scene,trade.businesses,floor,free,town)
     if(new URLSearchParams(location.search).has('propose'))hint.textContent='Tap a building or the street to place your idea'
     const review=new URLSearchParams(location.search).get('review')
@@ -878,7 +888,18 @@ function node(tag,text,root=section,cls=''){
   root?.append(n)
   return n
 }
+function endLayout(){
+  if(!editor&&!reviewing)return
+  layoutVisible=true
+  showLayout()
+  camera.clearViewOffset()
+  document.body.classList.remove('designing','previewing')
+  editor=null
+  proposal=null
+  reviewing=false
+}
 function openPanel(next){
+  endLayout()
   photos?.stop()
   mode=next
   document.body.classList.toggle('fitting',mode==='photo')
@@ -889,6 +910,7 @@ function openPanel(next){
   $('#back').style.visibility=mode==='list'?'hidden':'visible'
 }
 function closePanel(){
+  endLayout()
   photos?.stop()
   mode=''
   document.body.classList.remove('fitting')
@@ -986,6 +1008,7 @@ function openSharedIdea(){
 function list(){
   openPanel('list')
   draft=null
+  selected=null
   pins()
   node('h1','Community ideas')
   if(!legacy){
@@ -993,12 +1016,13 @@ function list(){
     if(ideas.some(unread))node('a','See unread updates ↗',section,'card').href='/community.html?filter=unread'
   }
   node('p',!online?'Connecting to the community…':ideas.length?'Choose an idea to see it on the map.':'Be the first to suggest a change to High Street.')
+  if(!legacy)node('button','Design a spot in 3D',section,'card').onclick=()=>design()
   node('button','＋ Add an idea',section,'on').onclick=()=>{
     closePanel()
     hint.textContent='Tap a building, object or street to place your idea'
   }
   for(const row of [...ideas].sort((a,b)=>b.score-a.score)){
-    const btn=node('button',row.title,section,'card')
+    const btn=node('button',(row.layout?'3D · ':'')+row.title,section,'card')
     node('small','▲ '+row.score+'  ·  '+row.replies.length+' comments  ·  '+row.name,btn)
     btn.onclick=()=>{
       reset()
@@ -1010,8 +1034,8 @@ function list(){
     }
   }
 }
-function formFor(type,shop){
-  const form=node('form','')
+function formFor(type,shop,container=section){
+  const form=node('form','',container)
   function field(label,name,max,value=''){
     const wrap=node('label',label,form)
     const el=node(name==='text'?'textarea':'input','',wrap)
@@ -1032,7 +1056,7 @@ function formFor(type,shop){
     const input=Object.fromEntries(new FormData(form))
     const prev=new Set(ideas.map(row=>row.id))
     button.disabled=true
-    if(await sync({...input,type,id:selected,point:draft,shop})){
+    if(await sync({...input,type,id:selected,point:draft,shop,...(proposal&&type==='idea'?{layout:proposal,future}:{})})){
       localStorage.nickname=input.name
       if(form.isConnected){
         if(type==='idea'){
@@ -1044,6 +1068,68 @@ function formFor(type,shop){
     }
     button.disabled=false
   }
+}
+function focusLayout(items){
+  const x=items.reduce((a,i)=>a+i.x,0)/items.length,z=items.reduce((a,i)=>a+i.z,0)/items.length
+  const span=Math.max(...items.map(i=>Math.hypot(i.x-x,i.z-z)))
+  reset()
+  target.set(x,floor(x,z)+.65,z)
+  pitch=1.03
+  yaw=-.18
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  const bottom=innerWidth<=850&&innerHeight>500
+  const dx=bottom?0:panel.offsetWidth+20,dy=bottom?panel.offsetHeight:0
+  camera.setViewOffset(w,h,dx/2,dy/2,w,h)
+  distance=Math.max(12,(span+3.2)*2.5*h/Math.max(135,Math.min(w-dx,h-dy)))
+  render()
+}
+function clearSite({x,z,kind}){
+  const r=furniture[kind].radius
+  if(Math.hypot(x+85.25,z+17.96)<3.6+r||Math.hypot(x-86,z-10)<3.3+r)return false
+  for(let i=0;i<=16;i++){
+    const a=i*Math.PI/8,d=i?r:0
+    if(!free(x+d*Math.cos(a),z+d*Math.sin(a)))return false
+  }
+  return true
+}
+function design(point){
+  openPanel('layout')
+  document.body.classList.add('designing')
+  draft=selected=null
+  if(!point)setVersion(true,false)
+  const [x,,z]=point||[60,0,9]
+  const controls=node('div','',section,'layoutControls')
+  const review=node('div','',section)
+  review.hidden=true
+  node('h1','Your proposal',review)
+  const summary=node('p','',review)
+  node('button','← Edit layout',review,'card').onclick=()=>{
+    mode='layout'
+    proposal=draft=null
+    controls.hidden=false
+    review.hidden=true
+    editor.update()
+    panel.scrollTop=0
+  }
+  formFor('idea',null,review)
+  editor=layoutEditor(controls,{
+    show(items,index){showLayout(items,index);render()},
+    clear:clearSite,center:item=>focusLayout([item]),chooseArea:!point,
+    finish(items){
+      mode='layout-review'
+      proposal=items
+      draft=[items[0].x,floor(items[0].x,items[0].z),items[0].z]
+      summary.textContent=describe(items)
+      controls.hidden=true
+      review.hidden=false
+      panel.scrollTop=0
+      showLayout(items)
+      focusLayout(items)
+    }
+  })
+  pins()
+  focusLayout([{x,z}])
+  if(point)editor.place({x,z})
 }
 function compose(point,hit,shop){
   openPanel('compose')
@@ -1057,6 +1143,9 @@ function compose(point,hit,shop){
     const by=photos.credit(hit)
     if(by)node('small',' · Photo by '+by)
     node('button','Add a photo of this wall',section,'card photo-start').onclick=()=>photos.start(wall)
+  }
+  if(!legacy&&hit?.object.name==='Ground'){
+    node('button','Design this spot in 3D',section,'card').onclick=()=>design(point)
   }
   formFor('idea',shop)
 }
@@ -1075,6 +1164,14 @@ function detail(id){
   openPanel('detail')
   draft=null
   selected=id
+  const row=ideas.find(r=>r.id===id)
+  if(row?.layout){
+    reviewing=true
+    document.body.classList.add('previewing')
+    setVersion(row.future,false)
+    showLayout(row.layout)
+    focusLayout(row.layout)
+  }
   pins()
   node('div','',section,'thread')
   updateThread()
@@ -1090,6 +1187,17 @@ function updateThread(){
   if(!legacy)node('small',(row.place||locationText(row.point))+' · ',root)
   node('small',row.project?'Ashford Together · Discussion starter':byline(row),root)
   node('p',row.text,root)
+  if(row.layout){
+    node('small',describe(row.layout),root)
+    const toggle=node('button','Hide proposed objects',root,'card')
+    if(!layoutVisible)toggle.textContent='Show proposed objects'
+    toggle.onclick=()=>{
+      layoutVisible=!layoutVisible
+      showLayout(layoutVisible?row.layout:[])
+      toggle.textContent=layoutVisible?'Hide proposed objects':'Show proposed objects'
+      render()
+    }
+  }
   if(row.updates?.length){
     const update=row.updates.at(-1)
     node('strong','Project update · '+update.stage,root)
@@ -1106,6 +1214,11 @@ function updateThread(){
   if(!legacy)node('button','Take me there',actions).onclick=()=>{
     if(!area)return notify('The map is still loading. Please try again in a moment.')
     const [x,,z]=row.point
+    if(row.layout){
+      const [first]=row.layout
+      walkTo(first.x,first.z)
+      return
+    }
     leap(()=>walkTo(x,z))
   }
   if(!legacy)node('a',row.poll?'Answer the poll and follow discussion ↗':'Open discussion and share ↗',root).href='/discussion/'+encodeURIComponent(row.id)
