@@ -1,21 +1,21 @@
 id,scope,address_hint,business_hint,wall_ids,address,occupant,shop_photo,building_photo,geometry,today,today_review,future,future_review,verified_address,verified_use,evidence,updated,next_step
 n4175890430,High Street,108–110 High Street,VapeStore,01-1278881115-11|01-1278881115-10|02-1278881115-9,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n324006887,High Street,106 High Street,Poppins,03-1278881115-7,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n324006896,High Street,104 High Street,AJE1,05-1348962188-3,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n324006906,High Street,102 High Street,Mobile Street,05-1348962189-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n324006896,High Street,104 High Street,AJE1,05-1348962188-3,done,done,done,done,active,done,active,todo,todo,"104 High Street, Ashford, Kent",AJE1,A104a|A104b,2026-12-29,Check eaves and projecting bay depths. Verify open-door view.
+n324006906,High Street,102 High Street,Mobile Street,05-1348962189-0,done,done,done,done,active,done,active,todo,todo,"102 High Street, Ashford, Kent",Mobile Street,A102a|A102b,2026-12-29,Check eaves and projecting bay depths. Verify open-door view.
 n323998702,High Street,95 High Street,Metro Bank,06-r13378414-17|09-r13378414-17|09-r13378414-18,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n324006921,High Street,100 High Street,Snappy Snaps,07-1348962190-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n12847088772,High Street,98 High Street,O₂,08-1348962191-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n324006921,High Street,100 High Street,Snappy Snaps,07-1348962190-0,done,done,done,done,active,done,active,todo,todo,"100 High Street, Ashford, Kent",Snappy Snaps,A100a|A100b,2026-12-29,Check eaves and projecting bay depths. Verify open-door view.
+n12847088772,High Street,98 High Street,O₂,08-1348962191-0,done,done,done,done,active,done,active,todo,todo,"98 High Street, Ashford, Kent",O₂,A98a|A98b,2026-12-29,Resolve 96/98 numbering and confirm bay projection.
 n3183087920,High Street,93 High Street,Nationwide,11-r13378414-19,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n1205749785,High Street,94 High Street,Greggs,10-1496409904-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n323996839,High Street,89–91 High Street,Starbucks,13-849785170-2,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n323996839,High Street,89–91 High Street,Starbucks,13-849785170-2,done,done,blocked,blocked,todo,todo,todo,todo,todo,"89–91 High Street, Ashford, Kent TN24 8SA",Starbucks,S01|S02|S03,2026-12-29,Obtain current full frontage showing both doorways and upper floors.
 n324010905,High Street,92 High Street,Kamsons Pharmacy,12-1496409904-4,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n13158050695,Check boundary,,Brit Vape,13-849785170-2|14-849785171-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Confirm street and entrance
+n13158050695,Check boundary,,Brit Vape,13-849785170-2,blocked,done,active,blocked,todo,todo,todo,todo,todo,,Brit Vape,B01|H01|S03,2026-12-29,Check 89 unit suffix and full entrance beside Starbucks. Partial photo only.
 n10965912938,High Street,88–90 High Street,CeX,14-857781599-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n323996837,High Street,87 High Street,Holland & Barrett,14-849785171-1|15-849785171-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n323996835,High Street,85 High Street,Pickwick,15-849785171-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n323996837,High Street,87 High Street,Holland & Barrett,14-849785171-1|15-849785171-1,done,done,done,done,active,done,active,todo,todo,"87 High Street, Ashford, Kent TN24 8SA",Holland & Barrett,H01|H02|K05,2026-12-29,Verify roof depth and entrance recess before sign-off
+n323996835,High Street,85 High Street,Pickwick,15-849785171-1,done,done,done,done,active,done,active,todo,todo,"85 High Street, Ashford, Kent TN24 8SA",Pickwick,P01|P02|K05|H01,2026-12-29,Verify roof depth and entrance recess before sign-off
 n324010907,High Street,82–86 High Street,B&M,16-380936907-6,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n13330925492,High Street,83 High Street,Kokoro,18-849785171-1,done,done,blocked,blocked,todo,todo,todo,todo,todo,"83 High Street, Ashford, Kent TN24 8SA",Kokoro Ashford,K01|K02|K03|K04,2026-12-29,Find dated exterior and pavement-to-roof photos with reuse rights. Exclude Designer Outlet.
+n13330925492,High Street,83 High Street,Kokoro,18-849785171-1|side-2,done,done,done,done,active,done,active,todo,todo,"83 High Street, Ashford, Kent TN24 8SA",Kokoro,K01|K02|K03|K04|K05|K06|P01,2026-12-29,Check corner cutback and side base dimensions
 n324010910,High Street,80 High Street,Tesco Express,17-857781600-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n323995005,High Street,81 High Street,Lloyds Bank,18-849785172-5|19-849785172-6|21-849785172-0|26-1496411217-14,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n324010912,High Street,78 High Street,Ashford Fresh and Frozen Quality Fish,20-857781600-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries

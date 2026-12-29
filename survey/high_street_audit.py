@@ -33,6 +33,8 @@ def candidates():
         else:
             continue
         used.update(fronts)
+        if scope == 'High Street':
+            fronts.extend(f for f, *_ in details[key].get('fronts', []) if f.startswith('side-'))
         yield key, scope, address, row['name'], '|'.join(fronts)
     for wall in sorted(walls - used):
         yield 'wall-' + wall, 'Unmatched wall', '', '', wall

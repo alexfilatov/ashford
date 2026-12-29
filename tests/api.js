@@ -219,7 +219,7 @@ test('shop posts use directory coordinates and validated resident choices',async
   }
   assert.equal((await community(store,{...data,shop:'unknown'})).status,400)
   const [row]=await (await community(store,{...data,options:[' Thursday ','Friday']})).json()
-  assert.deepEqual(row.point,[-95.8,1,-9.2])
+  assert.deepEqual(row.point,[-96.8,1,-9.7])
   assert.equal(row.place,'Kokoro')
   assert.deepEqual(row.poll.labels,['Thursday','Friday'])
   const [voted]=await (await community(store,{type:'ballot',id:row.id,choice:0})).json()

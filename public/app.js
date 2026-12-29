@@ -1,3 +1,5 @@
+import {northFronts} from './row98.js'
+import {surveyedRow} from './row83.js'
 import {valeriesRoof} from './valeries.js'
 import {layoutEditor} from './layout-editor.js'
 import {layoutModels} from './layout-models.js'
@@ -48,6 +50,7 @@ const ambient=new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85)
 scene.add(sun,ambient)
 const sky=legacy?null:oilSky(()=>render())
 const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
+const currentFronts=[]
 let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null,future=false,setPaving=()=>{},evening
 const showLayout=layoutModels(scene,floor)
 let editor=null,proposal,reviewing=false,layoutVisible=true
@@ -128,6 +131,7 @@ function reset(walk=false){
 function setVersion(value,explain=true){
   if(legacy)return
   future=!!value
+  for(const row of currentFronts)row.visible=!future
   $('#today').classList.toggle('on',!future)
   $('#future').classList.toggle('on',future)
   $('#today').setAttribute('aria-pressed',String(!future))
@@ -620,6 +624,8 @@ load().then(model=>{
   if(!legacy){
     oilAll(town)
     valeriesRoof(town,render)
+    currentFronts.push(...[surveyedRow(town,render),northFronts(town,render)].filter(Boolean))
+    for(const row of currentFronts)row.visible=!future
   }
   scene.add(town)
   reset(walking)

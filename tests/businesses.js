@@ -67,3 +67,12 @@ test('each shopfront side has one mark, held over the pavement',()=>{
   assert.ok(Math.hypot(x+133.7,z+39.9)<.2&&nz>.8&&Math.abs(Math.hypot(nx,nz)-1)<1e-9)
   for(const b of businesses.filter(b=>b.fronts))assert.ok(places(b).length>0&&places(b).length<4,b.name)
 })
+
+test('83–91 High Street follows the displayed joins and Kokoro turns onto Bank Street',()=>{
+  const find=(x,z)=>at(businesses,x,z)?.name
+  assert.equal(find(-95,-3),'Kokoro')
+  for(const [x,name] of [[-100.8,'Kokoro'],[-101.3,'Pickwick'],[-104.3,'Pickwick'],[-104.8,'Holland & Barrett'],[-111.5,'Holland & Barrett'],[-112,'Brit Vape']]){
+    assert.equal(find(x,-7.635+(x+92.65)*9.143/19.097),name)
+  }
+  assert.equal(find(-118,-19.5),'Starbucks')
+})

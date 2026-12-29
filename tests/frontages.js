@@ -328,3 +328,49 @@ test('dogs and their fittings stand clear of buildings and the walking route',()
   assert.equal(obstacles.length,dogs.length+2*walkers.length+bowls.length+bins.length+posts.length)
   for(const id of ['one-floor','dog-friendly'])assert.ok(actions.find(a=>a.id===id)?.where)
 })
+
+import {surveyedRow} from '../public/row83.js'
+test('the May survey replaces both Kokoro elevations and keeps the shared dormers in both views',t=>{
+  const town=new T.Group()
+  const urls=new Set()
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    urls.add(url)
+    return new T.Texture()
+  })
+  for(const [name,x] of [['Photostreet-18-849785171-1',0],['Photostreet-14-849785171-1',14],['Roofs',0]]){
+    const m=new T.Mesh(new T.PlaneGeometry(7,6).translate(x,0,0))
+    m.name=name
+    town.add(m)
+  }
+  const today=surveyedRow(town,()=>{})
+  const row=today.parent
+  assert.equal(urls.size,4)
+  for(const url of urls)assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+  assert.ok(today.children.some(c=>c.isGroup&&c.children.length>=4))
+  today.visible=false
+  assert.equal(row.children.filter(c=>c.visible&&c.name.startsWith('Dormer')).length,3)
+})
+
+import {northFronts} from '../public/row98.js'
+test('98–104 High Street shares two images across four shopfronts and five dormers',t=>{
+  const town=new T.Group(),urls=[]
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    urls.push(url)
+    return new T.Texture()
+  })
+  for(const id of ['05-1348962188-3','05-1348962189-0','07-1348962190-0','08-1348962191-0']){
+    const wall=new T.Mesh(new T.PlaneGeometry(6,7))
+    wall.name='Photostreet-'+id
+    town.add(wall)
+  }
+  const today=northFronts(town,()=>{})
+  assert.equal(today.children.length,4)
+  assert.equal(urls.length,2)
+  for(const url of urls)assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+  assert.equal(town.children.filter(c=>c.isGroup&&c!==today).length,5)
+  for(const shop of today.children){
+    const geometry=shop.children[1].geometry
+    geometry.computeBoundingBox()
+    assert.ok(geometry.boundingBox.max.z>.2)
+  }
+})

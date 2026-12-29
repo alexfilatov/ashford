@@ -12,7 +12,7 @@ The project directory contains 67 business records with 66 distinct High Street 
 - [x] Flag boundary cases and unassigned photo panels.
 - [x] Set photo freshness rules and separate the two model reviews.
 - [ ] Check both sides against independent address evidence, including missing, vacant and upstairs units.
-- [ ] Pilot the evidence search at Kokoro, 83 High Street. Resolve any earlier shop image against dated opening and later photos.
+- [x] Pilot the evidence search at Kokoro, 83 High Street. Resolve any earlier shop image against dated opening and later photos.
 - [ ] Check Brit Vape, Starbucks and Holland & Barrett as one block. Resolve the missing address and shared edges.
 - [ ] Check Valerie’s, County Square and the Odeon as architectural test cases.
 - [ ] Finish the Today pass in street order. Record exceptions and request specific photographs where needed.
@@ -47,3 +47,28 @@ Next task is the Brit Vape and Starbucks boundary. Revisit Kokoro when photograp
 ### Entry template
 
 Date · record ID · address · stage · evidence IDs · work and files · tests and screenshot paths · remaining uncertainty · next action
+
+### 2026-12-29 · 83–91 High Street · First reconstruction
+
+- [x] Resolved the Kokoro image gap with two independently angled views taken by Tilman2007 on 23 May 2026. P01 also shows the window behind the High Street noticeboard. The former TO LET image remains in the base model as a fallback.
+- [x] Applied K05–K06, P01 and H01 in Today at 83, 85 and 87, including the Bank Street return. Added three dormers, two stacks and a continuous tiled front slope to the shared roof. Credits and licence are in public/sources.html.
+- [x] Adjusted shop markers and idea locations for the revised photo joins. The directory no longer assigns the right side of Holland & Barrett to Brit Vape. S01–S03 give a Starbucks trading address and historic building description. B01 and H01 support the Brit Vape location but do not establish lease boundaries.
+- [x] Tested the visible information markers from High Street and Bank Street, compared desktop views from the front, corner and above, toggled Possible future and checked a narrow mobile viewport. The original proposed businesses remain unchanged.
+- [ ] Confirm the depth of the corner recess, exact roof and stack dimensions and the side plinth concealed by a car. These are estimates. Resolve the full 89–91 elevation with a photograph taken within the last 12 months. No building has final survey sign-off yet.
+- [ ] Review [the other 33 candidate photographs](photo-leads.csv) for dates, licences, occlusions and changes since capture. Start with 96–102 High Street. Reconcile the historic 83A address with entrances before adding a separate property.
+
+Next task is the opposite side at 96–102. Keep the existing future proposals until the street-wide Today pass is complete.
+
+### 2026-12-29 · 98–104 High Street · Opposite side
+
+- [x] Matched the O₂, Snappy Snaps, Mobile Street and AJE1 branch addresses to May 2026 photos. The bakery at 104 was out of date. Updated the food shop description and business links.
+- [x] Applied two dated images and checked a third angle. Added projecting first-floor bays and five dormers. Morning shutters are visible at 102 and 104. They are not evidence of closure.
+- [ ] Verify actual eaves levels at 100–104, depth of window bays, and the historic 96/98 division. Seek open-door images of AJE1 and Mobile Street before final review.
+
+**Running total** · 7 updated Today frontages using 6 photos. 30 further candidate photos await review. The directory contains 96 review items, including boundary checks and returns. No final building sign-off yet. Future storefront proposals have not been redesigned in this pass.
+
+**Resume** · Review the four candidate photos of 25–27, including the side entrance and crest, then 21–23. Seek a clear recent shot of 89–91 including upper windows, both entrances and the boundary with Brit Vape. Check evidence and outstanding survey items before marking Today review complete.
+
+[83–87 before](review/83-before.jpg) · [Today](review/83-today.jpg) · [Roof view](review/83-roofs.jpg) · [Mobile](review/83-mobile.jpg) · [Existing future proposal](review/83-future-existing.jpg) · [100–102 roof view](review/100-roofs.jpg)
+
+Review images include the May 2026 textures from Tilman2007, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See the [evidence register](sources.csv) for the original photos and the in-model credits for other data.

@@ -390,9 +390,10 @@
      -43.97
     ]
    ],
-   "kind": "Shop",
-   "about": "OpenStreetMap lists a shop here but does not say what it sells.",
-   "address": "104 High Street"
+   "kind": "Food shop",
+   "about": "African and Caribbean groceries and ingredients.",
+   "address": "104 High Street",
+   "website": "https://www.aje1.co.uk/"
   },
   {
    "id": "n323987506",
@@ -505,7 +506,8 @@
    ],
    "kind": "Phone repairs",
    "about": "Mobile phone shop and repair specialist.",
-   "address": "102 High Street"
+   "address": "102 High Street",
+   "website": "https://mobilestreet.co.uk/find-a-store/"
   },
   {
    "id": "sekitchen",
@@ -689,7 +691,7 @@
    },
    "address": "100 High Street",
    "phone": "+44 1233 561467",
-   "website": "https://www.snappysnaps.co.uk/stores/ashford",
+   "website": "https://www.snappysnaps.co.uk/ashford/contact-us",
    "chain": true,
    "hours": "Mo-Sa 09:00-17:30; Su 10:00-16:00",
    "hoursFrom": "their website"
@@ -1046,8 +1048,8 @@
    "id": "n323996839",
    "name": "Starbucks",
    "point": [
-    -121.0,
-    -20.8
+    -122.0,
+    -21.2
    ],
    "mapped": "2026-10",
    "address": "89–91 High Street",
@@ -1055,8 +1057,8 @@
    "osm": "node/323996839",
    "fronts": [
     [
-     -115.45,
-     -18.37,
+     -117.37,
+     -19.2,
      -126.54,
      -23.15
     ]
@@ -1163,12 +1165,6 @@
      -16.78,
      -115.3,
      -18.31
-    ],
-    [
-     -107.61,
-     -14.8,
-     -111.75,
-     -16.78
     ]
    ],
    "kind": "Vape shop",
@@ -1274,24 +1270,24 @@
    "id": "n323996837",
    "name": "Holland & Barrett",
    "point": [
-    -106.5,
-    -14.2
+    -110.1,
+    -16.0
    ],
    "mapped": "2026-10",
    "address": "87 High Street",
    "osm": "node/323996837",
    "fronts": [
     [
-     -105.39,
-     -13.73,
-     -107.55,
-     -14.77
+     -108.5,
+     -15.22,
+     -111.75,
+     -16.78
     ],
     [
-     -101.88,
-     -12.06,
-     -105.39,
-     -13.73
+     -104.54,
+     -13.33,
+     -108.5,
+     -15.22
     ]
    ],
    "kind": "Health food shop",
@@ -1353,17 +1349,17 @@
    "id": "n323996835",
    "name": "Pickwick",
    "point": [
-    -100.4,
-    -11.4
+    -102.8,
+    -12.5
    ],
    "mapped": "2026-11",
    "osm": "node/323996835",
    "fronts": [
     [
-     -99.02,
-     -10.68,
-     -101.82,
-     -12.03
+     -101.05,
+     -11.66,
+     -104.54,
+     -13.33
     ]
    ],
    "kind": "Jeweller and pawnbroker",
@@ -1457,8 +1453,8 @@
    "id": "n13330925492",
    "name": "Kokoro",
    "point": [
-    -95.8,
-    -9.2
+    -96.8,
+    -9.7
    ],
    "mapped": "2026-01",
    "osm": "node/13330925492",
@@ -1466,8 +1462,14 @@
     [
      -92.65,
      -7.64,
-     -99.02,
-     -10.68
+     -101.05,
+     -11.66
+    ],
+    [
+     -97.42,
+     1.75,
+     -92.65,
+     -7.64
     ]
    ],
    "kind": "Sushi and hot food",

@@ -42,8 +42,8 @@
   },
   "n324006896": {
    "name": "AJE1",
-   "kind": "Shop",
-   "about": "OpenStreetMap lists a shop here but does not say what it sells.",
+   "kind": "Food shop",
+   "about": "African and Caribbean groceries and ingredients.",
    "fronts": [
     [
      "05-1348962188-3",
@@ -51,7 +51,8 @@
      1
     ]
    ],
-   "address": "104 High Street"
+   "address": "104 High Street",
+   "website": "https://www.aje1.co.uk/"
   },
   "n324006906": {
    "name": "Mobile Street",
@@ -64,7 +65,8 @@
      1
     ]
    ],
-   "address": "102 High Street"
+   "address": "102 High Street",
+   "website": "https://mobilestreet.co.uk/find-a-store/"
   },
   "n324006921": {
    "name": "Snappy Snaps",
@@ -83,7 +85,7 @@
    },
    "address": "100 High Street",
    "phone": "+44 1233 561467",
-   "website": "https://www.snappysnaps.co.uk/stores/ashford",
+   "website": "https://www.snappysnaps.co.uk/ashford/contact-us",
    "chain": true,
    "hours": "Mo-Sa 09:00-17:30; Su 10:00-16:00",
    "hoursFrom": "their website"
@@ -180,7 +182,7 @@
    "fronts": [
     [
      "13-849785170-2",
-     0.25,
+     0.38,
      1
     ]
    ],
@@ -199,11 +201,6 @@
      "13-849785170-2",
      0,
      0.24
-    ],
-    [
-     "14-849785171-1",
-     0.35,
-     1
     ]
    ]
   },
@@ -215,11 +212,11 @@
     [
      "14-849785171-1",
      0,
-     0.34
+     1
     ],
     [
      "15-849785171-1",
-     0.45,
+     0.468,
      1
     ]
    ],
@@ -238,7 +235,7 @@
     [
      "15-849785171-1",
      0,
-     0.44
+     0.468
     ]
    ],
    "social": {
@@ -291,6 +288,11 @@
    "fronts": [
     [
      "18-849785171-1",
+     0,
+     1
+    ],
+    [
+     "side-2",
      0,
      1
     ]

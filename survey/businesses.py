@@ -37,6 +37,13 @@ def walls():
                 points.append((x,z))
         found[node['name'].removeprefix('Photo').removeprefix('street-')]=max(
             ((p,q) for p in points for q in points),key=lambda ends:math.dist(*ends))
+    # Match the three displayed bays after public/high-street-bays.js
+    # redistributes the original equal-width panels along this one edge.
+    left=found['18-849785171-1'][1]
+    right=found['14-849785171-1'][0]
+    def edge(u):return tuple(a+(b-a)*u for a,b in zip(left,right))
+    for photo,start,end in [(18,0,.44),(15,.44,.83),(14,.83,1)]:
+        found[f'{photo}-849785171-1']=edge(end),edge(start)
     # Bank Street and North Street have their own survey, which runs from left to right.
     for i,(_,x,z,X,Z,*_) in json.loads((ROOT/'public/side-streets/walls.json').read_text()).items():
         found['side-'+i]=(X,Z),(x,z)
@@ -90,4 +97,4 @@ def main():
     (ROOT/'public/businesses.json').write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n')
     print(len(rows),'businesses')
 
-main()
+if __name__=="__main__":main()

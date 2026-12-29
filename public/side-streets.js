@@ -25,8 +25,14 @@ export async function sideStreets(town,floor,render){
     group.add(wall,proposals)
     group.visible=false
     town.add(group)
+    const corner=id==='2'&&town.getObjectByName('83–87 High Street')
     let loading=false,retry=0,lastMode
     return (px,pz,range,future)=>{
+      // The May 2026 survey includes Kokoro’s Bank Street return.
+      if(corner&&!future){
+        group.visible=false
+        return
+      }
       const near=Math.hypot(cx-px,cz-pz)<range
       if(near&&!loading&&!material.map&&Date.now()>retry){
         loading=true
