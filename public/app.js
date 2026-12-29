@@ -1,6 +1,7 @@
 import {layoutEditor} from './layout-editor.js'
 import {layoutModels} from './layout-models.js'
 import {furniture,describe} from './layout.js'
+import {startWalk} from './town-hall.js'
 import {unread} from './participation.js'
 import {restorationExample} from './restoration.js'
 import {alignShopPhotos} from './high-street-bays.js'
@@ -630,6 +631,7 @@ load().then(model=>{
     crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,jacket:person.jacket,changed:()=>{if($('#atlas').open)chart()}})
     $('#gestures').hidden=!walking
     setupSearch()
+    checkWalk()
     if(!sharedIdea&&new URLSearchParams(location.search).has('design')&&!selected)design()
     marks=shopMarks(scene,trade.businesses,floor,free,town)
     if(new URLSearchParams(location.search).has('propose'))hint.textContent='Tap a building or the street to place your idea'
@@ -870,6 +872,7 @@ async function sync(action){
     }
     openSharedIdea()
     notify('')
+    checkWalk()
     if(changed || (mode==='list' && !ideas.length)){
       pins()
       if(mode==='list')list()
@@ -989,6 +992,38 @@ function showFuturePlan(selectedAction){
   }
   node('small','These are proposed investigation steps. No business, funding, vehicle restriction, licence or works approval is implied.')
 }
+let tourId=legacy?null:new URLSearchParams(location.search).get('tour'),stopWalk
+function leaveWalk(){
+  stopWalk?.()
+  stopWalk=null
+  tourId=null
+  const url=new URL(location.href)
+  url.searchParams.delete('tour')
+  history.replaceState(null,'',url)
+}
+function checkWalk(){
+  if(!tourId||!area||!online)return
+  const row=ideas.find(r=>r.id===tourId&&r.meeting)
+  if(tourId!=='walk'&&(!row||row.meeting.cancelled)){
+    leaveWalk()
+    notify('This walk is no longer available.')
+    return
+  }
+  if(stopWalk)return
+  setVersion(true,false)
+  stopWalk=startWalk({row,leave:leaveWalk,discuss:detail,available:id=>ideas.some(i=>i.id===id),
+    arrive:(x,z,X,Z)=>{
+      closePanel()
+      // Give walkers distinct nearby positions while keeping the group in voice range.
+      const bearing=parseInt(visitor.slice(0,4),16)*Math.PI/32768
+      for(let n=0;n<12;n++){
+        const angle=bearing+n*2.4,r=1.1+n*.12
+        const a=x+r*Math.cos(angle),b=z+r*Math.sin(angle)
+        if(free(a,b)){x=a;z=b;break}
+      }
+      arrive(x,z,X,Z,-.10)
+    }})
+}
 let sharedIdea=legacy?null:new URLSearchParams(location.search).get('idea')
 function openSharedIdea(){
   if(!sharedIdea||!town||!online)return
@@ -1093,6 +1128,7 @@ function clearSite({x,z,kind}){
   return true
 }
 function design(point){
+  if(stopWalk)leaveWalk()
   openPanel('layout')
   document.body.classList.add('designing')
   draft=selected=null
@@ -1187,6 +1223,7 @@ function updateThread(){
   if(!legacy)node('small',(row.place||locationText(row.point))+' · ',root)
   node('small',row.project?'Ashford Together · Discussion starter':byline(row),root)
   node('p',row.text,root)
+  if(row.meeting&&!row.meeting.cancelled&&!stopWalk)node('a','Open guided walk ↗',root,'card').href='/?tour='+row.id
   if(row.layout){
     node('small',describe(row.layout),root)
     const toggle=node('button','Hide proposed objects',root,'card')

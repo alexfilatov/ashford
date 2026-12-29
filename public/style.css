@@ -370,3 +370,16 @@ a.cta{text-decoration:none}
   .layoutControls h1{display:none}
   .layoutControls .instruction{min-height:0}
 }
+#guided:not([hidden]){position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:max-content;max-width:calc(100% - 26px);padding:10px;background:var(--paper);border-radius:16px}
+#guided strong{width:100%;text-align:center}
+#guided button{padding:10px;background:#e8eee7;min-height:44px}
+#guided button:nth-of-type(2),#guided button:last-child{color:white;background:var(--green)}
+body:has(#guided:not([hidden])) :is(#hint,#nearby),body:has(aside:not([hidden])) #guided:not([hidden]){display:none}
+@media(max-width:850px),(max-height:500px){
+  #guided:not([hidden]){bottom:auto;top:68px;gap:4px;padding:6px}
+  #guided button{font-size:13px;padding:6px}
+  body:has(#guided:not([hidden])) :is(#concept,#minimap,#plan-open,.tools){display:none}
+  body:has(#guided:not([hidden])) #guided button{padding-inline:7px}
+  body:has(#guided:not([hidden])) #guided{top:60px}
+  body:has(#guided:not([hidden])).searching #guided{display:none}
+}

@@ -65,3 +65,6 @@ body.community{background:#f7faf9;overflow:auto;color:#153934}
 #history article{border-top:0}
 #post+#poll:not([hidden])+#history{border-top:0;padding-top:0}
 .startIdea{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#walks{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+#walks[hidden]{display:none}
+#meeting{padding:18px;background:#e9f2ee;border-radius:10px;margin:18px 0}

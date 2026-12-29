@@ -258,3 +258,33 @@ test('street layouts round trip with discussion votes and keep only allowed prop
   assert.equal(other.future,true)
   assert.equal(other.score,1)
 })
+
+import {walkStops,meetingState,stopAt} from '../public/town-hall.js'
+test('five scheduled town hall stops cover the whole meeting without gaps',()=>{
+  const meeting={start:Date.now(),minutes:20}
+  assert.equal(walkStops.length,5)
+  assert.equal(meetingState(meeting,meeting.start-1),'Upcoming')
+  for(let i=0;i<5;i++)assert.equal(stopAt(meeting,meeting.start+i*240000),i)
+  assert.equal(stopAt(meeting,meeting.start+1199999),4)
+  assert.equal(meetingState(meeting,meeting.start+1200000),'Ended')
+  assert.equal(stopAt({...meeting,cancelled:true},meeting.start),-1)
+})
+test('hosting requires owner access, rejects overlaps and retains cancellations',async()=>{
+  const store=memory(),password='test-meeting-owner'
+  process.env.ADMIN_PASSWORD=password
+  try{
+    const invitation={type:'meeting',start:Date.now()+3600000,minutes:30,title:'A walk',text:'Street furniture'}
+    assert.equal((await community(store,invitation)).status,401)
+    const admin=action=>community(store,action,'a',password)
+    assert.equal((await admin({...invitation,start:Date.now()-100})).status,400)
+    assert.equal((await admin({...invitation,minutes:0})).status,400)
+    const [row]=await (await admin(invitation)).json()
+    assert.equal(row.name,'Ashford Together')
+    assert.equal((await admin(invitation)).status,400)
+    const cancel={type:'cancel',id:row.id}
+    assert.equal((await community(store,cancel)).status,401)
+    const [result]=await (await admin(cancel)).json()
+    assert.equal(result.meeting.cancelled,true)
+    assert.equal((await admin(invitation)).status,200)
+  }finally{delete process.env.ADMIN_PASSWORD}
+})

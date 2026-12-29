@@ -20,7 +20,8 @@
 <p>What would make you spend more time on Ashford High Street?</p></div>
 <div class="startIdea"><a href="/?design=1">Design in 3D ↗</a><button id="propose" class="primary">＋ Propose an idea</button></div>
 </div>
-<div id="updates" hidden><button id="showUpdates"></button></div>
+<div id="walks"><a href="/?tour=walk">Take the five-stop 3D walk ↗</a><span id="nextMeeting"></span></div>
+<div id="updates"  hidden><button id="showUpdates"></button></div>
 <div id="businessScope" hidden><strong></strong> · <a href="/community.html">All places</a></div>
 <form id="proposal"  hidden>
 <h2>What would you change?</h2>
@@ -37,13 +38,14 @@
 </form>
 <div class="filters">
 <input type="search" id="query" placeholder="Search by idea or place" aria-label="Search ideas">
-<select id="filter" aria-label="Filter ideas"><option>All ideas</option><option>From residents</option><option>Unanswered</option><option>Saved</option><option>Polls</option><option>Following</option><option>Unread updates</option><option>Progress updates</option><option>3D layouts</option></select>
+<select id="filter" aria-label="Filter ideas"><option>All ideas</option><option>From residents</option><option>Unanswered</option><option>Saved</option><option>Polls</option><option>Following</option><option>Unread updates</option><option>Progress updates</option><option>3D layouts</option><option>Town halls</option></select>
 <select id="sort" aria-label="Sort ideas"><option>Latest activity</option><option>Newest</option><option>Most votes</option><option>Most comments</option></select>
 </div>
 <div id="results"></div>
 </div>
 <div id="discussion" hidden><a href="/community.html">← All ideas</a>
 <article id="post"></article>
+<section id="meeting" hidden></section>
 <section id="poll" hidden></section>
 <section id="history" hidden></section>
 <div class="controls">

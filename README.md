@@ -157,3 +157,9 @@ In /admin.html, expand Progress on a mapped idea, choose the stage and publish a
 Choose Design in 3D from Community or tap open ground in the original High Street area of the mapped model. Community starts in Possible future. The ground shortcut keeps the current version. Tap the ground to move the selected object, use Add for another and select existing objects from the list. Choose Describe and post to publish the layout with an idea.
 
 The preview is scoped to the selected thread. Positions and angles are saved in metres and degrees, with eight objects at most within an 18 metre span. The server validates dimensions, object types and spacing. The browser checks mapped obstacles during placement. This is a visual study, not a site access assessment.
+
+## Virtual town halls
+
+Open /?tour=walk for a self-guided five-stop walk. Use /admin.html to publish an invitation with an agenda, date and duration. Enter the start in the device time zone and check the displayed Ashford time. Upcoming walks appear in Community. Share the meeting discussion link. Cancel from the admin page to retain the discussion while withdrawing the invitation.
+
+The timetable divides the duration equally between stops. During a live walk participants can catch up using Join group, which follows the timetable using their device clock. It does not track a host. Meeting chat uses public comments. The existing optional proximity voice service supports small groups, not a broadcast. Ending a tour closes navigation only. Use Leave in voice controls to end a call.

@@ -51,13 +51,13 @@ export async function handle(req,store){
   if(raw.length>6000)return fail('Please shorten your post.')
   let input
   try{input=JSON.parse(raw)}catch{return fail('Invalid JSON')}
-  if(!input || !['idea','reply','vote','remove','progress','ballot'].includes(input.type))return fail('Unknown action')
+  if(!input || !['idea','reply','vote','remove','progress','ballot','meeting','cancel'].includes(input.type))return fail('Unknown action')
   const {type,id,active}=input
-  if(!mapped&&['progress','ballot'].includes(type))return fail('Use the mapped community.')
+  if(!mapped&&['progress','ballot','meeting','cancel'].includes(type))return fail('Use the mapped community.')
   const shop=mapped&&type==='idea'&&directory.businesses.find(s=>s.id===input.shop)
   if(type==='idea'&&input.shop&&!shop)return fail('Choose a listed business.')
   const point=shop?[shop.point[0],1,shop.point[1]]:input.point
-  if(['remove','progress'].includes(type)&&!await owner(req))return fail('That password is not right.',401)
+  if(['remove','progress','meeting','cancel'].includes(type)&&!await owner(req))return fail('That password is not right.',401)
   const name=clean(input.name,36)||'Neighbour'
   const text=clean(input.text,1200)
   const title=clean(input.title,90)
@@ -66,7 +66,15 @@ export async function handle(req,store){
   for(let i=0;i<6;i++){
     const current=await store.getWithMetadata(key,{type:'json'})
     const rows=current?.data||[]
-    if(type==='idea'){
+    if(type==='meeting'){
+      const {start,minutes}=input
+      if(!title||!text||!Number.isSafeInteger(start)||start<=created||start>created+366*86400000||![20,30,45,60].includes(minutes))
+        return fail('Give the meeting a title, agenda, duration and future start within one year.')
+      if(rows.some(r=>r.meeting&&!r.meeting.cancelled&&start<r.meeting.start+r.meeting.minutes*60000&&r.meeting.start<start+minutes*60000))
+        return fail('Another walk is scheduled at that time.')
+      rows.unshift({...item,name:'Ashford Together',title,meeting:{start,minutes},place:'Bandstand',point:[-85.25,1,-17.96],
+        image:'/discussions/music.jpg',votes:[],replies:[]})
+    }else if(type==='idea'){
       if(!title||!text||!Array.isArray(point)||point.length!==3||
         !point.every((v,k)=>Number.isFinite(v)&&v>=min[k]&&v<=max[k])||
         (mapped&&Math.hypot(point[0]+85.25,point[2]+17.96)>1000.001))
@@ -102,7 +110,13 @@ export async function handle(req,store){
         if(input.reply)idea.replies=idea.replies.filter(r=>r.id!==input.reply)
         else if(idea.project)rows[rows.indexOf(idea)]={id,project:true,removed:true}
         else rows.splice(rows.indexOf(idea),1)
+      }else if(type==='cancel'){
+        if(!idea.meeting||idea.meeting.cancelled||created>=idea.meeting.start+idea.meeting.minutes*60000)
+          return fail('This meeting cannot be cancelled.')
+        idea.meeting.cancelled=true
+        idea.updates=[{stage:'Cancelled',text:'The organiser has cancelled this walk.',created}]
       }else if(type==='progress'){
+        if(idea.meeting)return fail('Meetings use their scheduled time.')
         if(!stages.includes(input.stage)||!text||text.length>500)return fail('Select a stage and add a public note of up to 500 characters.')
         idea.updates??=[]
         idea.updates.push({stage:input.stage,text,created})

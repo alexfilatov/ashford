@@ -1,3 +1,4 @@
+import {londonTime,meetingState} from './town-hall.js'
 import {stages,stage} from './participation.js'
 const $=s=>document.querySelector(s)
 const PHOTOS='/.netlify/functions/skins',IDEAS='/.netlify/functions/ideas'
@@ -68,6 +69,20 @@ async function show(){
   }
   list('Photos to check',waiting,'Nothing is waiting.')
   list('Photos on the map',live,'No approved photos yet.')
+  const schedule=node('details','',root)
+  node('summary','Schedule a virtual town hall',schedule)
+  const title=node('input','',node('label','Meeting title',schedule))
+  title.maxLength=90
+  const agenda=node('textarea','',node('label','Public invitation and agenda',schedule))
+  agenda.maxLength=1200
+  const start=node('input','',node('label','Start in your device’s time zone',schedule))
+  start.type='datetime-local'
+  const uk=node('p','',schedule)
+  start.onchange=()=>{uk.textContent=start.value?'Ashford time · '+londonTime(Date.parse(start.value)):''}
+  const length=node('select','',node('label','Duration ',schedule))
+  for(const m of [20,30,45,60])length.add(new Option(m+' minutes',m))
+  node('p','Five equal stops from the bandstand to Valerie’s. Publish only when a host is available.',schedule)
+  action(schedule,'Publish meeting',()=>ask(IDEAS+'?model=bng1',{type:'meeting',title:title.value,text:agenda.value,start:Date.parse(start.value),minutes:Number(length.value)}),'Confirm public invitation')
   const posts=[...ideas.map(i=>[i,'?model=bng1']),...early.map(i=>[i,''])]
   node('h1','Ideas ('+posts.length+')',root)
   if(!posts.length)node('p','No ideas yet.',root)
@@ -76,7 +91,12 @@ async function show(){
     node('strong',idea.title,item)
     node('p',idea.text,item)
     node('small',idea.project?'Ashford Together · Discussion starter':idea.name+' · '+when(idea.created),item)
-    if(model){
+    if(idea.meeting){
+      const state=meetingState(idea.meeting)
+      node('p',state+' · '+londonTime(idea.meeting.start),item)
+      node('a','Open meeting page',item).href='/discussion/'+idea.id
+      if(['Upcoming','Live'].includes(state))action(item,'Cancel meeting',()=>ask(IDEAS+model,{type:'cancel',id:idea.id}),'Confirm cancellation')
+    }else if(model){
       const update=node('details','',item)
       node('summary','Progress · '+stage(idea),update)
       for(const entry of idea.updates||[])node('p',when(entry.created)+' · '+entry.stage+' — '+entry.text,update)

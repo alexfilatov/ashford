@@ -1,3 +1,4 @@
+import {meetingState,londonTime,walkStops} from './town-hall.js'
 import {describe} from './layout.js'
 import {stage,activity,unread,following,markRead} from './participation.js'
 import {topics} from './topics.js'
@@ -38,11 +39,15 @@ function preview(parent,row){
 }
 function feed(){
   $('feedPage').hidden=false
+  $('walks').hidden=!!shopId
+  const upcoming=rows.filter(r=>r.meeting&&['Upcoming','Live'].includes(meetingState(r.meeting))).sort((a,b)=>a.meeting.start-b.meeting.start)[0]
+  $('nextMeeting').replaceChildren()
+  if(upcoming)add($('nextMeeting'),'a',meetingState(upcoming.meeting)+' town hall · '+londonTime(upcoming.meeting.start)).href=url(upcoming)
   const query=$('query').value.toLowerCase().trim()
   const updates=rows.filter(unread).length
   $('updates').hidden=!updates||!!shopId||$('filter').value==='Unread updates'
   $('showUpdates').textContent='See '+count(updates,'followed discussion')+' with updates →'
-  const choices=[()=>true,r=>!r.project,r=>!r.replies.length,saved,r=>r.poll,following,unread,r=>r.updates?.length,r=>r.layout]
+  const choices=[()=>true,r=>!r.project&&!r.meeting,r=>!r.replies.length,saved,r=>r.poll,following,unread,r=>r.updates?.length,r=>r.layout,r=>r.meeting]
   const rank=[activity,r=>r.created||0,r=>r.score,r=>r.replies.length][$('sort').selectedIndex]
   const list=rows.filter(r=>!shopId||r.shop===shopId).filter(choices[$('filter').selectedIndex]).filter(r=>
     [r.title,r.text,r.name,place(r),r.category].join(' ').toLowerCase().includes(query))
@@ -68,6 +73,7 @@ function feed(){
     add(link,'small',place(row)+(row.project?' · Ashford Together':' · '+row.name),'place')
     add(link,'h2',row.title)
     add(link,'p',row.text)
+    if(row.meeting)add(body,'strong',meetingState(row.meeting)+' town hall · '+londonTime(row.meeting.start),'pollCount')
     if(row.layout)add(body,'strong','3D layout · '+describe(row.layout),'pollCount')
     if(row.poll)add(body,'strong','Poll · '+count(row.poll.counts.reduce((sum,n)=>sum+n,0),'response'),'pollCount')
     if(row.updates?.length)add(body,'strong','Progress · '+stage(row),'pollCount')
@@ -135,7 +141,7 @@ function thread(){
     else add(post,'small',place(row),'place')
     add(post,'h1',row.title)
     add(post,'small',byline(row))
-    if(!row.project&&!row.updates?.length)add(post,'small','Progress · Proposed','initialStage')
+    if(!row.project&&!row.meeting&&!row.updates?.length)add(post,'small','Progress · Proposed','initialStage')
     if(row.image){
       const figure=add(post,'figure')
       preview(figure,row)
@@ -149,6 +155,22 @@ function thread(){
   $('follow').textContent=following(row)?'Following':'Follow'
   $('follow').setAttribute('aria-pressed',String(following(row)))
   if(row.updates?.length)post.querySelector('.initialStage')?.remove()
+  if(row.meeting){
+    const box=$('meeting'),m=row.meeting
+    box.hidden=false
+    box.replaceChildren()
+    add(box,'h2',meetingState(m)+' · Virtual town hall')
+    add(box,'p',londonTime(m.start)+' · '+m.minutes+' minutes')
+    const list=add(box,'ol')
+    for(const [i,stop] of walkStops.entries()){
+      const time=new Date(m.start+i*m.minutes*60000/walkStops.length)
+      add(list,'li',time.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'})+' · '+stop.place)
+    }
+    if(!m.cancelled)add(box,'p','Meet in the 3D model. Choose Join group to catch up at each stop. Comments are public. Voice is optional and connects up to four nearby walkers at a time.')
+    $('visit').hidden=!!m.cancelled
+    $('visit').textContent=meetingState(m)==='Live'?'Join walk ↗':meetingState(m)==='Ended'?'Revisit route ↗':'Preview route ↗'
+    $('visit').href='/?tour='+encodeURIComponent(row.id)
+  }
   renderPoll(row)
   historyFor(row)
   $('vote').textContent=(row.voted?'Voted':'Vote')+' · '+row.score
@@ -186,7 +208,7 @@ async function request(action){
       location.assign(url(data[0]))
       return true
     }
-    if(!rows.length||JSON.stringify(data)!==JSON.stringify(rows)){
+    if(!rows.length||JSON.stringify(data)!==JSON.stringify(rows)||current?.meeting||(!id&&rows.some(r=>r.meeting))){
       rows=data
       if(id)thread()
       else feed()
