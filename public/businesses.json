@@ -1,0 +1,2236 @@
+{
+ "checked": "2026-12-29",
+ "mapDate": "2026-12-29",
+ "businesses": [
+  {
+   "id": "n4175890430",
+   "name": "VapeStore",
+   "point": [
+    -168.1,
+    -55.8
+   ],
+   "mapped": "2026-03",
+   "address": "108–110 High Street",
+   "osm": "node/4175890430",
+   "fronts": [
+    [
+     -168.46,
+     -56.85,
+     -167.73,
+     -54.75
+    ],
+    [
+     -167.73,
+     -54.75,
+     -166.76,
+     -52.79
+    ],
+    [
+     -166.76,
+     -52.79,
+     -165.28,
+     -51.04
+    ]
+   ],
+   "kind": "Vape shop",
+   "about": "Vapes, e-liquid and vaping supplies."
+  },
+  {
+   "id": "n324006887",
+   "name": "Poppins",
+   "point": [
+    -159.2,
+    -48.2
+   ],
+   "mapped": "2026-04",
+   "address": "106 High Street",
+   "osm": "node/324006887",
+   "fronts": [
+    [
+     -162.71,
+     -49.53,
+     -155.72,
+     -46.82
+    ]
+   ],
+   "kind": "Café and restaurant",
+   "about": "All-day menu with table service: breakfasts, grills, fish, burgers and knickerbocker glories.",
+   "phone": "+44 1233 663362",
+   "website": "https://www.poppinsrestaurants.co.uk/ashford",
+   "hours": "Mo-Sa 08:30-17:00; Su 10:00-16:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n324006896",
+   "name": "AJE1",
+   "point": [
+    -151.5,
+    -45.4
+   ],
+   "mapped": "2026-03",
+   "osm": "node/324006896",
+   "fronts": [
+    [
+     -155.72,
+     -46.82,
+     -147.35,
+     -43.97
+    ]
+   ],
+   "kind": "Shop",
+   "about": "OpenStreetMap lists a shop here but does not say what it sells.",
+   "address": "104 High Street"
+  },
+  {
+   "id": "n324006906",
+   "name": "Mobile Street",
+   "point": [
+    -144.7,
+    -43.1
+   ],
+   "mapped": "2026-03",
+   "osm": "node/324006906",
+   "fronts": [
+    [
+     -147.35,
+     -43.97,
+     -142.06,
+     -42.3
+    ]
+   ],
+   "kind": "Phone repairs",
+   "about": "Mobile phone shop and repair specialist.",
+   "address": "102 High Street"
+  },
+  {
+   "id": "n323998702",
+   "name": "Metro Bank",
+   "point": [
+    -142.6,
+    -30.9
+   ],
+   "mapped": "2026-10",
+   "osm": "node/323998702",
+   "fronts": [
+    [
+     -140.81,
+     -30.08,
+     -144.41,
+     -31.81
+    ],
+    [
+     -144.41,
+     -31.81,
+     -148.54,
+     -33.81
+    ],
+    [
+     -139.44,
+     -29.08,
+     -140.81,
+     -30.08
+    ]
+   ],
+   "kind": "Bank",
+   "about": "Bank branch next to the County Square entrance.",
+   "social": {
+    "facebook": "https://www.facebook.com/MetroBankUK",
+    "instagram": "https://www.instagram.com/metro_bank"
+   },
+   "address": "95 High Street",
+   "phone": "+44 345 0808 500",
+   "website": "https://www.metrobankonline.co.uk/store-locator/stores/ashford/",
+   "chain": true
+  },
+  {
+   "id": "n324006921",
+   "name": "Snappy Snaps",
+   "point": [
+    -139.8,
+    -41.7
+   ],
+   "mapped": "2023-03",
+   "osm": "node/324006921",
+   "fronts": [
+    [
+     -142.06,
+     -42.3,
+     -137.47,
+     -41.08
+    ]
+   ],
+   "kind": "Photo printing",
+   "about": "Photo printing, personalised gifts and other photo services.",
+   "social": {
+    "facebook": "https://www.facebook.com/SnappySnapsUK",
+    "instagram": "https://www.instagram.com/snappysnaps_uk"
+   },
+   "address": "100 High Street",
+   "phone": "+44 1233 561467",
+   "website": "https://www.snappysnaps.co.uk/stores/ashford",
+   "chain": true,
+   "hours": "Mo-Sa 09:00-17:30; Su 10:00-16:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n12847088772",
+   "name": "O₂",
+   "point": [
+    -133.7,
+    -39.9
+   ],
+   "mapped": "2025-05",
+   "address": "98 High Street",
+   "phone": "+44 1233 662323",
+   "website": "https://stores.o2.co.uk/o2-store-ashford",
+   "osm": "node/12847088772",
+   "fronts": [
+    [
+     -137.47,
+     -41.08,
+     -129.84,
+     -38.67
+    ]
+   ],
+   "kind": "Mobile phone shop",
+   "about": "Phones, tablets and SIMs, with advice on choosing and setting up a new device.",
+   "social": {
+    "facebook": "https://www.facebook.com/197011280313758",
+    "instagram": "https://www.instagram.com/o2uk",
+    "x": "https://x.com/o2"
+   },
+   "hours": "Mo-Sa 09:00-17:30",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n3183087920",
+   "name": "Nationwide",
+   "point": [
+    -129.8,
+    -24.5
+   ],
+   "mapped": "2026-10",
+   "phone": "+44 345 266 0282",
+   "website": "https://www.nationwide.co.uk/branches/ashford/93-high-street",
+   "hours": "Mo-Tu 09:00-16:30; We 10:00-16:30; Th-Fr 09:00-16:30; Sa 09:30-13:00; Su closed",
+   "osm": "node/3183087920",
+   "fronts": [
+    [
+     -126.54,
+     -23.15,
+     -133.0,
+     -25.91
+    ]
+   ],
+   "kind": "Building society",
+   "about": "Building society branch for current accounts, savings and mortgages.",
+   "social": {
+    "facebook": "https://www.facebook.com/NationwideBuildingSociety",
+    "instagram": "https://www.instagram.com/nationwidebuildingsociety"
+   },
+   "address": "93 High Street",
+   "chain": true
+  },
+  {
+   "id": "n1205749785",
+   "name": "Greggs",
+   "point": [
+    -126.3,
+    -37.7
+   ],
+   "mapped": "2026-10",
+   "address": "94 High Street",
+   "website": "https://www.greggs.co.uk/shop-finder?shop-code=1866",
+   "osm": "node/1205749785",
+   "fronts": [
+    [
+     -129.84,
+     -38.67,
+     -122.81,
+     -36.72
+    ]
+   ],
+   "kind": "Bakery",
+   "about": "Sausage rolls, sandwiches, pastries and hot drinks to take away.",
+   "social": {
+    "facebook": "https://www.facebook.com/greggsofficial",
+    "instagram": "https://www.instagram.com/greggs_official"
+   },
+   "phone": "+44 1233 662085",
+   "chain": true
+  },
+  {
+   "id": "n323996839",
+   "name": "Starbucks",
+   "point": [
+    -121.0,
+    -20.8
+   ],
+   "mapped": "2026-10",
+   "address": "89–91 High Street",
+   "website": "https://www.starbucks.com/store-locator/store/1011069/ashford-high-street-89-91-high-street-ashford-eng-tn-24-8-sa-gb",
+   "osm": "node/323996839",
+   "fronts": [
+    [
+     -115.45,
+     -18.37,
+     -126.54,
+     -23.15
+    ]
+   ],
+   "kind": "Café",
+   "about": "Coffee, cold drinks, cakes and sandwiches.",
+   "social": {
+    "facebook": "https://www.facebook.com/starbucksuk",
+    "instagram": "https://www.instagram.com/starbucksuk"
+   },
+   "chain": true
+  },
+  {
+   "id": "n324010905",
+   "name": "Kamsons Pharmacy",
+   "point": [
+    -114.9,
+    -34.6
+   ],
+   "mapped": "2026-04",
+   "osm": "node/324010905",
+   "fronts": [
+    [
+     -117.07,
+     -35.22,
+     -112.82,
+     -34.02
+    ]
+   ],
+   "kind": "Pharmacy",
+   "about": "NHS and private prescriptions, with collection and delivery.",
+   "social": {
+    "facebook": "https://www.facebook.com/kamsonspharmacy",
+    "x": "https://x.com/kamsonspharmacy"
+   },
+   "address": "92 High Street",
+   "phone": "+44 1233 620593",
+   "website": "https://www.kamsons.co.uk/pharmacy/park-mall/",
+   "chain": true,
+   "hours": "Mo-Fr 09:00-17:30; Sa 09:00-13:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n13158050695",
+   "name": "Brit Vape",
+   "point": [
+    -113.5,
+    -17.5
+   ],
+   "mapped": "2025-09",
+   "osm": "node/13158050695",
+   "fronts": [
+    [
+     -111.75,
+     -16.78,
+     -115.3,
+     -18.31
+    ],
+    [
+     -107.61,
+     -14.8,
+     -111.75,
+     -16.78
+    ]
+   ],
+   "kind": "Vape shop",
+   "about": "Vapes, e-liquid and vaping supplies."
+  },
+  {
+   "id": "n10965912938",
+   "name": "CeX",
+   "point": [
+    -109.2,
+    -33.1
+   ],
+   "mapped": "2026-05",
+   "website": "https://uk.webuy.com/site/storeDetail/?branchId=141",
+   "osm": "node/10965912938",
+   "fronts": [
+    [
+     -112.82,
+     -34.02,
+     -105.52,
+     -32.26
+    ]
+   ],
+   "kind": "Second-hand electronics",
+   "about": "Buys and sells second-hand games, phones and electronics. Run locally as a franchise.",
+   "address": "88–90 High Street"
+  },
+  {
+   "id": "n323996837",
+   "name": "Holland & Barrett",
+   "point": [
+    -106.5,
+    -14.2
+   ],
+   "mapped": "2026-10",
+   "address": "87 High Street",
+   "osm": "node/323996837",
+   "fronts": [
+    [
+     -105.39,
+     -13.73,
+     -107.55,
+     -14.77
+    ],
+    [
+     -101.88,
+     -12.06,
+     -105.39,
+     -13.73
+    ]
+   ],
+   "kind": "Health food shop",
+   "about": "Vitamins, supplements, health foods and natural beauty products.",
+   "social": {
+    "facebook": "https://www.facebook.com/hollandandbarrett",
+    "instagram": "https://www.instagram.com/hollandandbarrett"
+   },
+   "website": "https://www.hollandandbarrett.com/stores/ashford-3017/",
+   "chain": true
+  },
+  {
+   "id": "n323996835",
+   "name": "Pickwick",
+   "point": [
+    -100.4,
+    -11.4
+   ],
+   "mapped": "2026-11",
+   "osm": "node/323996835",
+   "fronts": [
+    [
+     -99.02,
+     -10.68,
+     -101.82,
+     -12.03
+    ]
+   ],
+   "kind": "Jeweller and pawnbroker",
+   "about": "Jewellery sales and pawnbroking.",
+   "social": {
+    "facebook": "https://www.facebook.com/pickwickjewellers",
+    "instagram": "https://www.instagram.com/pickwickjewellers"
+   },
+   "address": "85 High Street",
+   "website": "https://www.mypickwick.co.uk/",
+   "chain": true
+  },
+  {
+   "id": "n324010907",
+   "name": "B&M",
+   "point": [
+    -97.7,
+    -30.6
+   ],
+   "mapped": "2026-10",
+   "address": "82–86 High Street",
+   "phone": "+44 330 838 9085",
+   "website": "https://www.bmstores.co.uk/stores/ashford-park-mall-85",
+   "hours": "Mo-Sa 08:00-18:00; Su 10:00-16:00",
+   "osm": "node/324010907",
+   "fronts": [
+    [
+     -105.52,
+     -32.26,
+     -89.87,
+     -28.88
+    ]
+   ],
+   "kind": "Discount shop",
+   "about": "Groceries, homeware, toys, toiletries and garden goods.",
+   "social": {
+    "facebook": "https://www.facebook.com/bmstores",
+    "instagram": "https://www.instagram.com/bm_stores"
+   },
+   "chain": true
+  },
+  {
+   "id": "n13330925492",
+   "name": "Kokoro",
+   "point": [
+    -95.8,
+    -9.2
+   ],
+   "mapped": "2026-01",
+   "osm": "node/13330925492",
+   "fronts": [
+    [
+     -92.65,
+     -7.64,
+     -99.02,
+     -10.68
+    ]
+   ],
+   "kind": "Sushi and hot food",
+   "about": "Handmade sushi and hot Japanese and Korean dishes.",
+   "social": {
+    "instagram": "https://www.instagram.com/kokorouk_official"
+   },
+   "address": "83 High Street",
+   "website": "https://www.kokorouk.com/",
+   "chain": true
+  },
+  {
+   "id": "n324010910",
+   "name": "Tesco Express",
+   "point": [
+    -86.3,
+    -28.4
+   ],
+   "mapped": "2025-07",
+   "address": "80 High Street",
+   "website": "https://www.tesco.com/store-locator/ashford/80-high-st",
+   "hours": "Mo-Su 06:00-23:00",
+   "osm": "node/324010910",
+   "fronts": [
+    [
+     -89.87,
+     -28.88,
+     -82.74,
+     -27.83
+    ]
+   ],
+   "kind": "Convenience store",
+   "about": "Small supermarket with a cash machine outside."
+  },
+  {
+   "id": "n323995005",
+   "name": "Lloyds Bank",
+   "point": [
+    -83.3,
+    4.4
+   ],
+   "mapped": "2026-10",
+   "website": "https://branches.lloydsbank.com/kent/81-high-street",
+   "hours": "Mo-Tu 09:30-15:30; We 10:00-15:30; Th-Fr 09:30-15:30; Sa 09:30-13:00",
+   "osm": "node/323995005",
+   "fronts": [
+    [
+     -81.16,
+     -0.08,
+     -85.48,
+     8.94
+    ],
+    [
+     -76.89,
+     -2.27,
+     -81.16,
+     -0.08
+    ],
+    [
+     -67.54,
+     2.39,
+     -76.89,
+     -2.27
+    ],
+    [
+     -61.91,
+     4.91,
+     -67.54,
+     2.39
+    ]
+   ],
+   "kind": "Bank",
+   "about": "Bank branch with counter service, a cash machine and a paying-in machine.",
+   "social": {
+    "facebook": "https://www.facebook.com/lloydsbank",
+    "instagram": "https://www.instagram.com/lloyds.bank"
+   },
+   "address": "81 High Street",
+   "chain": true,
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n324010912",
+   "name": "Ashford Fresh and Frozen Quality Fish",
+   "point": [
+    -79.2,
+    -27.3
+   ],
+   "mapped": "2026-06",
+   "address": "78 High Street",
+   "osm": "node/324010912",
+   "fronts": [
+    [
+     -82.74,
+     -27.83,
+     -75.62,
+     -26.78
+    ]
+   ],
+   "kind": "Fishmonger",
+   "about": "Fresh and frozen fish."
+  },
+  {
+   "id": "n324010914",
+   "name": "Caffè M",
+   "point": [
+    -72.1,
+    -26.3
+   ],
+   "mapped": "2026-07",
+   "osm": "node/324010914",
+   "fronts": [
+    [
+     -75.62,
+     -26.78,
+     -68.49,
+     -25.73
+    ]
+   ],
+   "kind": "Café",
+   "about": "Café on the High Street. The photograph may show an earlier name.",
+   "address": "74–76 High Street"
+  },
+  {
+   "id": "n324010916",
+   "name": "TGJones",
+   "point": [
+    -65.3,
+    -25.3
+   ],
+   "mapped": "2026-11",
+   "address": "70–72 High Street",
+   "website": "https://www.tgjonesonline.co.uk/stores/high-street-ashford",
+   "osm": "node/324010916",
+   "fronts": [
+    [
+     -68.49,
+     -25.73,
+     -62.13,
+     -24.82
+    ]
+   ],
+   "kind": "Newsagent and stationer",
+   "about": "Newspapers, books, cards and stationery. This shop was WHSmith, and the Post Office is inside."
+  },
+  {
+   "id": "n10607908347",
+   "name": "Miles & Barr",
+   "point": [
+    -63.1,
+    -6.4
+   ],
+   "mapped": "2023-02",
+   "osm": "node/10607908347",
+   "fronts": [
+    [
+     -66.47,
+     -7.1,
+     -59.76,
+     -5.68
+    ],
+    [
+     -57.15,
+     -14.8,
+     -62.76,
+     -15.87
+    ],
+    [
+     -65.38,
+     -14.59,
+     -67.19,
+     -14.65
+    ],
+    [
+     -64.86,
+     -15.41,
+     -65.38,
+     -14.59
+    ],
+    [
+     -67.19,
+     -14.65,
+     -68.59,
+     -13.84
+    ],
+    [
+     -68.59,
+     -13.84,
+     -69.35,
+     -12.34
+    ],
+    [
+     -69.35,
+     -12.34,
+     -69.49,
+     -10.42
+    ],
+    [
+     -69.49,
+     -10.42,
+     -68.74,
+     -9.19
+    ],
+    [
+     -68.74,
+     -9.19,
+     -67.53,
+     -8.37
+    ],
+    [
+     -67.53,
+     -8.37,
+     -66.48,
+     -7.93
+    ]
+   ],
+   "kind": "Estate agent",
+   "about": "Homes for sale and to let.",
+   "social": {
+    "facebook": "https://www.facebook.com/MilesandBarr",
+    "instagram": "https://www.instagram.com/milesandbarr"
+   },
+   "address": "1 Kings Parade",
+   "phone": "+44 1233 222000",
+   "website": "https://www.milesandbarr.co.uk/branch-finder/ashford-estate-agents/",
+   "chain": true,
+   "hours": "Mo-Fr 08:30-18:00; Sa 08:30-17:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n7229860282",
+   "name": "Post Office",
+   "point": [
+    -60.0,
+    -24.5
+   ],
+   "mapped": "2023-10",
+   "address": "70–72 High Street",
+   "website": "https://www.postoffice.co.uk/branch-finder/2049252/ashford",
+   "hours": "Mo-Sa 09:00-17:30",
+   "osm": "node/7229860282",
+   "fronts": [
+    [
+     -62.13,
+     -24.82,
+     -57.89,
+     -24.21
+    ]
+   ],
+   "kind": "Post office",
+   "about": "Counter inside TGJones for post, parcels and travel money.",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "connells",
+   "fronts": [
+    [
+     -56.28,
+     7.43,
+     -61.91,
+     4.91
+    ]
+   ],
+   "point": [
+    -59.1,
+    6.2
+   ],
+   "name": "Connells",
+   "kind": "Estate agent",
+   "about": "Homes for sale and to let.",
+   "address": "77 High Street",
+   "website": "https://www.connells.co.uk/estate-agents/ashford"
+  },
+  {
+   "id": "n10607908346",
+   "name": "iFix 4 You",
+   "point": [
+    -54.6,
+    -4.6
+   ],
+   "mapped": "2023-03",
+   "hours": "Mo-Sa 09:00-18:00; Su 10:00-16:00",
+   "osm": "node/10607908346",
+   "fronts": [
+    [
+     -57.15,
+     -5.13,
+     -52.02,
+     -4.04
+    ],
+    [
+     -49.19,
+     -13.29,
+     -53.71,
+     -14.15
+    ]
+   ],
+   "kind": "Phone repairs",
+   "about": "Repairs for phones and other devices.",
+   "address": "2 Kings Parade"
+  },
+  {
+   "id": "n324010918",
+   "name": "The George Hotel",
+   "point": [
+    -51.4,
+    -23.3
+   ],
+   "mapped": "2026-09",
+   "address": "68 High Street",
+   "osm": "node/324010918",
+   "fronts": [
+    [
+     -57.89,
+     -24.21,
+     -44.94,
+     -22.36
+    ]
+   ],
+   "kind": "Pub",
+   "about": "Old coaching inn, now a pub, in a Grade II listed building."
+  },
+  {
+   "id": "n10564484638",
+   "name": "Kings Barber",
+   "point": [
+    -49.9,
+    -3.6
+   ],
+   "mapped": "2023-11",
+   "phone": "+44 7474 557279",
+   "hours": "Mo-We 09:00-18:00; Th 09:00-19:00; Fr 09:00-18:00; Sa 08:30-18:00; Su 09:30-16:00",
+   "osm": "node/10564484638",
+   "fronts": [
+    [
+     -52.02,
+     -4.04,
+     -47.82,
+     -3.16
+    ],
+    [
+     -44.66,
+     -12.43,
+     -49.19,
+     -13.29
+    ]
+   ],
+   "kind": "Barber",
+   "about": "Barber shop on Kings Parade.",
+   "address": "2A Kings Parade"
+  },
+  {
+   "id": "n10607908345",
+   "name": "haart",
+   "point": [
+    -43.2,
+    -2.2
+   ],
+   "mapped": "2023-02",
+   "osm": "node/10607908345",
+   "fronts": [
+    [
+     -47.82,
+     -3.16,
+     -38.5,
+     -1.19
+    ],
+    [
+     -35.6,
+     -10.71,
+     -44.66,
+     -12.43
+    ]
+   ],
+   "kind": "Estate agent",
+   "about": "Homes for sale and to let.",
+   "social": {
+    "facebook": "https://www.facebook.com/haart.estate.agents",
+    "instagram": "https://www.instagram.com/haartestateagents",
+    "x": "https://x.com/haart_uk"
+   },
+   "address": "3–4 Kings Parade",
+   "phone": "+44 1233 556115",
+   "website": "https://www.haart.co.uk/branch-finder/ashford-kent-estate-agents/",
+   "chain": true,
+   "hours": "Mo-Fr 08:30-18:00; Sa 09:00-17:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n324010920",
+   "name": "Barclays",
+   "point": [
+    -42.0,
+    -21.9
+   ],
+   "mapped": "2026-10",
+   "hours": "Mo,Tu,Th,Fr 09:30-16:30; We 10:00-18:30; Sa 09:30-14:30",
+   "osm": "node/324010920",
+   "fronts": [
+    [
+     -44.94,
+     -22.36,
+     -38.99,
+     -21.36
+    ]
+   ],
+   "kind": "Bank",
+   "about": "Bank branch with a cash machine outside.",
+   "address": "66 High Street"
+  },
+  {
+   "id": "n324010922",
+   "name": "Iceland",
+   "point": [
+    -36.5,
+    -20.9
+   ],
+   "mapped": "2026-10",
+   "address": "64 High Street",
+   "website": "https://www.iceland.co.uk/store-finder/store?StoreID=296&StoreName=ASHFORD",
+   "osm": "node/324010922",
+   "fronts": [
+    [
+     -38.99,
+     -21.36,
+     -33.92,
+     -20.51
+    ]
+   ],
+   "kind": "Supermarket",
+   "about": "Frozen food and everyday groceries.",
+   "social": {
+    "facebook": "https://www.facebook.com/IcelandFoods",
+    "instagram": "https://www.instagram.com/icelandfoods"
+   },
+   "chain": true
+  },
+  {
+   "id": "n10607908344",
+   "name": "Skippers",
+   "point": [
+    -33.8,
+    -0.2
+   ],
+   "mapped": "2025-12",
+   "osm": "node/10607908344",
+   "fronts": [
+    [
+     -38.5,
+     -1.19,
+     -29.18,
+     0.78
+    ],
+    [
+     -26.56,
+     -8.99,
+     -35.6,
+     -10.71
+    ],
+    [
+     -26.65,
+     -1.99,
+     -25.57,
+     -6.9
+    ]
+   ],
+   "kind": "Estate agent",
+   "about": "Independent estate agent: homes for sale and to let.",
+   "social": {
+    "facebook": "https://www.facebook.com/SkippersEstateAgents",
+    "instagram": "https://www.instagram.com/skippersestateagents"
+   },
+   "address": "5 Kings Parade",
+   "phone": "+44 1233 632383",
+   "email": "ashford@skippers-ea.co.uk",
+   "website": "https://www.skippers-ea.co.uk/"
+  },
+  {
+   "id": "n324010925",
+   "name": "Ladbrokes",
+   "point": [
+    -31.3,
+    -20.0
+   ],
+   "mapped": "2026-10",
+   "hours": "Mo-Fr 08:00-22:00; Sa 08:30-21:30; Su 09:00-22:00",
+   "osm": "node/324010925",
+   "fronts": [
+    [
+     -33.92,
+     -20.51,
+     -28.65,
+     -19.52
+    ]
+   ],
+   "kind": "Betting shop",
+   "about": "Betting shop.",
+   "address": "62 High Street"
+  },
+  {
+   "id": "martins",
+   "fronts": [
+    [
+     -26.91,
+     15.95,
+     -33.06,
+     14.17
+    ]
+   ],
+   "point": [
+    -30.0,
+    15.1
+   ],
+   "name": "Martins Estates",
+   "kind": "Estate agent",
+   "about": "Independent estate agent and property manager.",
+   "social": {
+    "facebook": "https://www.facebook.com/martinsestatesashford"
+   },
+   "address": "69 High Street",
+   "phone": "+44 1233 610444",
+   "email": "sales@martinsestates.co.uk",
+   "website": "https://www.martinsestates.co.uk/"
+  },
+  {
+   "id": "n324010927",
+   "name": "Santander",
+   "point": [
+    -26.0,
+    -19.0
+   ],
+   "mapped": "2026-10",
+   "hours": "Mo-Fr 09:30-15:00; Sa 09:30-12:30",
+   "osm": "node/324010927",
+   "fronts": [
+    [
+     -28.65,
+     -19.52,
+     -23.39,
+     -18.52
+    ]
+   ],
+   "kind": "Bank",
+   "about": "Bank branch with a cash machine outside.",
+   "address": "60 High Street"
+  },
+  {
+   "id": "n324010930",
+   "name": "Vision Express",
+   "point": [
+    -19.6,
+    -17.8
+   ],
+   "mapped": "2026-09",
+   "address": "58 High Street",
+   "website": "https://www.visionexpress.com/opticians/ashford/ashford",
+   "hours": "Mo-Sa 09:00-17:30",
+   "osm": "node/324010930",
+   "fronts": [
+    [
+     -23.39,
+     -18.52,
+     -15.9,
+     -17.06
+    ]
+   ],
+   "kind": "Optician",
+   "about": "Eye tests, glasses and contact lenses.",
+   "social": {
+    "facebook": "https://www.facebook.com/visionexpress",
+    "instagram": "https://www.instagram.com/visionexpress"
+   },
+   "phone": "+44 1233 636030",
+   "chain": true,
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n323975521",
+   "name": "Mobile Cottage",
+   "point": [
+    -7.0,
+    -6.2
+   ],
+   "mapped": "2023-02",
+   "osm": "node/323975521",
+   "fronts": [
+    [
+     -1.34,
+     -5.07,
+     -12.7,
+     -7.43
+    ],
+    [
+     -13.62,
+     -3.88,
+     -14.21,
+     -2.18
+    ],
+    [
+     -12.7,
+     -7.43,
+     -13.62,
+     -3.88
+    ]
+   ],
+   "kind": "Phone repairs",
+   "about": "Repairs for phones and tablets.",
+   "address": "3 Middle Row"
+  },
+  {
+   "id": "n324011467",
+   "name": "Boots",
+   "point": [
+    -3.5,
+    -15.1
+   ],
+   "mapped": "2026-10",
+   "address": "56 High Street",
+   "website": "https://www.boots.com/stores/928-ashford-high-street-kent-tn24-8tb",
+   "hours": "Mo-Sa 08:30-17:30, Su 10:00-16:00",
+   "osm": "node/324011467",
+   "fronts": [
+    [
+     -6.03,
+     -15.46,
+     -0.99,
+     -14.64
+    ],
+    [
+     -15.9,
+     -17.06,
+     -6.03,
+     -15.46
+    ],
+    [
+     -0.99,
+     -14.64,
+     4.5,
+     -18.99
+    ]
+   ],
+   "kind": "Pharmacy",
+   "about": "Pharmacy, health and beauty.",
+   "social": {
+    "facebook": "https://www.facebook.com/BootsUK",
+    "instagram": "https://www.instagram.com/bootsuk"
+   },
+   "phone": "+44 1233 625528",
+   "chain": true
+  },
+  {
+   "id": "n13652795038",
+   "name": "MA Beauty",
+   "point": [
+    7.3,
+    16.8
+   ],
+   "mapped": "2026-03",
+   "osm": "node/13652795038",
+   "kind": "Beauty salon",
+   "about": "Beauty salon."
+  },
+  {
+   "id": "n10607926884",
+   "name": "Gould Harrison",
+   "point": [
+    7.7,
+    2.3
+   ],
+   "mapped": "2023-02",
+   "osm": "node/10607926884",
+   "fronts": [
+    [
+     8.63,
+     -2.14,
+     6.83,
+     6.79
+    ],
+    [
+     15.49,
+     -0.7,
+     8.63,
+     -2.14
+    ]
+   ],
+   "kind": "Estate agent",
+   "about": "Estate agent on Middle Row.",
+   "address": "1 Middle Row"
+  },
+  {
+   "id": "n11768587006",
+   "name": "EspressBros",
+   "point": [
+    8.0,
+    12.4
+   ],
+   "mapped": "2026-12",
+   "address": "10–12 Middle Row",
+   "hours": "Mo-Sa 07:00-14:00; Su 09:00-14:00",
+   "osm": "node/11768587006",
+   "kind": "Café",
+   "about": "Independent speciality coffee shop with cakes and pastries.",
+   "social": {
+    "facebook": "https://www.facebook.com/EspressBrosCoffee",
+    "instagram": "https://www.instagram.com/EspressBros.Coffee"
+   },
+   "email": "coffee@espressbros.co.uk"
+  },
+  {
+   "id": "n324024110",
+   "name": "Cargills Optometrists",
+   "point": [
+    12.2,
+    -90.8
+   ],
+   "mapped": "2023-05",
+   "hours": "Mo-Fr 09:00-13:00,13:45-17:00; Sa 09:00-13:00",
+   "osm": "node/324024110",
+   "fronts": [
+    [
+     12.04,
+     -87.14,
+     12.4,
+     -94.43
+    ]
+   ],
+   "kind": "Optician",
+   "about": "Independent optician, looking after eyes in Kent since 1926.",
+   "social": {
+    "facebook": "https://www.facebook.com/people/Cargills-Optometrists/100057281236654",
+    "instagram": "https://www.instagram.com/cargills.opticians"
+   },
+   "address": "7 North Street",
+   "phone": "+44 1233 620597",
+   "website": "https://www.cargillsopticians.co.uk/"
+  },
+  {
+   "id": "n10880708408",
+   "name": "Robson & Co",
+   "point": [
+    12.4,
+    -95.3
+   ],
+   "mapped": "2023-05",
+   "osm": "node/10880708408",
+   "fronts": [
+    [
+     12.4,
+     -94.45,
+     12.5,
+     -96.09
+    ]
+   ],
+   "kind": "Solicitor",
+   "about": "Legal office on North Street."
+  },
+  {
+   "id": "n251219292",
+   "name": "Buenos Aires Nights",
+   "point": [
+    12.8,
+    -100.1
+   ],
+   "mapped": "2026-07",
+   "address": "9 North Street",
+   "phone": "+441233365809",
+   "hours": "Mo-Sa 17:00-22:30",
+   "osm": "node/251219292",
+   "fronts": [
+    [
+     12.5,
+     -96.09,
+     13.0,
+     -104.09
+    ]
+   ],
+   "kind": "Argentinian steakhouse",
+   "about": "Argentinian restaurant open in the evenings."
+  },
+  {
+   "id": "w1489510709",
+   "name": "Yuma Hair & Beauty Salon",
+   "point": [
+    17.5,
+    25.5
+   ],
+   "mapped": "2026-03",
+   "osm": "way/1489510709",
+   "fronts": [
+    [
+     19.52,
+     25.68,
+     15.54,
+     25.25
+    ]
+   ],
+   "kind": "Hair and beauty salon",
+   "about": "Hair and beauty salon.",
+   "address": "53 High Street"
+  },
+  {
+   "id": "w1489510710",
+   "name": "The Tucked Away Take Away",
+   "point": [
+    22.6,
+    26.1
+   ],
+   "mapped": "2026-03",
+   "osm": "way/1489510710",
+   "fronts": [
+    [
+     25.63,
+     26.56,
+     19.52,
+     25.68
+    ]
+   ],
+   "kind": "Café and takeaway",
+   "about": "Fresh sandwiches and rolls, jacket potatoes, salad bowls, pasties and homemade cakes.",
+   "address": "51 High Street",
+   "phone": "+44 1233 622812",
+   "phoneFrom": "the shop sign"
+  },
+  {
+   "id": "n7052854663",
+   "name": "Delilah’s Nails",
+   "point": [
+    22.7,
+    5.5
+   ],
+   "mapped": "2026-03",
+   "osm": "node/7052854663",
+   "fronts": [
+    [
+     21.6,
+     9.97,
+     23.88,
+     1.07
+    ]
+   ],
+   "kind": "Nail salon",
+   "about": "Nail salon on Middle Row."
+  },
+  {
+   "id": "n251219291",
+   "name": "PizzaExpress",
+   "point": [
+    23.4,
+    -88.4
+   ],
+   "mapped": "2026-12",
+   "address": "14 North Street",
+   "website": "https://www.pizzaexpress.com/ashford",
+   "osm": "node/251219291",
+   "fronts": [
+    [
+     24.13,
+     -93.93,
+     22.65,
+     -82.87
+    ]
+   ],
+   "kind": "Pizza restaurant",
+   "about": "Pizza restaurant in a restored old building just off the High Street.",
+   "social": {
+    "facebook": "https://www.facebook.com/pizzaexpress",
+    "instagram": "https://www.instagram.com/pizzaexpress"
+   },
+   "phone": "+44 1233 637700",
+   "chain": true,
+   "hours": "Mo-Th 11:30-21:00; Fr-Sa 11:30-22:00; Su 11:30-21:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n323970950",
+   "name": "Wyldfire",
+   "point": [
+    23.5,
+    -59.7
+   ],
+   "mapped": "2026-11",
+   "osm": "node/323970950",
+   "kind": "Tattoo studio",
+   "about": "Tattoo studio on North Street."
+  },
+  {
+   "id": "n324012807",
+   "name": "Tops Pizza",
+   "point": [
+    28.0,
+    -7.5
+   ],
+   "mapped": "2026-09",
+   "address": "52 High Street",
+   "website": "https://topspizza.co.uk/ashford",
+   "hours": "Mo-Th 11:00-02:30; Fr-Sa 11:00-04:00; Su 11:00-02:30",
+   "osm": "node/324012807",
+   "fronts": [
+    [
+     24.18,
+     -8.15,
+     31.9,
+     -6.94
+    ]
+   ],
+   "kind": "Pizza takeaway",
+   "about": "Pizza to take away or have delivered.",
+   "phone": "+44 1233 754242",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n324015320",
+   "name": "Mann",
+   "point": [
+    31.7,
+    15.4
+   ],
+   "mapped": "2026-04",
+   "osm": "node/324015320",
+   "fronts": [
+    [
+     36.7,
+     16.14,
+     26.67,
+     14.69
+    ]
+   ],
+   "kind": "Estate agent",
+   "about": "Homes for sale and to let.",
+   "address": "45–49 High Street",
+   "website": "https://www.manncountrywide.co.uk/estate-agents/ashford"
+  },
+  {
+   "id": "n324012811",
+   "name": "Camis",
+   "point": [
+    32.6,
+    -6.8
+   ],
+   "mapped": "2023-05",
+   "address": "50 High Street",
+   "osm": "node/324012811",
+   "fronts": [
+    [
+     31.9,
+     -6.94,
+     33.4,
+     -6.75
+    ]
+   ],
+   "kind": "Hair salon",
+   "about": "Hair salon."
+  },
+  {
+   "id": "n6049419434",
+   "name": "Chocolate Box",
+   "point": [
+    34.6,
+    -6.6
+   ],
+   "mapped": "2026-07",
+   "address": "48 High Street",
+   "osm": "node/6049419434",
+   "fronts": [
+    [
+     33.4,
+     -6.75,
+     35.84,
+     -6.45
+    ],
+    [
+     35.84,
+     -6.45,
+     39.25,
+     -6.09
+    ]
+   ],
+   "kind": "Newsagent and sweet shop",
+   "about": "Newspapers, sweets, snacks and drinks."
+  },
+  {
+   "id": "n324015317",
+   "name": "HSBC UK",
+   "point": [
+    43.2,
+    17.1
+   ],
+   "mapped": "2025-09",
+   "website": "https://www.hsbc.co.uk/branch-list/ashford-kent-cash-withdrawals-and-note-deposits-through-self-service/",
+   "osm": "node/324015317",
+   "fronts": [
+    [
+     49.47,
+     17.99,
+     36.93,
+     16.17
+    ]
+   ],
+   "kind": "Bank",
+   "about": "Self-service branch for cash withdrawals and paying in notes. There is no counter.",
+   "social": {
+    "facebook": "https://www.facebook.com/hsbcuk"
+   },
+   "address": "39–41 High Street",
+   "chain": true
+  },
+  {
+   "id": "n1569970098",
+   "name": "McDonald’s",
+   "point": [
+    44.2,
+    -5.3
+   ],
+   "mapped": "2026-12",
+   "address": "46 High Street",
+   "phone": "+44 1233 647445",
+   "website": "https://www.mcdonalds.com/gb/en-gb/location/ashford/ashford-high-street/46-high-street/8260350.html",
+   "hours": "Mo-Su 06:00-21:00",
+   "osm": "node/1569970098",
+   "fronts": [
+    [
+     39.25,
+     -6.09,
+     49.25,
+     -4.54
+    ]
+   ],
+   "kind": "Fast food",
+   "about": "Burgers, breakfasts and coffee to eat in or take away."
+  },
+  {
+   "id": "n13652386796",
+   "name": "Sweeney’s",
+   "point": [
+    56.0,
+    -3.6
+   ],
+   "mapped": "2026-03",
+   "osm": "node/13652386796",
+   "fronts": [
+    [
+     53.75,
+     -3.85,
+     58.22,
+     -3.31
+    ]
+   ],
+   "kind": "Barber",
+   "about": "Barber shop.",
+   "address": "42 High Street"
+  },
+  {
+   "id": "n324012825",
+   "name": "Soundcraft Hi-Fi",
+   "point": [
+    61.4,
+    -2.9
+   ],
+   "mapped": "2023-05",
+   "osm": "node/324012825",
+   "fronts": [
+    [
+     58.22,
+     -3.31,
+     64.65,
+     -2.54
+    ]
+   ],
+   "kind": "Hi-fi shop",
+   "about": "Independent family business for music and home cinema, started over 60 years ago. Has demonstration rooms.",
+   "social": {
+    "facebook": "https://www.facebook.com/SoundcraftHiFi",
+    "instagram": "https://www.instagram.com/soundcrafthifi",
+    "x": "https://x.com/SoundcraftHifi"
+   },
+   "address": "40 High Street",
+   "phone": "+44 1233 624441",
+   "email": "info@soundcrafthifi.com",
+   "website": "https://soundcrafthifi.com/",
+   "hours": "Mo-Tu 09:00-17:30; We 09:00-17:00; Th-Fr 09:00-17:30; Sa 09:00-17:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n324012834",
+   "name": "Nepal Jewellers UK",
+   "point": [
+    67.3,
+    -2.2
+   ],
+   "mapped": "2026-03",
+   "osm": "node/324012834",
+   "fronts": [
+    [
+     64.65,
+     -2.54,
+     69.88,
+     -1.91
+    ]
+   ],
+   "kind": "Jeweller",
+   "about": "Jewellery shop.",
+   "address": "38 High Street"
+  },
+  {
+   "id": "n7052854665",
+   "name": "Hollywood Nails",
+   "point": [
+    70.3,
+    21.8
+   ],
+   "mapped": "2019-12",
+   "osm": "node/7052854665",
+   "fronts": [
+    [
+     73.55,
+     22.5,
+     67.09,
+     21.1
+    ]
+   ],
+   "kind": "Nail salon",
+   "about": "Manicures, nail extensions and nail art.",
+   "address": "31 High Street"
+  },
+  {
+   "id": "n13652390291",
+   "name": "Global Mart",
+   "point": [
+    72.3,
+    -1.6
+   ],
+   "mapped": "2026-07",
+   "address": "34 High Street",
+   "osm": "node/13652390291",
+   "fronts": [
+    [
+     69.88,
+     -1.91,
+     74.68,
+     -1.33
+    ]
+   ],
+   "kind": "Food shop",
+   "about": "Food, drink and groceries from Asia, with an off-licence."
+  },
+  {
+   "id": "n7052854666",
+   "name": "Bobinski Tattoo",
+   "point": [
+    76.8,
+    23.2
+   ],
+   "mapped": "2019-12",
+   "osm": "node/7052854666",
+   "fronts": [
+    [
+     79.99,
+     23.91,
+     73.55,
+     22.5
+    ]
+   ],
+   "kind": "Tattoo studio",
+   "about": "Custom tattoo studio with six resident artists and regular guests.",
+   "social": {
+    "facebook": "https://www.facebook.com/BobinskiTattoo",
+    "instagram": "https://www.instagram.com/bobinski_tattoo"
+   },
+   "address": "31A High Street",
+   "phone": "+44 1233 620570",
+   "website": "https://bobinskitattoo.com/"
+  },
+  {
+   "id": "n4022449302",
+   "name": "Cafe Express",
+   "point": [
+    83.0,
+    23.4
+   ],
+   "mapped": "2026-07",
+   "address": "29 High Street",
+   "phone": "+44 1233 625534",
+   "osm": "node/4022449302",
+   "fronts": [
+    [
+     85.82,
+     24.08,
+     80.22,
+     22.82
+    ]
+   ],
+   "kind": "Café",
+   "about": "Café with all-day breakfasts and tables outside."
+  },
+  {
+   "id": "n3566305126",
+   "name": "Cornerstone",
+   "point": [
+    90.5,
+    38.1
+   ],
+   "mapped": "2015-11",
+   "address": "25A High Street",
+   "osm": "node/3566305126",
+   "fronts": [
+    [
+     94.88,
+     38.95,
+     86.21,
+     37.34
+    ]
+   ],
+   "kind": "Bed and breakfast",
+   "about": "Bed and breakfast."
+  },
+  {
+   "id": "n13391446696",
+   "name": "Valerie’s Wine Bar",
+   "point": [
+    90.9,
+    25.5
+   ],
+   "mapped": "2026-04",
+   "osm": "node/13391446696",
+   "fronts": [
+    [
+     95.95,
+     27.0,
+     85.82,
+     24.08
+    ]
+   ],
+   "kind": "Wine bar",
+   "about": "Wines, cocktails and charcuterie, with live music.",
+   "social": {
+    "facebook": "https://www.facebook.com/valerieswinebar",
+    "instagram": "https://www.instagram.com/valerieswinebar"
+   },
+   "address": "25 High Street",
+   "phone": "+44 1233 650077",
+   "website": "https://www.valerieswinebar.co.uk/"
+  },
+  {
+   "id": "n324016990",
+   "name": "Sports Direct",
+   "point": [
+    94.7,
+    1.4
+   ],
+   "mapped": "2026-10",
+   "address": "24–28 High Street",
+   "hours": "Mo-Sa 09:00-18:00; Su 10:00-16:00",
+   "osm": "node/324016990",
+   "fronts": [
+    [
+     86.45,
+     0.09,
+     102.87,
+     2.75
+    ]
+   ],
+   "kind": "Sports shop",
+   "about": "Sportswear, trainers and equipment.",
+   "social": {
+    "facebook": "https://www.facebook.com/SportsDirect",
+    "instagram": "https://www.instagram.com/sportsdirectuk"
+   },
+   "chain": true
+  },
+  {
+   "id": "n7052854668",
+   "name": "The Fountain",
+   "point": [
+    97.5,
+    27.5
+   ],
+   "mapped": "2026-01",
+   "osm": "node/7052854668",
+   "fronts": [
+    [
+     99.09,
+     27.93,
+     95.95,
+     27.0
+    ]
+   ],
+   "kind": "Takeaway",
+   "about": "Hot food to take away.",
+   "address": "23 High Street"
+  },
+  {
+   "id": "n7052854669",
+   "name": "Kevin & Pink’s Nail Bar",
+   "point": [
+    101.8,
+    28.7
+   ],
+   "mapped": "2023-05",
+   "osm": "node/7052854669",
+   "fronts": [
+    [
+     104.43,
+     29.51,
+     99.09,
+     27.93
+    ]
+   ],
+   "kind": "Nail and beauty salon",
+   "about": "Nails, beauty and tanning.",
+   "address": "21 High Street"
+  },
+  {
+   "id": "n6077057382",
+   "name": "The Glass House",
+   "point": [
+    106.8,
+    3.4
+   ],
+   "mapped": "2026-07",
+   "address": "22 High Street",
+   "osm": "node/6077057382",
+   "fronts": [
+    [
+     102.87,
+     2.75,
+     110.71,
+     3.95
+    ]
+   ],
+   "kind": "Bar and live music",
+   "about": "Coffee by day, drinks and live music by night.",
+   "social": {
+    "facebook": "https://www.facebook.com/TheGlassHouseAshford",
+    "instagram": "https://www.instagram.com/glasshouse_ashford",
+    "x": "https://x.com/ghouse_ashford"
+   },
+   "phone": "+44 1233 665377"
+  },
+  {
+   "id": "n7052854673",
+   "name": "The Gorge",
+   "point": [
+    108.9,
+    30.2
+   ],
+   "mapped": "2026-07",
+   "address": "19 High Street",
+   "osm": "node/7052854673",
+   "fronts": [
+    [
+     113.45,
+     30.95,
+     104.43,
+     29.51
+    ]
+   ],
+   "kind": "Café",
+   "about": "Café and restaurant, eat in or take away.",
+   "phone": "+44 1233 634946",
+   "phoneFrom": "the shop sign"
+  },
+  {
+   "id": "n13391510082",
+   "name": "The Best Connection",
+   "point": [
+    116.3,
+    31.3
+   ],
+   "mapped": "2025-12",
+   "osm": "node/13391510082",
+   "fronts": [
+    [
+     119.07,
+     31.67,
+     113.45,
+     30.95
+    ]
+   ],
+   "kind": "Recruitment agency",
+   "about": "Temporary and permanent jobs with local employers.",
+   "social": {
+    "facebook": "https://www.facebook.com/tbcsekent"
+   },
+   "address": "17 High Street",
+   "phone": "+44 1233 646548",
+   "email": "ashford@thebestconnection.co.uk",
+   "website": "https://www.thebestconnection.co.uk/branches/ashford",
+   "hours": "Mo-Fr 08:00-17:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n324018690",
+   "name": "NatWest",
+   "point": [
+    118.5,
+    5.1
+   ],
+   "mapped": "2026-10",
+   "website": "https://locator.natwest.com/kent/ashford/20-high-street",
+   "osm": "node/324018690",
+   "fronts": [
+    [
+     113.32,
+     4.35,
+     123.71,
+     5.91
+    ],
+    [
+     123.71,
+     5.91,
+     130.18,
+     7.04
+    ]
+   ],
+   "kind": "Bank",
+   "about": "Bank branch with cash machines outside.",
+   "social": {
+    "facebook": "https://www.facebook.com/NatWest"
+   },
+   "address": "18–20 High Street",
+   "chain": true
+  },
+  {
+   "id": "n7052854672",
+   "name": "Charisma",
+   "point": [
+    121.5,
+    32.0
+   ],
+   "mapped": "2019-12",
+   "osm": "node/7052854672",
+   "fronts": [
+    [
+     123.86,
+     32.27,
+     119.07,
+     31.67
+    ]
+   ],
+   "kind": "Barber",
+   "about": "Haircuts and beard trims."
+  },
+  {
+   "id": "n7052854671",
+   "name": "Ashford Peri Peri",
+   "point": [
+    126.2,
+    32.6
+   ],
+   "mapped": "2026-07",
+   "address": "15 High Street",
+   "hours": "Mo-We 11:00-00:00; Th 11:00-02:30; Fr,Sa 11:00-04:00; Su 11:00-24:00",
+   "osm": "node/7052854671",
+   "fronts": [
+    [
+     128.51,
+     32.93,
+     123.86,
+     32.27
+    ]
+   ],
+   "kind": "Grilled chicken",
+   "about": "Grilled peri peri chicken and burgers, open late."
+  },
+  {
+   "id": "n13391457051",
+   "name": "Cake Box",
+   "point": [
+    131.9,
+    33.1
+   ],
+   "mapped": "2026-07",
+   "address": "13 High Street",
+   "website": "https://www.cakebox.com/storelocator/ashford/",
+   "hours": "Mo-Sa 10:30-18:30; Su 10:30-16:30",
+   "osm": "node/13391457051",
+   "fronts": [
+    [
+     135.28,
+     33.18,
+     128.51,
+     32.93
+    ]
+   ],
+   "kind": "Cake shop",
+   "about": "Fresh cream cakes made without eggs.",
+   "social": {
+    "facebook": "https://www.facebook.com/eggfreecakebox",
+    "instagram": "https://www.instagram.com/cakeboxuk"
+   },
+   "phone": "+44 1233 877530",
+   "email": "ashford@eggfreecake.co.uk",
+   "chain": true,
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n324018686",
+   "name": "Imperial China",
+   "point": [
+    133.2,
+    7.6
+   ],
+   "mapped": "2026-07",
+   "address": "16 High Street",
+   "osm": "node/324018686",
+   "fronts": [
+    [
+     130.18,
+     7.04,
+     136.29,
+     8.07
+    ]
+   ],
+   "kind": "Chinese restaurant",
+   "about": "Chinese restaurant open in the evenings."
+  },
+  {
+   "id": "n7052854670",
+   "name": "Momo Kingdom",
+   "point": [
+    138.0,
+    33.0
+   ],
+   "mapped": "2026-06",
+   "address": "11 High Street",
+   "hours": "Tu-Su 12:00-21:00",
+   "osm": "node/7052854670",
+   "fronts": [
+    [
+     140.65,
+     32.78,
+     135.28,
+     33.18
+    ],
+    [
+     142.87,
+     32.66,
+     140.65,
+     32.78
+    ]
+   ],
+   "kind": "Nepalese restaurant",
+   "about": "Momos and other Nepalese food."
+  },
+  {
+   "id": "n7052854674",
+   "name": "Cancer Research UK",
+   "point": [
+    139.8,
+    8.7
+   ],
+   "mapped": "2026-10",
+   "osm": "node/7052854674",
+   "fronts": [
+    [
+     136.29,
+     8.07,
+     143.24,
+     9.24
+    ]
+   ],
+   "kind": "Charity shop",
+   "about": "Second-hand clothes, books and homeware, raising money for cancer research.",
+   "social": {
+    "facebook": "https://www.facebook.com/cancerresearchuk",
+    "instagram": "https://www.instagram.com/cr_uk"
+   },
+   "address": "14 High Street",
+   "website": "https://www.cancerresearchuk.org/",
+   "chain": true
+  },
+  {
+   "id": "n3183087918",
+   "name": "Indian Diner",
+   "point": [
+    147.2,
+    9.9
+   ],
+   "mapped": "2026-07",
+   "address": "12 High Street",
+   "osm": "node/3183087918",
+   "fronts": [
+    [
+     143.24,
+     9.24,
+     151.25,
+     10.58
+    ]
+   ],
+   "kind": "Indian restaurant",
+   "about": "Indian restaurant and takeaway."
+  },
+  {
+   "id": "n13391438161",
+   "name": "Nail Forever",
+   "point": [
+    152.2,
+    32.1
+   ],
+   "mapped": "2025-12",
+   "osm": "node/13391438161",
+   "fronts": [
+    [
+     154.49,
+     31.84,
+     149.91,
+     32.29
+    ]
+   ],
+   "kind": "Nail salon",
+   "about": "Family-run salon for manicures, pedicures, gels and acrylics.",
+   "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=100057467364675",
+    "instagram": "https://www.instagram.com/nailforever_ashford"
+   },
+   "address": "5 High Street",
+   "phone": "+44 1233 641724"
+  },
+  {
+   "id": "n13391371284",
+   "name": "Variety Cash & Carry",
+   "point": [
+    156.9,
+    31.6
+   ],
+   "mapped": "2025-12",
+   "osm": "node/13391371284",
+   "fronts": [
+    [
+     159.26,
+     31.36,
+     154.49,
+     31.84
+    ]
+   ],
+   "kind": "Food shop",
+   "about": "World foods and groceries, with free delivery.",
+   "address": "3A High Street",
+   "phone": "+44 1233 641310",
+   "phoneFrom": "the shop sign"
+  },
+  {
+   "id": "n27237430",
+   "name": "The County Hotel",
+   "point": [
+    159.6,
+    13.6
+   ],
+   "mapped": "2026-10",
+   "address": "10 High Street",
+   "phone": "+44 1233 646891",
+   "website": "https://www.jdwetherspoon.com/pubs/all-pubs/england/kent/the-county-hotel-ashford",
+   "osm": "node/27237430",
+   "fronts": [
+    [
+     151.42,
+     11.81,
+     167.85,
+     15.48
+    ]
+   ],
+   "kind": "Pub",
+   "about": "Wetherspoon pub serving food and drink all day.",
+   "hours": "Mo-Th 08:00-24:00; Fr-Sa 08:00-01:00; Su 08:00-24:00",
+   "hoursFrom": "their website"
+  },
+  {
+   "id": "n5147989531",
+   "name": "Kaspa’s",
+   "point": [
+    163.9,
+    30.9
+   ],
+   "mapped": "2026-07",
+   "address": "1–3 High Street",
+   "phone": "+44 1233 625703",
+   "website": "https://kaspas.co.uk/location/ashford/",
+   "osm": "node/5147989531",
+   "fronts": [
+    [
+     168.62,
+     30.43,
+     159.26,
+     31.36
+    ],
+    [
+     177.98,
+     29.5,
+     168.62,
+     30.43
+    ],
+    [
+     179.01,
+     43.68,
+     177.98,
+     29.5
+    ]
+   ],
+   "kind": "Dessert parlour",
+   "about": "Waffles, sundaes, crêpes and milkshakes.",
+   "social": {
+    "facebook": "https://www.facebook.com/kaspasdesserts"
+   },
+   "chain": true
+  },
+  {
+   "id": "n10564522055",
+   "name": "The Ashford Club",
+   "point": [
+    169.1,
+    15.6
+   ],
+   "mapped": "2026-07",
+   "address": "2–8 High Street",
+   "phone": "+44 1233 647147",
+   "website": "http://www.theashfordclub.co.uk/",
+   "osm": "node/10564522055",
+   "fronts": [
+    [
+     167.85,
+     15.48,
+     170.29,
+     15.74
+    ]
+   ],
+   "kind": "Nightclub and bar",
+   "about": "Late bar with two fully licensed bars. No membership needed."
+  },
+  {
+   "id": "n324018684",
+   "name": "DEBRA",
+   "point": [
+    176.2,
+    16.4
+   ],
+   "mapped": "2019-12",
+   "osm": "node/324018684",
+   "fronts": [
+    [
+     170.29,
+     15.74,
+     182.18,
+     16.98
+    ],
+    [
+     182.18,
+     16.98,
+     184.28,
+     6.18
+    ]
+   ],
+   "kind": "Charity shop",
+   "about": "Second-hand furniture, electricals, clothes and books. Offers furniture collection.",
+   "social": {
+    "facebook": "https://www.facebook.com/DEBRAAshfordStore",
+    "instagram": "https://www.instagram.com/charitydebra"
+   },
+   "address": "2–6 High Street",
+   "phone": "+44 1233 630091",
+   "email": "ashford@debra.org.uk",
+   "website": "https://www.debra.org.uk/shop/ashford",
+   "hours": "Mo-Sa 09:00-17:00; Su 10:00-16:00",
+   "hoursFrom": "their website"
+  }
+ ]
+}

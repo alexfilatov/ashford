@@ -1,0 +1,42 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {week,spell,status,at,mapLink} from '../public/businesses.js'
+const {businesses}=JSON.parse(readFileSync('public/businesses.json'))
+
+test('opening hours are read as OpenStreetMap writes them',()=>{
+  const w=week('Mo,Tu 09:00-13:00,13:45-17:00; We-Fr 10:00-02:30, Sa 09:00-24:00; Su closed')
+  assert.deepEqual(w[1],[[540,780],[825,1020]])
+  assert.deepEqual(w[4],[[600,1590]])
+  assert.equal(spell(w[5]),'09:00 – midnight')
+  assert.equal(spell(w[6]),'Closed')
+  assert.equal(week('sunrise-sunset'),null)
+  assert.equal(week(undefined),null)
+})
+test('open and closed follow Ashford time, including after midnight and in summer',()=>{
+  const w=week('Mo-Fr 09:00-17:30; Sa 11:00-02:00')
+  const say=s=>status(w,new Date(s)).text
+  assert.equal(say('2026-12-29T10:00Z'),'Usually open now · closes 17:30')
+  assert.equal(say('2026-12-29T17:30Z'),'Usually closed now · opens tomorrow 09:00')
+  assert.equal(say('2026-12-29T08:00Z'),'Usually closed now · opens 09:00')
+  assert.equal(say('2027-01-03T01:00Z'),'Usually open now · closes 02:00')
+  assert.equal(say('2027-01-03T12:00Z'),'Usually closed now · opens tomorrow 09:00')
+  assert.equal(say('2026-07-01T16:45Z'),'Usually closed now · opens tomorrow 09:00')
+})
+test('every business has usable details and its own shopfront',()=>{
+  assert.ok(businesses.length>75)
+  assert.equal(new Set(businesses.map(b=>b.id)).size,businesses.length)
+  for(const b of businesses){
+    assert.ok(b.name&&b.kind&&b.about,b.id)
+    assert.ok(b.osm||b.website,b.name)
+    if(b.hours)assert.ok(week(b.hours),b.name+': '+b.hours)
+    if(b.phone)assert.match(b.phone.replace(/\s/g,''),/^\+44\d{9,10}$/,b.name)
+    for(const url of [b.website,...Object.values(b.social||{}),mapLink(b)])if(url)assert.match(new URL(url).protocol,/^https?:$/)
+    for(const [x1,z1,x2,z2] of b.fronts||[])assert.equal(at(businesses,(x1+x2)/2,(z1+z2)/2),b,b.name)
+  }
+})
+test('O₂ opens from its own shopfront',()=>{
+  const shop=at(businesses,-133.7,-39.9)
+  assert.equal(shop.osm,'node/12847088772')
+  assert.ok(shop.phone&&shop.website&&shop.hours&&shop.social.facebook)
+})

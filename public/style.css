@@ -228,3 +228,18 @@ header .actions{gap:8px}
 header .logo,#feed{white-space:nowrap}
 @media(max-width:430px){header:has(#feed) .logo svg{display:none}}
 @media(max-width:850px){header:has(#feed) .logo{min-height:44px}}
+.shop-now{font-weight:650;margin:0}
+.shop-now.open{color:var(--green)}
+a.cta{text-decoration:none}
+.shop-facts{display:grid;grid-template-columns:auto 1fr;gap:0 16px;margin:0}
+.shop-facts dt{color:#536663;padding:11px 0;max-width:110px}
+.shop-facts dd{margin:0;display:flex;flex-wrap:wrap;gap:0 16px}
+.shop-facts a{padding:11px 0;font-weight:650;color:#174f43}
+.shop-hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.shop-hours th{text-align:left;font-weight:400}
+.shop-hours td{text-align:right}
+.shop-hours :is(th,td){padding:5px 0;border-top:1px solid #d3ddd6}
+.shop-hours .today :is(th,td){font-weight:700}
+.shop-gap,.shop-source{color:#536663;font-size:13px}
+.shop-source a{color:inherit}
+.shop-near{flex-wrap:wrap}
