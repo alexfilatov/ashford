@@ -1448,7 +1448,7 @@
      33.19
     ]
    ],
-   "kind": "Bookmaker",
+   "kind": "Betting shop",
    "about": "Betting shop.",
    "address": "3 Bank Street",
    "chain": true
@@ -2286,7 +2286,7 @@
      -96.09
     ]
    ],
-   "kind": "Solicitor",
+   "kind": "Solicitors",
    "about": "Legal office on North Street."
   },
   {

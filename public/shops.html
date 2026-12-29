@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="How many businesses, and of what type, are on the High Street, Bank Street and North Street in Ashford.">
+<title>Businesses in the town centre | Ashford Together</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="reading">
+<header><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 27V14l8-7 8 7v13H2Zm8 0V16l10-11 10 11v11H10Z"/></svg><strong>Ashford <em>Together</em></strong></a>
+<nav id="site" popover aria-label="Main"><a href="/">High Street</a><a href="/idea.html">The idea</a><a href="/goals.html">Our goals</a><a href="/shops.html" aria-current="page">Businesses</a><a href="/who.html">Who we are</a></nav>
+<div class="actions"><button id="menu" popovertarget="site" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button></div></header>
+<main class="page">
+<h1>Businesses in the town centre</h1>
+<p id="lead">Counting the businesses…</p>
+<noscript><p>This page needs JavaScript to count the businesses.</p></noscript>
+<div id="stats" hidden>
+<h2>What kinds of business are here</h2>
+<p>Choose a street, then open a line to see the names.</p>
+<div class="streets" role="group" aria-label="Street"></div>
+<p class="sum" role="status"></p>
+<div class="bars" id="kinds"></div>
+<h2>The most common types</h2>
+<p id="common-note"></p>
+<div class="bars" id="common"></div>
+<h2>The three streets side by side</h2>
+<div class="compare"><table><thead><tr><th scope="col">Businesses</th><th scope="col">High</th><th scope="col">Bank</th><th scope="col">North</th><th scope="col">All</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<h2>How we count</h2>
+<p>These are the businesses marked with an ⓘ in the model, <span id="checked"></span>. The list comes mostly from OpenStreetMap, checked against businesses’ own websites, the food hygiene register and street photos. <a href="/sources.html#businesses">See the sources</a>.</p>
+<p>It isn’t a full survey. Empty shops, most upstairs offices and the shopping centres, County Square and Park Mall, are not counted. Some small shops may be missing or may have changed.</p>
+<p>Each business is counted once, under its main trade. Businesses on a corner count with the street they face, and Kings Parade and Middle Row count as High Street.</p>
+</div>
+<a class="cta" href="/">Walk the streets</a>
+</main>
+<script type="module">
+import {streets,street,sort,count} from '/business-types.js'
+const $=s=>document.querySelector(s)
+const add=(to,tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;to.append(n);return n}
+const bar=(to,share)=>{const b=add(to,'span','','track');b.setAttribute('aria-hidden','true');add(b,'i').style.width=share*100+'%'}
+const plural=n=>n+(n===1?' business':' businesses')
+try{
+  const response=await fetch('/businesses.json')
+  if(!response.ok)throw Error(response.status)
+  const {businesses,checked}=await response.json()
+  const on=name=>businesses.filter(b=>street(b)===name)
+  const draw=where=>{
+    const shops=where?on(where):businesses
+    for(const b of $('.streets').children)b.setAttribute('aria-pressed',b.dataset.street===where)
+    $('.sum').textContent=plural(shops.length)+(where?' on '+where:' on the three streets')
+    const kinds=count(shops,'group'),most=Math.max(...kinds.map(k=>k[1].length))
+    $('#kinds').replaceChildren()
+    for(const [group,list] of kinds){
+      const row=add($('#kinds'),'details'),head=add(row,'summary')
+      add(head,'span',group,'name')
+      bar(head,list.length/most)
+      add(head,'b',list.length)
+      const names=add(row,'dl')
+      for(const [type,some] of count(list,'type')){
+        add(names,'dt',type+' · '+some.length)
+        add(names,'dd',some.map(s=>s.name).sort((a,b)=>a.localeCompare(b)).join(', '))
+      }
+    }
+    const types=count(shops,'type').filter(t=>t[1].length>1).slice(0,8)
+    $('#common-note').textContent=(where?'On '+where:'On all three streets')+', types with at least two businesses.'
+    $('#common').replaceChildren()
+    for(const [type,list] of types){
+      const row=add($('#common'),'div','','row')
+      add(row,'span',type,'name')
+      bar(row,list.length/types[0][1].length)
+      add(row,'b',list.length)
+    }
+  }
+  for(const name of ['',...streets]){
+    const b=add($('.streets'),'button',name||'All three')
+    b.dataset.street=name
+    b.onclick=()=>draw(name)
+  }
+  draw('')
+  const line=(to,name,shops)=>{
+    const tr=add(to,'tr')
+    add(tr,'th',name).scope='row'
+    for(const s of streets)add(tr,'td',shops.filter(b=>street(b)===s).length)
+    add(tr,'td',shops.length)
+  }
+  for(const [group,shops] of count(businesses,'group'))line($('.compare tbody'),group,shops)
+  line($('.compare tfoot'),'All businesses',businesses)
+  const [first,second]=count(businesses,'group')
+  $('#lead').textContent='We know of '+businesses.length+' businesses on the High Street, Bank Street and North Street. The two largest groups are '+first[0].toLowerCase()+' ('+first[1].length+') and '+second[0].toLowerCase()+' ('+second[1].length+').'
+  $('#checked').textContent='as they were on '+new Date(checked).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+  $('#stats').hidden=false
+}catch(e){
+  console.error('Business statistics did not load',e)
+  $('#lead').textContent='The list of businesses did not load. Please check your connection and reload the page.'
+}
+</script>
+</body></html>

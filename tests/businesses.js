@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {places} from '../public/marks.js'
+import {sort,street,streets,count} from '../public/business-types.js'
 import {week,spell,status,at,mapLink} from '../public/businesses.js'
 const {businesses}=JSON.parse(readFileSync('public/businesses.json'))
 
@@ -49,6 +50,16 @@ test('Bank Street and North Street shops open from their own fronts',()=>{
   }
   // The restaurant's old address on the web now belongs to somebody else.
   assert.equal(businesses.find(b=>b.name==='Amici').website,undefined)
+})
+test('the statistics count every business once, on the right street',()=>{
+  for(const b of businesses)assert.ok(sort(b),'No group for '+b.kind+' ('+b.name+')')
+  for(const by of ['group','type'])assert.equal(count(businesses,by).flatMap(g=>g[1]).length,businesses.length)
+  assert.equal(count(businesses,'group').at(-1)[0],'Everything else')
+  assert.equal(streets.flatMap(s=>businesses.filter(b=>street(b)===s)).length,businesses.length)
+  const where=name=>street(businesses.find(b=>b.name===name))
+  for(const n of ['Nail Lounge','Chloe Nails','Wimpy','Spice of India','H & N Nails'])assert.equal(where(n),'Bank Street',n)
+  for(const n of ['Goddess','Robson & Co','Wyldfire','The Consulting Gamer'])assert.equal(where(n),'North Street',n)
+  for(const n of ['Lloyds Bank','Kokoro','Brit Vape','MA Beauty','Charisma','haart'])assert.equal(where(n),'High Street',n)
 })
 test('each shopfront side has one mark, held over the pavement',()=>{
   const [[x,z,nx,nz],...rest]=places(businesses.find(b=>b.name==='O₂'))
