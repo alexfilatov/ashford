@@ -62,7 +62,9 @@ export const photos={
   'Photostreet-21-849785172-0':[4,9,0.516],
   'Photostreet-44-546433834-0':[16,0,0],
   'Photomiddlerow1':[4,11,0.32],
-  'Photostreet-11-r13378414-19':[5,0,0.508],
+  // Panorama 11. Nationwide ends at 60% of the wall. Keep the steel and
+  // glass atrium to its right uninterrupted from doors to roof.
+  'Photostreet-11-r13378414-19':[17,0,0],
   'Photostreet-13-849785170-2':[5,1,.619],
   'Photohighst53':[5,2,0.4],
   'Photohighst51':[5,3,0.41],

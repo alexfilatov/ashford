@@ -17,7 +17,6 @@ export const upperFloors={
   'Photostreet-04-r13378414-15':[0,10],
   'Photostreet-06-r13378414-17':[0,11],
   'Photostreet-09-r13378414-17':[0,11],
-  'Photostreet-11-r13378414-19':[1,0],
   'Photostreet-18-849785171-1':[1,1],
   'Photostreet-15-849785171-1':[1,2],
   'Photostreet-14-849785171-1':[1,3],
