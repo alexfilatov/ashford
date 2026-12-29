@@ -72,3 +72,25 @@ Next task is the opposite side at 96–102. Keep the existing future proposals u
 [83–87 before](review/83-before.jpg) · [Today](review/83-today.jpg) · [Roof view](review/83-roofs.jpg) · [Mobile](review/83-mobile.jpg) · [Existing future proposal](review/83-future-existing.jpg) · [100–102 roof view](review/100-roofs.jpg)
 
 Review images include the May 2026 textures from Tilman2007, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See the [evidence register](sources.csv) for the original photos and the in-model credits for other data.
+
+### 2026-12-29 · 21–27 and 31–31A High Street
+
+- [x] Checked seven photographs taken on 23 May 2026. Used five for the model and two wider views to check the roofline and entrances. See [sources and capture dates](sources.csv), entries V21a through V31Ab.
+- [x] Reconstructed the projecting windows, eaves, tiled slopes and chimney stacks over Kevin & Pink’s and The Fountain. Aligned Valerie’s pediment and crest with the photographic elevation in both versions. Kept the Cornerstone passage at 25A separate from the bar and the door at 27.
+- [x] Replaced the equal split at 31–31A with the observed sign division, about 34% Bobinski Tattoo and 66% Hollywood Nails. Added the projecting bays and three dormers to Today.
+- [x] Checked six business markers by clicking them in desktop Chrome. Inspected mobile, oblique and roof views and switched between Today and Possible future. All 48 tests and the local build passed.
+- [ ] Confirm the tenant of 27. The photographed letting sign does not establish current vacancy. Measure the roof and bay depths, check the boundary at 31A and survey the passage at 25A, which is still a photo surface without a walkable courtyard.
+- [ ] Revisit 31–31A in the future pass. The existing proposal still uses the old division. Carry the observed building proportions through before redesigning the shops.
+
+**Running total** · 14 of 98 review records have Today updates using 11 photographs. This includes the separate passage at 25A. The register includes unmatched walls and boundary checks. All 14 still need final review. 23 photo leads remain unreviewed.
+
+**Resume** · Check 46–52 against the May images and recent business pages, particularly any details behind the street lamp or flags. Seek unobstructed views of 29 and 89–91. Continue the Today survey before changing the future shopfronts.
+
+| View | 21–27 | 31–31A |
+| --- | --- | --- |
+| Original | [Before](review/21-before.jpg) | [Before](review/31-before.jpg) |
+| Today | [Front](review/21-today.jpg) · [Angle](review/21-angle.jpg) · [Roof](review/21-roofs.jpg) | [Front](review/31-today.jpg) · [Angle](review/31-angle.jpg) · [Roof](review/31-roofs.jpg) |
+| Mobile | [21–27](review/21-mobile.jpg) | [31–31A](review/31-mobile.jpg) |
+| Existing future proposal | [21–27](review/21-future-existing.jpg) | [31–31A](review/31-future-existing.jpg) |
+
+Model views include textures adapted from Tilman2007’s May 2026 photographs, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original photographs and other map credits](../../public/sources.html).

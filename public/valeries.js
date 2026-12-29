@@ -1,8 +1,8 @@
 import * as T from 'three'
 
-// The supplied Street View looks up at the front only. Retain the surveyed
+// The May 2026 photo shows the street elevation. Retain the surveyed
 // roof behind the parapet. Dimensions are estimates from the two sash bays.
-export function valeriesRoof(town,render){
+export function valeriesRoof(town,photo){
   const wall=town.getObjectByName('Photostreet-43-444769365-3')
   if(!wall)return
   const {position:p,uv}=wall.geometry.attributes
@@ -67,11 +67,8 @@ export function valeriesRoof(town,render){
   // perspective of the surrounding street. The white horse stays on axis.
   const face=new T.BufferGeometry()
   face.setAttribute('position',new T.Float32BufferAttribute([-half,0,0,half,0,0,0,rise,0],3))
-  face.setAttribute('uv',new T.Float32BufferAttribute([164,220,687,166,427,82].map(
-    (v,i)=>i%2?1-v/1167:v/1114),2))
+  face.setAttribute('uv',new T.Float32BufferAttribute([85,192,351,152,218,97].map(
+    (v,i)=>i%2?1-v/750:v/500),2))
   face.computeVertexNormals()
-  const map=new T.TextureLoader().load('/valeries-pediment.png',render)
-  map.colorSpace=T.SRGBColorSpace
-  map.anisotropy=8
-  add(face,new T.MeshStandardMaterial({map}),centre,.34,.063)
+  add(face,photo,centre,.34,.063)
 }

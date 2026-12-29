@@ -2807,11 +2807,18 @@
      22.5,
      67.09,
      21.1
+    ],
+    [
+     75.61,
+     22.95,
+     73.55,
+     22.5
     ]
    ],
    "kind": "Nail salon",
    "about": "Manicures, nail extensions and nail art.",
-   "address": "31 High Street"
+   "address": "31 High Street",
+   "markerDepth": 0.38
   },
   {
    "id": "n13652390291",
@@ -2838,8 +2845,8 @@
    "id": "n7052854666",
    "name": "Bobinski Tattoo",
    "point": [
-    76.8,
-    23.2
+    77.8,
+    23.4
    ],
    "mapped": "2019-12",
    "osm": "node/7052854666",
@@ -2847,8 +2854,8 @@
     [
      79.99,
      23.91,
-     73.55,
-     22.5
+     75.61,
+     22.95
     ]
    ],
    "kind": "Tattoo studio",
@@ -2859,7 +2866,8 @@
    },
    "address": "31A High Street",
    "phone": "+44 1233 620570",
-   "website": "https://bobinskitattoo.com/"
+   "website": "https://bobinskitattoo.com/",
+   "markerDepth": 0.38
   },
   {
    "id": "n4022449302",
@@ -2887,29 +2895,29 @@
    "id": "n3566305126",
    "name": "Cornerstone",
    "point": [
-    90.5,
-    38.1
+    90.2,
+    25.4
    ],
    "mapped": "2015-11",
    "address": "25A High Street",
    "osm": "node/3566305126",
    "fronts": [
     [
-     94.88,
-     38.95,
-     86.21,
-     37.34
+     90.73,
+     25.5,
+     89.69,
+     25.2
     ]
    ],
    "kind": "Bed and breakfast",
-   "about": "Bed and breakfast."
+   "about": "Guest accommodation reached through the courtyard arch at 25A."
   },
   {
    "id": "n13391446696",
    "name": "Valerie’s Wine Bar",
    "point": [
-    90.9,
-    25.5
+    93.6,
+    26.3
    ],
    "mapped": "2026-04",
    "osm": "node/13391446696",
@@ -2917,8 +2925,8 @@
     [
      95.95,
      27.0,
-     85.82,
-     24.08
+     91.19,
+     25.63
     ]
    ],
    "kind": "Wine bar",
@@ -2962,29 +2970,31 @@
    "id": "n7052854668",
    "name": "The Fountain",
    "point": [
-    97.5,
-    27.5
+    98.0,
+    27.6
    ],
    "mapped": "2026-01",
    "osm": "node/7052854668",
    "fronts": [
     [
-     99.09,
-     27.93,
+     100.02,
+     28.2,
      95.95,
      27.0
     ]
    ],
    "kind": "Takeaway",
-   "about": "Hot food to take away.",
-   "address": "23 High Street"
+   "about": "Kebabs, wraps and other hot food to take away.",
+   "address": "23 High Street",
+   "markerDepth": 0.46,
+   "website": "https://fountain-kebab.co.uk/"
   },
   {
    "id": "n7052854669",
    "name": "Kevin & Pink’s Nail Bar",
    "point": [
-    101.8,
-    28.7
+    102.2,
+    28.9
    ],
    "mapped": "2023-05",
    "osm": "node/7052854669",
@@ -2992,13 +3002,14 @@
     [
      104.43,
      29.51,
-     99.09,
-     27.93
+     100.02,
+     28.2
     ]
    ],
    "kind": "Nail and beauty salon",
    "about": "Nails, beauty and tanning.",
-   "address": "21 High Street"
+   "address": "21 High Street",
+   "markerDepth": 0.46
   },
   {
    "id": "n6077057382",

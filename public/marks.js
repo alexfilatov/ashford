@@ -72,7 +72,8 @@ export function shopMarks(scene,shops,floor,free,town){
         const size=Math.min(3,Math.max(.7,far*pixel*32))
         mark.visible=size/far/pixel>12
         mark.scale.setScalar(size)
-        mark.position.set(x+nx*(size/2+.1),y,z+nz*(size/2+.1))
+        const offset=size/2+.1+(mark.userData.shop.markerDepth||0)
+        mark.position.set(x+nx*offset,y,z+nz*offset)
       }
     },
     // The business whose mark is under a pointer and not behind a building. At least 44 pixels to aim at.

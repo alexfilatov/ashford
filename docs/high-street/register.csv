@@ -53,15 +53,15 @@ n1569970098,High Street,46 High Street,McDonald’s,38-399511377-0,todo,todo,tod
 n13652386796,High Street,42 High Street,Sweeney’s,39-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n324012825,High Street,40 High Street,Soundcraft Hi-Fi,39-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n324012834,High Street,38 High Street,Nepal Jewellers UK,40-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n7052854665,High Street,31 High Street,Hollywood Nails,41-1496414462-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n7052854665,High Street,31 High Street,Hollywood Nails,41-1496414462-1|42-1496414462-1,done,done,done,done,active,done,active,todo,todo,"31 High Street, Ashford, Kent",Hollywood Nails,V31a|V31b,2026-12-29,Measure dormer setbacks and check shop division
 n13652390291,High Street,34 High Street,Global Mart,40-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n7052854666,High Street,31A High Street,Bobinski Tattoo,42-1496414462-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n7052854666,High Street,31A High Street,Bobinski Tattoo,42-1496414462-1,done,done,done,done,active,done,active,todo,todo,"31A High Street, Ashford, Kent",Bobinski Tattoo,V31Aa|V31Ab,2026-12-29,Measure dormer setbacks and check shop division
 n4022449302,High Street,29 High Street,Cafe Express,42-444769364-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n3566305126,High Street,25A High Street,Cornerstone,42-444769363-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n13391446696,High Street,25 High Street,Valerie’s Wine Bar,43-444769365-3,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n3566305126,High Street,25A High Street,Cornerstone,43-444769365-3,done,done,done,done,active,done,active,todo,todo,"25A High Street, Ashford, Kent",Cornerstone,V25a|V25Ab|V25wide1|V25wide2,2026-12-29,Survey passage depth and access
+n13391446696,High Street,25 High Street,Valerie’s Wine Bar,43-444769365-3,done,done,done,done,active,done,active,todo,todo,"25 High Street, Ashford, Kent",Valerie’s Wine Bar,V25a|V25b|V25wide1|V25wide2,2026-12-29,Survey passage depth and access
 n324016990,High Street,24–28 High Street,Sports Direct,42-546433832-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n7052854668,High Street,23 High Street,The Fountain,44-444769366-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n7052854669,High Street,21 High Street,Kevin & Pink’s Nail Bar,44-444769366-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n7052854668,High Street,23 High Street,The Fountain,44-444769366-1,done,done,done,done,active,done,active,todo,todo,"23 High Street, Ashford, Kent",The Fountain,V23a|V23b|V25wide1|V25wide2,2026-12-29,Check bay dimensions and roof angle
+n7052854669,High Street,21 High Street,Kevin & Pink’s Nail Bar,44-444769366-1,done,done,done,done,active,done,active,todo,todo,"21 High Street, Ashford, Kent",Kevin & Pink’s Nail Bar,V21a|V21b|V25wide1|V25wide2,2026-12-29,Check bay dimensions and roof angle
 n6077057382,High Street,22 High Street,The Glass House,44-546433834-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n7052854673,High Street,19 High Street,The Gorge,45-1342069048-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n13391510082,High Street,17 High Street,The Best Connection,46-1342069047-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
@@ -95,3 +95,5 @@ wall-39-356000205-3,Unmatched wall,,,39-356000205-3,todo,todo,todo,todo,todo,tod
 wall-40-356000205-3,Unmatched wall,,,40-356000205-3,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
 wall-42-546433833-0,Unmatched wall,,,42-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
 wall-53-354283637-0,Unmatched wall,,,53-354283637-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
+wall-42-444769363-1,Unmatched wall,,,42-444769363-1,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
+unit-27,High Street,27 High Street,,43-444769365-3,done,blocked,done,done,active,done,active,todo,todo,"27 High Street, Ashford, Kent",Unknown,V27a|V27b|V25wide1|V25wide2,2026-12-29,Confirm current tenant and rear roof

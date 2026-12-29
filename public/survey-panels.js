@@ -28,6 +28,8 @@ export function surveyPanels(folder,size,render){
       const at=l+(r-l)*u
       position.setXYZ(i,at,(base+v*(top-base))+(parent.userData.grade||0)*at,depth)
     }
-    parent.add(new T.Mesh(g,material(id)))
+    const mesh=new T.Mesh(g,material(id))
+    parent.add(mesh)
+    return mesh
   }
 }

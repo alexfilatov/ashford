@@ -76,3 +76,11 @@ test('83–91 High Street follows the displayed joins and Kokoro turns onto Bank
   }
   assert.equal(find(-118,-19.5),'Starbucks')
 })
+
+test('lower High Street uses doorway boundaries, including the independent passage at 25A',()=>{
+  for(const [x,z,name] of [
+    [103,29.1,'Kevin & Pink’s Nail Bar'],[97.8,27.5,'The Fountain'],
+    [93,26.1,'Valerie’s Wine Bar'],[90.2,25.37,'Cornerstone'],
+    [87.6,24.6,undefined],[76.5,23.1,'Bobinski Tattoo'],[74,22.6,'Hollywood Nails']
+  ])assert.equal(at(businesses,x,z)?.name,name)
+})

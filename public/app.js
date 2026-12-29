@@ -1,6 +1,6 @@
 import {northFronts} from './row98.js'
 import {surveyedRow} from './row83.js'
-import {valeriesRoof} from './valeries.js'
+import {lowerStreet} from './row21.js'
 import {layoutEditor} from './layout-editor.js'
 import {layoutModels} from './layout-models.js'
 import {furniture,describe} from './layout.js'
@@ -623,8 +623,7 @@ load().then(model=>{
   })
   if(!legacy){
     oilAll(town)
-    valeriesRoof(town,render)
-    currentFronts.push(...[surveyedRow(town,render),northFronts(town,render)].filter(Boolean))
+    currentFronts.push(...[surveyedRow(town,render),northFronts(town,render),lowerStreet(town,render)].filter(Boolean))
     for(const row of currentFronts)row.visible=!future
   }
   scene.add(town)

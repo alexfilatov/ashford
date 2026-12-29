@@ -374,3 +374,30 @@ test('98–104 High Street shares two images across four shopfronts and five dor
     assert.ok(geometry.boundingBox.max.z>.2)
   }
 })
+
+import {lowerStreet,bays21,bays25} from '../public/row21.js'
+test('lower High Street shares photos across bays and keeps the crest in both versions',t=>{
+  const town=new T.Group(),urls=[]
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    urls.push(url)
+    return new T.Texture()
+  })
+  for(const name of [bays21,bays25,'Photostreet-42-1496414462-1','Photostreet-41-1496414462-1','Roofs']){
+    const wall=new T.Mesh(new T.PlaneGeometry(10,8))
+    wall.name=name
+    town.add(wall)
+  }
+  const today=lowerStreet(town,()=>{})
+  assert.equal(today.children.length,3)
+  assert.equal(urls.length,5)
+  for(const url of urls)assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+  today.traverse(o=>{
+    if(!o.geometry)return
+    assert.ok(o.geometry.attributes.position.array.every(Number.isFinite))
+  })
+  today.visible=false
+  const crest=town.getObjectByName('ValeriesPediment')
+  assert.equal(crest.parent,town)
+  assert.equal(crest.visible,true)
+  assert.equal(crest.children.at(-1).material,today.getObjectByName('Survey-'+bays25).children[0].material)
+})
