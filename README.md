@@ -83,7 +83,7 @@ python3 survey/satellite.py
 python3 survey/district.py
 ```
 
-Run `python3 survey/businesses.py` to refresh `public/businesses.json`, the details shown when a visitor taps the ⓘ above a shop in Today. It reads OpenStreetMap and then applies `survey/business-details.json`, which lists every business shown, its shopfronts, a short description and anything taken from its own website. A shopfront is a photographed wall with its left and right edges as fractions seen from the street. A `null` removes an outdated value from the map. New shops on OpenStreetMap have to be added to that file, and `checked` updated, by hand.
+Run `python3 survey/businesses.py` to refresh `public/businesses.json`, the details shown when a visitor taps the ⓘ above a shop in Today. It reads OpenStreetMap and then applies `survey/business-details.json`, which lists every business shown, its shopfronts, a short description and anything taken from its own website. Shops on Bank Street and North Street use `side-` walls, numbered as in `public/side-streets/walls.json`. A shop that is not on OpenStreetMap needs a `website` or a `source`, a sentence saying where the entry came from. A shopfront is a photographed wall with its left and right edges as fractions seen from the street. A `null` removes an outdated value from the map. New shops on OpenStreetMap have to be added to that file, and `checked` updated, by hand.
 
 The fetch script downloads live data, so a later run can produce different outlines and shop names. For the committed map snapshot, copy survey/features.json back to survey/input/data.json instead of refreshing features.json. Recheck manual facade selections and walking viewpoints on every refresh.
 

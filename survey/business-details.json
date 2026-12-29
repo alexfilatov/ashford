@@ -1466,6 +1466,812 @@
    "website": "https://www.debra.org.uk/shop/ashford",
    "hours": "Mo-Sa 09:00-17:00; Su 10:00-16:00",
    "hoursFrom": "their website"
+  },
+  "n14336088941": {
+   "name": "Fusion",
+   "kind": "Restaurant and takeaway",
+   "about": "Pizza, kebabs, burgers and dishes from several cuisines, to eat in or take away.",
+   "fronts": [
+    [
+     "side-123",
+     0.13,
+     0.92
+    ]
+   ],
+   "address": "2B North Street"
+  },
+  "wardrobe": {
+   "name": "The Wardrobe",
+   "kind": "Clothes shop and café",
+   "about": "Registered as a café at this address. It was The Beehive, a second-hand clothes shop and café run by Ashford Vineyard church.",
+   "fronts": [
+    [
+     "side-126",
+     0.06,
+     0.96
+    ]
+   ],
+   "address": "1–3 North Street",
+   "source": "From the Food Standards Agency’s food hygiene register."
+  },
+  "w1584485919": {
+   "name": "The Consulting Gamer",
+   "kind": "Games shop",
+   "about": "Board games, card games and tabletop gaming, just off North Street."
+  },
+  "n323970948": {
+   "name": "Paper Duck",
+   "kind": "Buffet restaurant",
+   "about": "All-you-can-eat buffet with dishes from China, India, Nepal and Italy.",
+   "fronts": [
+    [
+     "side-128",
+     0,
+     0.68
+    ]
+   ],
+   "phone": "+44 1233 613813",
+   "phoneFrom": "Love Ashford"
+  },
+  "n251219290": {
+   "name": "Little Raj",
+   "kind": "Restaurant",
+   "about": "Bangladeshi and Indian cooking in a timber-framed building.",
+   "fronts": [
+    [
+     "side-147",
+     0,
+     0.85
+    ],
+    [
+     "side-148",
+     0,
+     1
+    ]
+   ]
+  },
+  "n323967533": {
+   "name": "Amici",
+   "kind": "Italian restaurant",
+   "about": "Small Italian restaurant near the top of North Street.",
+   "fronts": [
+    [
+     "side-157",
+     0.4,
+     0.65
+    ]
+   ],
+   "website": null,
+   "phone": "+44 1233 666945",
+   "phoneFrom": "Love Ashford",
+   "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=100084741120297",
+    "instagram": "https://www.instagram.com/amici_ashford/"
+   }
+  },
+  "hairloss": {
+   "name": "Ashford Hair Loss Clinic",
+   "kind": "Hair clinic",
+   "about": "Hair loss treatment and hair replacement.",
+   "fronts": [
+    [
+     "side-157",
+     0,
+     0.25
+    ]
+   ],
+   "website": "https://book.heygoldie.com/Ashford-Hair-Loss-Clinic",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  "goddess": {
+   "name": "Goddess",
+   "kind": "Shop",
+   "about": "The sign reads Goddess. We don’t have more details yet.",
+   "fronts": [
+    [
+     "side-145",
+     0.38,
+     0.8
+    ]
+   ],
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  "n11030548522": {
+   "name": "Nail Lounge",
+   "kind": "Nail salon",
+   "about": "Manicures, pedicures and nail extensions.",
+   "fronts": [
+    [
+     "side-1",
+     0,
+     0.97
+    ]
+   ]
+  },
+  "bucksford": {
+   "name": "Bucksford Law",
+   "kind": "Solicitors",
+   "about": "Conveyancing for people buying, selling or remortgaging a home.",
+   "fronts": [
+    [
+     "side-0",
+     0,
+     1
+    ]
+   ],
+   "address": "2A Bank Street",
+   "phone": "+44 1233 527690",
+   "email": "enquiries@bucksfordlaw.co.uk",
+   "website": "https://bucksfordlaw.co.uk/",
+   "social": {
+    "facebook": "https://www.facebook.com/Bucksford-Law-434507577356775/"
+   }
+  },
+  "chloe": {
+   "name": "Chloe Nails",
+   "kind": "Nail salon",
+   "about": "Nail treatments.",
+   "fronts": [
+    [
+     "side-119",
+     0,
+     1
+    ]
+   ],
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  "salata": {
+   "name": "Salata",
+   "kind": "Salad bar and café",
+   "about": "Salad boxes, wraps, smoothies and coffee.",
+   "fronts": [
+    [
+     "side-116",
+     0.05,
+     1
+    ]
+   ],
+   "address": "4 Bank Street",
+   "phone": "+44 1233 421453",
+   "social": {
+    "facebook": "https://www.facebook.com/Salataashford/",
+    "instagram": "https://www.instagram.com/salata_ashford/"
+   },
+   "source": "From the food hygiene register and the Love Ashford town directory."
+  },
+  "teapot": {
+   "name": "The Teapot",
+   "kind": "Café",
+   "about": "Café at the address that was The Little Sweet Shop.",
+   "fronts": [
+    [
+     "side-115",
+     0.46,
+     1
+    ]
+   ],
+   "address": "6A Bank Street",
+   "source": "From the Food Standards Agency’s food hygiene register."
+  },
+  "ashmi": {
+   "name": "Ashmi Jewellers",
+   "kind": "Jeweller",
+   "about": "Gold and silver jewellery.",
+   "fronts": [
+    [
+     "side-112",
+     0.12,
+     0.6
+    ]
+   ],
+   "address": "10 Bank Street",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  "fadez": {
+   "name": "4 Fadez Barber",
+   "kind": "Barber",
+   "about": "Barber shop.",
+   "fronts": [
+    [
+     "side-112",
+     0.62,
+     1
+    ]
+   ],
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  "a1nails": {
+   "name": "A1 Nails",
+   "kind": "Nail salon",
+   "about": "Nail treatments.",
+   "fronts": [
+    [
+     "side-106",
+     0.1,
+     1
+    ]
+   ],
+   "address": "12 Bank Street",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  "loco": {
+   "name": "Barber Loco",
+   "kind": "Barber",
+   "about": "Men’s haircuts, beard trims and shaves.",
+   "fronts": [
+    [
+     "side-104",
+     0,
+     1
+    ]
+   ],
+   "address": "16 Bank Street",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  "n323987528": {
+   "name": "Vape & More",
+   "kind": "Vape shop",
+   "about": "Vapes, e-liquid and accessories.",
+   "fronts": [
+    [
+     "side-99",
+     0,
+     1
+    ],
+    [
+     "side-93",
+     0.74,
+     1
+    ]
+   ]
+  },
+  "n323987524": {
+   "name": "IZONE",
+   "kind": "Optician",
+   "about": "Glasses, contact lenses and eye tests.",
+   "fronts": [
+    [
+     "side-93",
+     0.02,
+     0.71
+    ]
+   ]
+  },
+  "gogo": {
+   "name": "Pizza GoGo",
+   "kind": "Pizza takeaway",
+   "about": "Pizza to take away or have delivered. The street photo shows the previous business, Heatbox Pizza.",
+   "fronts": [
+    [
+     "side-87",
+     0,
+     1
+    ]
+   ],
+   "address": "20 Bank Street",
+   "phone": "+44 1233 225215",
+   "website": "https://www.pizzagogo.co.uk/stores/ashford",
+   "hours": "Mo-Su 11:00-03:00"
+  },
+  "sekitchen": {
+   "name": "SE Kitchen",
+   "kind": "Social supermarket",
+   "about": "Low-cost groceries, open to everyone with no membership or referral. Run by Social Enterprise Kent.",
+   "fronts": [
+    [
+     "side-84",
+     0,
+     1
+    ],
+    [
+     "side-86",
+     0,
+     0.6
+    ]
+   ],
+   "address": "22A Bank Street",
+   "website": "https://sekgroup.org.uk/support/support-for-people/se-kitchen-social-supermarket/",
+   "hours": "Mo-Sa 09:00-17:00",
+   "social": {
+    "facebook": "https://www.facebook.com/SocEntKent/",
+    "instagram": "https://www.instagram.com/socentkent/"
+   },
+   "chain": true
+  },
+  "n323987506": {
+   "name": "Pasal",
+   "kind": "Discount store",
+   "about": "Household goods, phone top-ups and everyday items.",
+   "fronts": [
+    [
+     "side-78",
+     0.02,
+     0.57
+    ]
+   ]
+  },
+  "n11030524251": {
+   "name": "Zone One",
+   "kind": "Off-licence",
+   "about": "Drinks, sweets, groceries and tobacco.",
+   "fronts": [
+    [
+     "side-78",
+     0.6,
+     1
+    ]
+   ]
+  },
+  "w349527266": {
+   "name": "Bright City Church",
+   "kind": "Church",
+   "about": "Church in a former Wesleyan chapel, with a food bank and youth work. It is still called The Centrepiece on the map.",
+   "fronts": [
+    [
+     "side-72",
+     0.05,
+     0.85
+    ]
+   ],
+   "address": "The Centrepiece, Bank Street",
+   "website": "https://www.brightcitychurch.co.uk/"
+  },
+  "w1149841503": {
+   "name": "Gurkha Villa",
+   "kind": "Restaurant",
+   "about": "Nepalese and Indian cooking.",
+   "fronts": [
+    [
+     "side-67",
+     0.12,
+     0.72
+    ]
+   ]
+  },
+  "w1149841502": {
+   "name": "Trattoria Romana",
+   "kind": "Italian restaurant",
+   "about": "Traditional Italian cooking, here since 1981.",
+   "fronts": [
+    [
+     "side-64",
+     0.42,
+     1
+    ]
+   ],
+   "address": "32 Bank Street",
+   "phone": "+44 1233 638033",
+   "website": "https://www.trattoriaromana.co.uk/",
+   "hours": "Mo-Fr 12:00-14:00,17:30-21:30; Sa 12:00-13:30,17:30-21:30; Su closed",
+   "hoursFrom": "their website",
+   "phoneFrom": "their website"
+  },
+  "w1149841501": {
+   "name": "H & N Nails",
+   "kind": "Nail salon",
+   "about": "Nail treatments.",
+   "fronts": [
+    [
+     "side-64",
+     -0.75,
+     -0.08
+    ]
+   ]
+  },
+  "reapers": {
+   "name": "Reapers Peri Peri",
+   "kind": "Peri peri restaurant",
+   "about": "Grilled chicken. The street photo shows the previous business, Biter’s.",
+   "fronts": [
+    [
+     "side-61",
+     0.12,
+     1
+    ]
+   ],
+   "address": "36 Bank Street",
+   "source": "From the Food Standards Agency’s food hygiene register."
+  },
+  "n13391511000": {
+   "name": "Inking Out Loud",
+   "kind": "Tattoo studio",
+   "about": "Tattoos, body piercing and laser removal.",
+   "fronts": [
+    [
+     "side-121",
+     0.23,
+     0.43
+    ]
+   ],
+   "address": "1 Bank Street",
+   "phone": "+44 1233 662443",
+   "phoneFrom": "Fresha",
+   "hours": "Tu-Sa 09:30-17:00; Su,Mo closed",
+   "hoursFrom": "Fresha"
+  },
+  "n13652484448": {
+   "name": "Riz Barber 3",
+   "kind": "Barber",
+   "about": "Men’s haircuts, beard trims and shaves.",
+   "fronts": [
+    [
+     "side-121",
+     0.58,
+     0.78
+    ]
+   ]
+  },
+  "n13652484447": {
+   "name": "Betfred",
+   "kind": "Bookmaker",
+   "about": "Betting shop.",
+   "fronts": [
+    [
+     "side-120",
+     0.02,
+     0.91
+    ],
+    [
+     "side-121",
+     0.82,
+     1
+    ]
+   ],
+   "address": "3 Bank Street",
+   "chain": true
+  },
+  "n13652484446": {
+   "name": "Utea",
+   "kind": "Bubble tea café",
+   "about": "Bubble tea and other iced and hot teas.",
+   "fronts": [
+    [
+     "side-118",
+     0.22,
+     0.94
+    ]
+   ]
+  },
+  "n13652463684": {
+   "name": "Hallett & Co",
+   "kind": "Solicitors",
+   "about": "Law firm for people, families, farms and businesses.",
+   "fronts": [
+    [
+     "side-114",
+     0.02,
+     1
+    ]
+   ],
+   "address": "11 Bank Street",
+   "phone": "+44 1233 625711",
+   "website": "https://hallettandco.co.uk/",
+   "phoneFrom": "their website",
+   "social": {
+    "facebook": "https://www.facebook.com/hallettandco/",
+    "instagram": "https://www.instagram.com/hallettandcosolicitors/",
+    "x": "https://x.com/hallett_co"
+   }
+  },
+  "n323980809": {
+   "name": "Anna Nails",
+   "kind": "Nail salon",
+   "about": "Nail extensions, manicures, pedicures and a sunbed.",
+   "fronts": [
+    [
+     "side-107",
+     0.05,
+     0.85
+    ],
+    [
+     "side-95",
+     0.05,
+     0.93
+    ]
+   ],
+   "address": "13–15 Bank Street",
+   "phone": "+44 7479 999993",
+   "phoneFrom": "the shop sign"
+  },
+  "n7193615585": {
+   "name": "Wards",
+   "kind": "Estate agent",
+   "about": "Homes for sale and to let.",
+   "fronts": [
+    [
+     "side-94",
+     0,
+     0.85
+    ],
+    [
+     "side-96",
+     0.3,
+     0.74
+    ]
+   ],
+   "address": "17 Bank Street",
+   "phone": "+44 1233 639531",
+   "phoneFrom": "their website",
+   "website": "https://www.wardsofkent.co.uk/branchfinder/estate-agents-in-ashford",
+   "hours": "Mo-Fr 09:00-17:30; Sa 09:00-17:00; Su closed",
+   "hoursFrom": "their website",
+   "social": {
+    "facebook": "https://www.facebook.com/wardsofkent",
+    "instagram": "https://www.instagram.com/wardsofkent/"
+   },
+   "chain": true
+  },
+  "n7193615586": {
+   "name": "Subway",
+   "kind": "Sandwich shop",
+   "about": "Sandwiches, wraps and salads made to order.",
+   "fronts": [
+    [
+     "side-89",
+     0.05,
+     0.85
+    ]
+   ],
+   "phone": "+44 1233 612277",
+   "phoneFrom": "their website",
+   "chain": true
+  },
+  "oasis": {
+   "name": "Oriental Health Oasis",
+   "kind": "Massage",
+   "about": "Massage and traditional Chinese treatments.",
+   "fronts": [
+    [
+     "side-88",
+     0.2,
+     0.82
+    ]
+   ],
+   "phone": "+44 7942 358888",
+   "phoneFrom": "the shop sign",
+   "source": "Name read from a street photo taken in May 2025. We could not confirm it since, so it may have changed."
+  },
+  "n13970192779": {
+   "name": "Convenience Store",
+   "kind": "Convenience store",
+   "about": "Groceries, drinks and everyday items.",
+   "fronts": [
+    [
+     "side-79",
+     0,
+     0.36
+    ],
+    [
+     "side-85",
+     0.8,
+     1
+    ]
+   ]
+  },
+  "n13970192778": {
+   "name": "Kathmandu Jewellers",
+   "kind": "Jeweller",
+   "about": "Jewellery, travel bookings and money transfer.",
+   "fronts": [
+    [
+     "side-79",
+     0.55,
+     0.95
+    ]
+   ],
+   "social": {
+    "instagram": "https://www.instagram.com/kathmandujewellersuk/"
+   }
+  },
+  "n13654329716": {
+   "name": "Dr Sun & Herbs",
+   "kind": "Chinese medicine",
+   "about": "Chinese herbal medicine and acupuncture. Sundays by appointment.",
+   "fronts": [
+    [
+     "side-74",
+     0.07,
+     0.33
+    ]
+   ],
+   "hours": "Mo-Sa 09:30-18:00"
+  },
+  "n13654329715": {
+   "name": "Brooks",
+   "kind": "Barber",
+   "about": "Barber shop run by Melvyn and Westleigh Brooks.",
+   "fronts": [
+    [
+     "side-74",
+     0.34,
+     0.6
+    ]
+   ],
+   "address": "27 Bank Street"
+  },
+  "n7193615587": {
+   "name": "Lucky Star",
+   "kind": "Convenience store",
+   "about": "Groceries, drinks and phone top-ups.",
+   "fronts": [
+    [
+     "side-74",
+     0.61,
+     0.89
+    ]
+   ]
+  },
+  "n5288523329": {
+   "name": "Aspendos",
+   "kind": "Turkish restaurant",
+   "about": "Turkish grills, meze and Mediterranean dishes.",
+   "fronts": [
+    [
+     "side-73",
+     0,
+     0.85
+    ]
+   ]
+  },
+  "n9693381152": {
+   "name": "India House",
+   "kind": "Restaurant",
+   "about": "Indian and Nepalese cooking, to eat in or have delivered.",
+   "fronts": [
+    [
+     "side-71",
+     0,
+     0.74
+    ]
+   ],
+   "phone": "+44 1233 666222",
+   "phoneFrom": "their website",
+   "website": "https://indiahouseuk.co.uk/",
+   "hours": "Mo closed; Tu-Th,Su 12:30-14:30,17:00-21:30; Fr,Sa 12:30-14:30,17:00-23:00",
+   "hoursFrom": "their website",
+   "social": {
+    "facebook": "https://www.facebook.com/indiahouseashford/"
+   }
+  },
+  "n13391517175": {
+   "name": "Papa G’s Barber",
+   "kind": "Barber",
+   "about": "Haircuts, afro hair, beard trims and shaves.",
+   "fronts": [
+    [
+     "side-69",
+     0,
+     0.38
+    ]
+   ],
+   "address": "33 Bank Street",
+   "phone": "+44 7951 572858",
+   "phoneFrom": "Fresha"
+  },
+  "minimarket": {
+   "name": "Himalayan Gurkha Mini Market",
+   "kind": "Food shop",
+   "about": "Nepalese and Asian groceries.",
+   "fronts": [
+    [
+     "side-69",
+     0.46,
+     0.95
+    ]
+   ],
+   "address": "33A Bank Street",
+   "source": "From the Food Standards Agency’s food hygiene register."
+  },
+  "kurdish": {
+   "name": "Kurdish Barber",
+   "kind": "Barber",
+   "about": "Skin fades, haircuts, beard trims and hot towel shaves.",
+   "fronts": [
+    [
+     "side-66",
+     0.18,
+     1
+    ]
+   ],
+   "address": "35 Bank Street",
+   "source": "Name read from a street photo taken in May 2025. We could not confirm it since, so it may have changed."
+  },
+  "w1149840990": {
+   "name": "Bank Street Social",
+   "kind": "Café and bar",
+   "about": "Coffee, craft beer, food and live music. New owners took over in autumn 2026.",
+   "fronts": [
+    [
+     "side-54",
+     0.03,
+     0.97
+    ],
+    [
+     "side-63",
+     0.15,
+     0.9
+    ],
+    [
+     "side-46",
+     0.1,
+     0.75
+    ]
+   ],
+   "address": "39–41 Bank Street",
+   "hours": "Mo,Tu 12:00-20:00; We,Th 10:00-22:00; Fr 10:00-00:00; Sa 09:00-00:00; Su 11:00-19:00",
+   "hoursFrom": "the CAMRA pub guide",
+   "social": {
+    "facebook": "https://www.facebook.com/61593297037825"
+   }
+  },
+  "n10606145252": {
+   "name": "Fireaway Pizza",
+   "kind": "Pizza restaurant",
+   "about": "Made-to-order pizza to eat in, collect or have delivered.",
+   "fronts": [
+    [
+     "side-42",
+     0.02,
+     0.62
+    ]
+   ],
+   "address": "18–20 Elwick Road",
+   "website": "https://www.fireaway.co.uk/",
+   "chain": true
+  },
+  "n13391491586": {
+   "name": "Global Bullion Vault",
+   "kind": "Safe deposit boxes",
+   "about": "Safe deposit boxes and gold buying.",
+   "fronts": [
+    [
+     "side-39",
+     0,
+     0.51
+    ]
+   ],
+   "address": "18–20 Elwick Road",
+   "phone": "+44 1233 340623",
+   "phoneFrom": "their website",
+   "website": "https://www.globalbullionvault.co.uk/",
+   "hours": "Mo,Tu,Th,Fr 11:00-17:00; Sa,Su 11:00-16:00; We closed",
+   "hoursFrom": "their website",
+   "social": {
+    "facebook": "https://www.facebook.com/GBVLTD"
+   }
+  },
+  "n10606145254": {
+   "name": "Spice of India",
+   "kind": "Restaurant",
+   "about": "Indian cooking, to eat in or take away.",
+   "fronts": [
+    [
+     "side-39",
+     0.58,
+     1
+    ]
+   ],
+   "address": "18–20 Elwick Road"
+  },
+  "n7193599784": {
+   "name": "Wimpy",
+   "kind": "Burger restaurant",
+   "about": "Burgers, grills and breakfasts with table service.",
+   "fronts": [
+    [
+     "side-110",
+     0.02,
+     1
+    ],
+    [
+     "side-101",
+     0.24,
+     1
+    ]
+   ],
+   "hours": null,
+   "website": null,
+   "chain": true
   }
  }
 }

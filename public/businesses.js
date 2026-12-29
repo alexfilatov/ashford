@@ -123,7 +123,7 @@ export function show(root,shop,{shops,checked,open,suggest}){
   }
   const source=add('p','',root,'shop-source')
   const from=[shop.hoursFrom&&'hours from '+shop.hoursFrom,shop.phoneFrom&&'phone number from '+shop.phoneFrom].filter(Boolean)
-  source.append(shop.osm?'Map entry last changed '+month(shop.mapped)+(from.length?', '+from.join(', '):'')+'. ':'From the business’s own website. ')
+  source.append(shop.osm?'Map entry last changed '+month(shop.mapped)+(from.length?', '+from.join(', '):'')+'. ':(shop.source||'From the business’s own website.')+' ')
   source.append('Checked '+new Date(checked).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'. ')
   if(shop.osm){
     source.append('© ')

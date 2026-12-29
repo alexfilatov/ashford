@@ -3,6 +3,166 @@
  "mapDate": "2026-12-29",
  "businesses": [
   {
+   "id": "reapers",
+   "fronts": [
+    [
+     -178.01,
+     180.04,
+     -175.75,
+     175.09
+    ]
+   ],
+   "point": [
+    -176.9,
+    177.6
+   ],
+   "name": "Reapers Peri Peri",
+   "kind": "Peri peri restaurant",
+   "about": "Grilled chicken. The street photo shows the previous business, Biter’s.",
+   "address": "36 Bank Street",
+   "source": "From the Food Standards Agency’s food hygiene register."
+  },
+  {
+   "id": "n10606145254",
+   "name": "Spice of India",
+   "point": [
+    -175.7,
+    222.4
+   ],
+   "mapped": "2026-01",
+   "address": "18–20 Elwick Road",
+   "osm": "node/10606145254",
+   "fronts": [
+    [
+     -174.83,
+     220.41,
+     -176.6,
+     224.33
+    ]
+   ],
+   "kind": "Restaurant",
+   "about": "Indian cooking, to eat in or take away."
+  },
+  {
+   "id": "w1149841501",
+   "name": "H & N Nails",
+   "point": [
+    -174.3,
+    171.9
+   ],
+   "mapped": "2026-03",
+   "osm": "way/1149841501",
+   "fronts": [
+    [
+     -175.25,
+     174.04,
+     -173.34,
+     169.82
+    ]
+   ],
+   "kind": "Nail salon",
+   "about": "Nail treatments."
+  },
+  {
+   "id": "n13391491586",
+   "name": "Global Bullion Vault",
+   "point": [
+    -173.5,
+    217.4
+   ],
+   "mapped": "2025-12",
+   "osm": "node/13391491586",
+   "fronts": [
+    [
+     -172.38,
+     214.99,
+     -174.53,
+     219.75
+    ]
+   ],
+   "kind": "Safe deposit boxes",
+   "about": "Safe deposit boxes and gold buying.",
+   "address": "18–20 Elwick Road",
+   "phone": "+44 1233 340623",
+   "phoneFrom": "their website",
+   "website": "https://www.globalbullionvault.co.uk/",
+   "hours": "Mo,Tu,Th,Fr 11:00-17:00; Sa,Su 11:00-16:00; We closed",
+   "hoursFrom": "their website",
+   "social": {
+    "facebook": "https://www.facebook.com/GBVLTD"
+   }
+  },
+  {
+   "id": "w1149841502",
+   "name": "Trattoria Romana",
+   "point": [
+    -171.1,
+    164.9
+   ],
+   "mapped": "2026-07",
+   "address": "32 Bank Street",
+   "osm": "way/1149841502",
+   "fronts": [
+    [
+     -171.91,
+     166.68,
+     -170.26,
+     163.03
+    ]
+   ],
+   "kind": "Italian restaurant",
+   "about": "Traditional Italian cooking, here since 1981.",
+   "phone": "+44 1233 638033",
+   "website": "https://www.trattoriaromana.co.uk/",
+   "hours": "Mo-Fr 12:00-14:00,17:30-21:30; Sa 12:00-13:30,17:30-21:30; Su closed",
+   "hoursFrom": "their website",
+   "phoneFrom": "their website"
+  },
+  {
+   "id": "n10606145252",
+   "name": "Fireaway Pizza",
+   "point": [
+    -169.5,
+    208.6
+   ],
+   "mapped": "2023-02",
+   "osm": "node/10606145252",
+   "fronts": [
+    [
+     -168.25,
+     205.84,
+     -170.78,
+     211.44
+    ]
+   ],
+   "kind": "Pizza restaurant",
+   "about": "Made-to-order pizza to eat in, collect or have delivered.",
+   "address": "18–20 Elwick Road",
+   "website": "https://www.fireaway.co.uk/",
+   "chain": true
+  },
+  {
+   "id": "w1149841503",
+   "name": "Gurkha Villa",
+   "point": [
+    -169.3,
+    160.7
+   ],
+   "mapped": "2026-09",
+   "address": "30 Bank Street",
+   "osm": "way/1149841503",
+   "fronts": [
+    [
+     -169.98,
+     162.37,
+     -168.55,
+     159.1
+    ]
+   ],
+   "kind": "Restaurant",
+   "about": "Nepalese and Indian cooking."
+  },
+  {
    "id": "n4175890430",
    "name": "VapeStore",
    "point": [
@@ -36,6 +196,66 @@
    "about": "Vapes, e-liquid and vaping supplies."
   },
   {
+   "id": "w1149840990",
+   "name": "Bank Street Social",
+   "point": [
+    -165.5,
+    189.1
+   ],
+   "mapped": "2026-10",
+   "osm": "way/1149840990",
+   "fronts": [
+    [
+     -164.27,
+     186.24,
+     -166.73,
+     191.89
+    ],
+    [
+     -161.97,
+     180.95,
+     -163.93,
+     185.46
+    ],
+    [
+     -165.55,
+     194.43,
+     -159.64,
+     197.01
+    ]
+   ],
+   "kind": "Café and bar",
+   "about": "Coffee, craft beer, food and live music. New owners took over in autumn 2026.",
+   "address": "39–41 Bank Street",
+   "hours": "Mo,Tu 12:00-20:00; We,Th 10:00-22:00; Fr 10:00-00:00; Sa 09:00-00:00; Su 11:00-19:00",
+   "hoursFrom": "the CAMRA pub guide",
+   "social": {
+    "facebook": "https://www.facebook.com/61593297037825"
+   }
+  },
+  {
+   "id": "w349527266",
+   "name": "Bright City Church",
+   "point": [
+    -163.0,
+    138.7
+   ],
+   "mapped": "2020-09",
+   "website": "https://www.brightcitychurch.co.uk/",
+   "osm": "way/349527266",
+   "fronts": [
+    [
+     -164.04,
+     141.53,
+     -161.94,
+     135.8
+    ]
+   ],
+   "kind": "Church",
+   "about": "Church in a former Wesleyan chapel, with a food bank and youth work. It is still called The Centrepiece on the map.",
+   "address": "The Centrepiece, Bank Street"
+  },
+  {
    "id": "n324006887",
    "name": "Poppins",
    "point": [
@@ -61,6 +281,99 @@
    "hoursFrom": "their website"
   },
   {
+   "id": "kurdish",
+   "fronts": [
+    [
+     -156.57,
+     168.72,
+     -159.16,
+     174.61
+    ]
+   ],
+   "point": [
+    -157.9,
+    171.7
+   ],
+   "name": "Kurdish Barber",
+   "kind": "Barber",
+   "about": "Skin fades, haircuts, beard trims and hot towel shaves.",
+   "address": "35 Bank Street",
+   "source": "Name read from a street photo taken in May 2025. We could not confirm it since, so it may have changed."
+  },
+  {
+   "id": "minimarket",
+   "fronts": [
+    [
+     -154.19,
+     163.31,
+     -155.83,
+     167.05
+    ]
+   ],
+   "point": [
+    -155.0,
+    165.2
+   ],
+   "name": "Himalayan Gurkha Mini Market",
+   "kind": "Food shop",
+   "about": "Nepalese and Asian groceries.",
+   "address": "33A Bank Street",
+   "source": "From the Food Standards Agency’s food hygiene register."
+  },
+  {
+   "id": "n7193599784",
+   "name": "Wimpy",
+   "point": [
+    -154.8,
+    79.7
+   ],
+   "mapped": "2026-10",
+   "address": "20–22 Tufton Street",
+   "phone": "+44 1233 643195",
+   "osm": "node/7193599784",
+   "fronts": [
+    [
+     -151.39,
+     81.17,
+     -158.12,
+     78.2
+    ],
+    [
+     -146.03,
+     83.52,
+     -151.25,
+     81.23
+    ]
+   ],
+   "kind": "Burger restaurant",
+   "about": "Burgers, grills and breakfasts with table service.",
+   "chain": true
+  },
+  {
+   "id": "n13391517175",
+   "name": "Papa G’s Barber",
+   "point": [
+    -153.3,
+    161.2
+   ],
+   "mapped": "2026-04",
+   "hours": "Mo 10:00-16:00; Tu-Sa 09:00-18:00; Su 10:00-16:00",
+   "osm": "node/13391517175",
+   "fronts": [
+    [
+     -152.64,
+     159.8,
+     -153.92,
+     162.7
+    ]
+   ],
+   "kind": "Barber",
+   "about": "Haircuts, afro hair, beard trims and shaves.",
+   "address": "33 Bank Street",
+   "phone": "+44 7951 572858",
+   "phoneFrom": "Fresha"
+  },
+  {
    "id": "n324006896",
    "name": "AJE1",
    "point": [
@@ -82,6 +395,98 @@
    "address": "104 High Street"
   },
   {
+   "id": "n323987506",
+   "name": "Pasal",
+   "point": [
+    -151.1,
+    121.9
+   ],
+   "mapped": "2026-04",
+   "address": "26 Bank Street",
+   "osm": "node/323987506",
+   "fronts": [
+    [
+     -152.07,
+     124.22,
+     -150.13,
+     119.57
+    ]
+   ],
+   "kind": "Discount store",
+   "about": "Household goods, phone top-ups and everyday items."
+  },
+  {
+   "id": "n9693381152",
+   "name": "India House",
+   "point": [
+    -150.4,
+    154.7
+   ],
+   "mapped": "2026-12",
+   "address": "31 Bank Street",
+   "website": "https://indiahouseuk.co.uk/",
+   "hours": "Mo closed; Tu-Th,Su 12:30-14:30,17:00-21:30; Fr,Sa 12:30-14:30,17:00-23:00",
+   "osm": "node/9693381152",
+   "fronts": [
+    [
+     -149.11,
+     151.78,
+     -151.72,
+     157.71
+    ]
+   ],
+   "kind": "Restaurant",
+   "about": "Indian and Nepalese cooking, to eat in or have delivered.",
+   "phone": "+44 1233 666222",
+   "phoneFrom": "their website",
+   "hoursFrom": "their website",
+   "social": {
+    "facebook": "https://www.facebook.com/indiahouseashford/"
+   }
+  },
+  {
+   "id": "n11030524251",
+   "name": "Zone One",
+   "point": [
+    -149.3,
+    117.6
+   ],
+   "mapped": "2026-01",
+   "address": "26 Bank Street",
+   "osm": "node/11030524251",
+   "fronts": [
+    [
+     -150.03,
+     119.31,
+     -148.62,
+     115.93
+    ]
+   ],
+   "kind": "Off-licence",
+   "about": "Drinks, sweets, groceries and tobacco."
+  },
+  {
+   "id": "n5288523329",
+   "name": "Aspendos",
+   "point": [
+    -147.0,
+    147.3
+   ],
+   "mapped": "2026-04",
+   "address": "29 Bank Street",
+   "osm": "node/5288523329",
+   "fronts": [
+    [
+     -145.48,
+     144.03,
+     -148.57,
+     150.62
+    ]
+   ],
+   "kind": "Turkish restaurant",
+   "about": "Turkish grills, meze and Mediterranean dishes."
+  },
+  {
    "id": "n324006906",
    "name": "Mobile Street",
    "point": [
@@ -101,6 +506,80 @@
    "kind": "Phone repairs",
    "about": "Mobile phone shop and repair specialist.",
    "address": "102 High Street"
+  },
+  {
+   "id": "sekitchen",
+   "fronts": [
+    [
+     -145.02,
+     108.0,
+     -143.31,
+     104.32
+    ],
+    [
+     -143.31,
+     104.32,
+     -142.48,
+     102.45
+    ]
+   ],
+   "point": [
+    -144.2,
+    106.2
+   ],
+   "name": "SE Kitchen",
+   "kind": "Social supermarket",
+   "about": "Low-cost groceries, open to everyone with no membership or referral. Run by Social Enterprise Kent.",
+   "address": "22A Bank Street",
+   "website": "https://sekgroup.org.uk/support/support-for-people/se-kitchen-social-supermarket/",
+   "hours": "Mo-Sa 09:00-17:00",
+   "social": {
+    "facebook": "https://www.facebook.com/SocEntKent/",
+    "instagram": "https://www.instagram.com/socentkent/"
+   },
+   "chain": true
+  },
+  {
+   "id": "n7193615587",
+   "name": "Lucky Star",
+   "point": [
+    -144.2,
+    141.1
+   ],
+   "mapped": "2026-07",
+   "address": "27A Bank Street",
+   "osm": "node/7193615587",
+   "fronts": [
+    [
+     -143.47,
+     139.42,
+     -144.91,
+     142.73
+    ]
+   ],
+   "kind": "Convenience store",
+   "about": "Groceries, drinks and phone top-ups."
+  },
+  {
+   "id": "n13654329715",
+   "name": "Brooks",
+   "point": [
+    -142.8,
+    137.8
+   ],
+   "mapped": "2026-04",
+   "osm": "node/13654329715",
+   "fronts": [
+    [
+     -142.08,
+     136.23,
+     -143.42,
+     139.3
+    ]
+   ],
+   "kind": "Barber",
+   "about": "Barber shop run by Melvyn and Westleigh Brooks.",
+   "address": "27 Bank Street"
   },
   {
    "id": "n323998702",
@@ -143,6 +622,49 @@
    "chain": true
   },
   {
+   "id": "n13654329716",
+   "name": "Dr Sun & Herbs",
+   "point": [
+    -141.4,
+    134.6
+   ],
+   "mapped": "2026-07",
+   "hours": "Mo-Sa 09:30-18:00",
+   "osm": "node/13654329716",
+   "fronts": [
+    [
+     -140.69,
+     133.04,
+     -142.03,
+     136.11
+    ]
+   ],
+   "kind": "Chinese medicine",
+   "about": "Chinese herbal medicine and acupuncture. Sundays by appointment."
+  },
+  {
+   "id": "gogo",
+   "fronts": [
+    [
+     -141.92,
+     101.2,
+     -139.59,
+     96.97
+    ]
+   ],
+   "point": [
+    -140.8,
+    99.1
+   ],
+   "name": "Pizza GoGo",
+   "kind": "Pizza takeaway",
+   "about": "Pizza to take away or have delivered. The street photo shows the previous business, Heatbox Pizza.",
+   "address": "20 Bank Street",
+   "phone": "+44 1233 225215",
+   "website": "https://www.pizzagogo.co.uk/stores/ashford",
+   "hours": "Mo-Su 11:00-03:00"
+  },
+  {
    "id": "n324006921",
    "name": "Snappy Snaps",
    "point": [
@@ -171,6 +693,105 @@
    "chain": true,
    "hours": "Mo-Sa 09:00-17:30; Su 10:00-16:00",
    "hoursFrom": "their website"
+  },
+  {
+   "id": "n13970192778",
+   "name": "Kathmandu Jewellers",
+   "point": [
+    -139.2,
+    129.7
+   ],
+   "mapped": "2026-06",
+   "address": "25b Bank Street",
+   "phone": "+44 7450 048250",
+   "osm": "node/13970192778",
+   "fronts": [
+    [
+     -138.36,
+     127.67,
+     -140.11,
+     131.71
+    ]
+   ],
+   "kind": "Jeweller",
+   "about": "Jewellery, travel bookings and money transfer.",
+   "social": {
+    "instagram": "https://www.instagram.com/kathmandujewellersuk/"
+   }
+  },
+  {
+   "id": "n323987524",
+   "name": "IZONE",
+   "point": [
+    -138.4,
+    94.3
+   ],
+   "mapped": "2026-04",
+   "address": "18a Bank Street",
+   "osm": "node/323987524",
+   "fronts": [
+    [
+     -139.53,
+     96.82,
+     -137.31,
+     91.74
+    ]
+   ],
+   "kind": "Optician",
+   "about": "Glasses, contact lenses and eye tests."
+  },
+  {
+   "id": "n13970192779",
+   "name": "Convenience Store",
+   "point": [
+    -136.7,
+    123.9
+   ],
+   "mapped": "2026-07",
+   "address": "25 Bank Street",
+   "osm": "node/13970192779",
+   "fronts": [
+    [
+     -135.95,
+     122.11,
+     -137.53,
+     125.75
+    ],
+    [
+     -135.33,
+     120.77,
+     -135.95,
+     122.11
+    ]
+   ],
+   "kind": "Convenience store",
+   "about": "Groceries, drinks and everyday items."
+  },
+  {
+   "id": "n323987528",
+   "name": "Vape & More",
+   "point": [
+    -136.5,
+    88.6
+   ],
+   "mapped": "2026-04",
+   "osm": "node/323987528",
+   "fronts": [
+    [
+     -136.38,
+     89.61,
+     -136.7,
+     87.57
+    ],
+    [
+     -137.21,
+     91.52,
+     -136.38,
+     89.61
+    ]
+   ],
+   "kind": "Vape shop",
+   "about": "Vapes, e-liquid and accessories."
   },
   {
    "id": "n12847088772",
@@ -203,6 +824,27 @@
    "hoursFrom": "their website"
   },
   {
+   "id": "oasis",
+   "fronts": [
+    [
+     -130.56,
+     109.5,
+     -132.34,
+     114.07
+    ]
+   ],
+   "point": [
+    -131.4,
+    111.8
+   ],
+   "name": "Oriental Health Oasis",
+   "kind": "Massage",
+   "about": "Massage and traditional Chinese treatments.",
+   "phone": "+44 7942 358888",
+   "phoneFrom": "the shop sign",
+   "source": "Name read from a street photo taken in May 2025. We could not confirm it since, so it may have changed."
+  },
+  {
    "id": "n3183087920",
    "name": "Nationwide",
    "point": [
@@ -229,6 +871,51 @@
     "instagram": "https://www.instagram.com/nationwidebuildingsociety"
    },
    "address": "93 High Street",
+   "chain": true
+  },
+  {
+   "id": "loco",
+   "fronts": [
+    [
+     -130.49,
+     78.93,
+     -128.4,
+     73.61
+    ]
+   ],
+   "point": [
+    -129.4,
+    76.3
+   ],
+   "name": "Barber Loco",
+   "kind": "Barber",
+   "about": "Men’s haircuts, beard trims and shaves.",
+   "address": "16 Bank Street",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  {
+   "id": "n7193615586",
+   "name": "Subway",
+   "point": [
+    -128.5,
+    104.8
+   ],
+   "mapped": "2026-10",
+   "address": "19 Bank Street",
+   "website": "https://restaurants.subway.com/united-kingdom/en/ashford/19-bank-street",
+   "osm": "node/7193615586",
+   "fronts": [
+    [
+     -127.5,
+     102.44,
+     -129.58,
+     107.12
+    ]
+   ],
+   "kind": "Sandwich shop",
+   "about": "Sandwiches, wraps and salads made to order.",
+   "phone": "+44 1233 612277",
+   "phoneFrom": "their website",
    "chain": true
   },
   {
@@ -260,6 +947,102 @@
    "chain": true
   },
   {
+   "id": "a1nails",
+   "fronts": [
+    [
+     -126.39,
+     68.07,
+     -124.55,
+     64.14
+    ]
+   ],
+   "point": [
+    -125.5,
+    66.1
+   ],
+   "name": "A1 Nails",
+   "kind": "Nail salon",
+   "about": "Nail treatments.",
+   "address": "12 Bank Street",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  {
+   "id": "n7193615585",
+   "name": "Wards",
+   "point": [
+    -125.5,
+    98.0
+   ],
+   "mapped": "2026-04",
+   "osm": "node/7193615585",
+   "fronts": [
+    [
+     -124.08,
+     94.94,
+     -126.88,
+     101.07
+    ],
+    [
+     -115.85,
+     97.03,
+     -119.65,
+     95.35
+    ]
+   ],
+   "kind": "Estate agent",
+   "about": "Homes for sale and to let.",
+   "address": "17 Bank Street",
+   "phone": "+44 1233 639531",
+   "phoneFrom": "their website",
+   "website": "https://www.wardsofkent.co.uk/branchfinder/estate-agents-in-ashford",
+   "hours": "Mo-Fr 09:00-17:30; Sa 09:00-17:00; Su closed",
+   "hoursFrom": "their website",
+   "social": {
+    "facebook": "https://www.facebook.com/wardsofkent",
+    "instagram": "https://www.instagram.com/wardsofkent/"
+   },
+   "chain": true
+  },
+  {
+   "id": "ashmi",
+   "fronts": [
+    [
+     -124.13,
+     63.24,
+     -122.45,
+     59.66
+    ]
+   ],
+   "point": [
+    -123.3,
+    61.5
+   ],
+   "name": "Ashmi Jewellers",
+   "kind": "Jeweller",
+   "about": "Gold and silver jewellery.",
+   "address": "10 Bank Street",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  {
+   "id": "fadez",
+   "fronts": [
+    [
+     -122.38,
+     59.52,
+     -121.06,
+     56.68
+    ]
+   ],
+   "point": [
+    -121.7,
+    58.1
+   ],
+   "name": "4 Fadez Barber",
+   "kind": "Barber",
+   "about": "Barber shop.",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  {
    "id": "n323996839",
    "name": "Starbucks",
    "point": [
@@ -285,6 +1068,55 @@
     "instagram": "https://www.instagram.com/starbucksuk"
    },
    "chain": true
+  },
+  {
+   "id": "n323980809",
+   "name": "Anna Nails",
+   "point": [
+    -116.7,
+    79.5
+   ],
+   "mapped": "2026-03",
+   "osm": "node/323980809",
+   "fronts": [
+    [
+     -115.56,
+     76.9,
+     -117.93,
+     82.11
+    ],
+    [
+     -117.28,
+     85.17,
+     -107.98,
+     89.1
+    ]
+   ],
+   "kind": "Nail salon",
+   "about": "Nail extensions, manicures, pedicures and a sunbed.",
+   "address": "13–15 Bank Street",
+   "phone": "+44 7479 999993",
+   "phoneFrom": "the shop sign"
+  },
+  {
+   "id": "teapot",
+   "fronts": [
+    [
+     -115.98,
+     46.07,
+     -114.07,
+     41.9
+    ]
+   ],
+   "point": [
+    -115.0,
+    44.0
+   ],
+   "name": "The Teapot",
+   "kind": "Café",
+   "about": "Café at the address that was The Little Sweet Shop.",
+   "address": "6A Bank Street",
+   "source": "From the Food Standards Agency’s food hygiene register."
   },
   {
    "id": "n324010905",
@@ -343,6 +1175,50 @@
    "about": "Vapes, e-liquid and vaping supplies."
   },
   {
+   "id": "salata",
+   "fronts": [
+    [
+     -113.98,
+     41.6,
+     -112.2,
+     35.93
+    ]
+   ],
+   "point": [
+    -113.1,
+    38.8
+   ],
+   "name": "Salata",
+   "kind": "Salad bar and café",
+   "about": "Salad boxes, wraps, smoothies and coffee.",
+   "address": "4 Bank Street",
+   "phone": "+44 1233 421453",
+   "social": {
+    "facebook": "https://www.facebook.com/Salataashford/",
+    "instagram": "https://www.instagram.com/salata_ashford/"
+   },
+   "source": "From the food hygiene register and the Love Ashford town directory."
+  },
+  {
+   "id": "chloe",
+   "fronts": [
+    [
+     -112.2,
+     35.93,
+     -110.44,
+     32.15
+    ]
+   ],
+   "point": [
+    -111.3,
+    34.0
+   ],
+   "name": "Chloe Nails",
+   "kind": "Nail salon",
+   "about": "Nail treatments.",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  {
    "id": "n10965912938",
    "name": "CeX",
    "point": [
@@ -363,6 +1239,36 @@
    "kind": "Second-hand electronics",
    "about": "Buys and sells second-hand games, phones and electronics. Run locally as a franchise.",
    "address": "88–90 High Street"
+  },
+  {
+   "id": "n13652463684",
+   "name": "Hallett & Co",
+   "point": [
+    -108.1,
+    60.3
+   ],
+   "mapped": "2026-09",
+   "hours": "Mo-Fr 09:00-17:00",
+   "osm": "node/13652463684",
+   "fronts": [
+    [
+     -105.69,
+     54.9,
+     -110.5,
+     65.62
+    ]
+   ],
+   "kind": "Solicitors",
+   "about": "Law firm for people, families, farms and businesses.",
+   "address": "11 Bank Street",
+   "phone": "+44 1233 625711",
+   "website": "https://hallettandco.co.uk/",
+   "phoneFrom": "their website",
+   "social": {
+    "facebook": "https://www.facebook.com/hallettandco/",
+    "instagram": "https://www.instagram.com/hallettandcosolicitors/",
+    "x": "https://x.com/hallett_co"
+   }
   },
   {
    "id": "n323996837",
@@ -398,6 +1304,52 @@
    "chain": true
   },
   {
+   "id": "bucksford",
+   "fronts": [
+    [
+     -106.96,
+     20.54,
+     -102.19,
+     11.15
+    ]
+   ],
+   "point": [
+    -104.6,
+    15.8
+   ],
+   "name": "Bucksford Law",
+   "kind": "Solicitors",
+   "about": "Conveyancing for people buying, selling or remortgaging a home.",
+   "address": "2A Bank Street",
+   "phone": "+44 1233 527690",
+   "email": "enquiries@bucksfordlaw.co.uk",
+   "website": "https://bucksfordlaw.co.uk/",
+   "social": {
+    "facebook": "https://www.facebook.com/Bucksford-Law-434507577356775/"
+   }
+  },
+  {
+   "id": "n13652484446",
+   "name": "Utea",
+   "point": [
+    -101.2,
+    45.6
+   ],
+   "mapped": "2026-07",
+   "address": "5 Bank Street",
+   "osm": "node/13652484446",
+   "fronts": [
+    [
+     -100.06,
+     43.01,
+     -102.42,
+     48.27
+    ]
+   ],
+   "kind": "Bubble tea café",
+   "about": "Bubble tea and other iced and hot teas."
+  },
+  {
    "id": "n323996835",
    "name": "Pickwick",
    "point": [
@@ -423,6 +1375,26 @@
    "address": "85 High Street",
    "website": "https://www.mypickwick.co.uk/",
    "chain": true
+  },
+  {
+   "id": "n11030548522",
+   "name": "Nail Lounge",
+   "point": [
+    -99.9,
+    6.6
+   ],
+   "mapped": "2023-07",
+   "osm": "node/11030548522",
+   "fronts": [
+    [
+     -102.19,
+     11.15,
+     -97.56,
+     2.04
+    ]
+   ],
+   "kind": "Nail salon",
+   "about": "Manicures, pedicures and nail extensions."
   },
   {
    "id": "n324010907",
@@ -454,6 +1426,34 @@
    "chain": true
   },
   {
+   "id": "n13652484447",
+   "name": "Betfred",
+   "point": [
+    -97.4,
+    37.0
+   ],
+   "mapped": "2026-09",
+   "osm": "node/13652484447",
+   "fronts": [
+    [
+     -95.75,
+     33.36,
+     -99.01,
+     40.67
+    ],
+    [
+     -94.78,
+     31.2,
+     -95.68,
+     33.19
+    ]
+   ],
+   "kind": "Bookmaker",
+   "about": "Betting shop.",
+   "address": "3 Bank Street",
+   "chain": true
+  },
+  {
    "id": "n13330925492",
    "name": "Kokoro",
    "point": [
@@ -478,6 +1478,51 @@
    "address": "83 High Street",
    "website": "https://www.kokorouk.com/",
    "chain": true
+  },
+  {
+   "id": "n13652484448",
+   "name": "Riz Barber 3",
+   "point": [
+    -94.1,
+    29.6
+   ],
+   "mapped": "2026-09",
+   "osm": "node/13652484448",
+   "fronts": [
+    [
+     -93.59,
+     28.54,
+     -94.59,
+     30.75
+    ]
+   ],
+   "kind": "Barber",
+   "about": "Men’s haircuts, beard trims and shaves."
+  },
+  {
+   "id": "n13391511000",
+   "name": "Inking Out Loud",
+   "point": [
+    -92.3,
+    25.8
+   ],
+   "mapped": "2025-12",
+   "osm": "node/13391511000",
+   "fronts": [
+    [
+     -91.85,
+     24.66,
+     -92.85,
+     26.87
+    ]
+   ],
+   "kind": "Tattoo studio",
+   "about": "Tattoos, body piercing and laser removal.",
+   "address": "1 Bank Street",
+   "phone": "+44 1233 662443",
+   "phoneFrom": "Fresha",
+   "hours": "Tu-Sa 09:30-17:00; Su,Mo closed",
+   "hoursFrom": "Fresha"
   },
   {
    "id": "n324010910",
@@ -1177,6 +2222,26 @@
    "email": "coffee@espressbros.co.uk"
   },
   {
+   "id": "wardrobe",
+   "fronts": [
+    [
+     10.71,
+     -63.04,
+     12.09,
+     -72.81
+    ]
+   ],
+   "point": [
+    11.4,
+    -67.9
+   ],
+   "name": "The Wardrobe",
+   "kind": "Clothes shop and café",
+   "about": "Registered as a café at this address. It was The Beehive, a second-hand clothes shop and café run by Ashford Vineyard church.",
+   "address": "1–3 North Street",
+   "source": "From the Food Standards Agency’s food hygiene register."
+  },
+  {
    "id": "n324024110",
    "name": "Cargills Optometrists",
    "point": [
@@ -1269,6 +2334,51 @@
    "address": "53 High Street"
   },
   {
+   "id": "n14336088941",
+   "name": "Fusion",
+   "point": [
+    18.0,
+    -40.7
+   ],
+   "mapped": "2026-10",
+   "osm": "node/14336088941",
+   "fronts": [
+    [
+     18.78,
+     -44.41,
+     17.15,
+     -36.93
+    ]
+   ],
+   "kind": "Restaurant and takeaway",
+   "about": "Pizza, kebabs, burgers and dishes from several cuisines, to eat in or take away.",
+   "address": "2B North Street"
+  },
+  {
+   "id": "n323970948",
+   "name": "Paper Duck",
+   "point": [
+    22.3,
+    -69.3
+   ],
+   "mapped": "2026-11",
+   "address": "6–10 North Street",
+   "hours": "Mo-Sa 12:00-15:00,17:30-22:00; Su 12:00-15:00,17:30-21:00",
+   "osm": "node/323970948",
+   "fronts": [
+    [
+     22.49,
+     -71.55,
+     22.12,
+     -67.01
+    ]
+   ],
+   "kind": "Buffet restaurant",
+   "about": "All-you-can-eat buffet with dishes from China, India, Nepal and Italy.",
+   "phone": "+44 1233 613813",
+   "phoneFrom": "Love Ashford"
+  },
+  {
    "id": "w1489510710",
    "name": "The Tucked Away Take Away",
    "point": [
@@ -1352,6 +2462,99 @@
    "osm": "node/323970950",
    "kind": "Tattoo studio",
    "about": "Tattoo studio on North Street."
+  },
+  {
+   "id": "goddess",
+   "fronts": [
+    [
+     24.15,
+     -99.34,
+     24.14,
+     -95.68
+    ]
+   ],
+   "point": [
+    24.1,
+    -97.5
+   ],
+   "name": "Goddess",
+   "kind": "Shop",
+   "about": "The sign reads Goddess. We don’t have more details yet.",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
+  },
+  {
+   "id": "n251219290",
+   "name": "Little Raj",
+   "point": [
+    24.2,
+    -105.7
+   ],
+   "mapped": "2026-07",
+   "address": "20 North Street",
+   "osm": "node/251219290",
+   "fronts": [
+    [
+     24.29,
+     -108.0,
+     24.18,
+     -103.46
+    ],
+    [
+     24.33,
+     -109.76,
+     24.29,
+     -108.0
+    ]
+   ],
+   "kind": "Restaurant",
+   "about": "Bangladeshi and Indian cooking in a timber-framed building."
+  },
+  {
+   "id": "n323967533",
+   "name": "Amici",
+   "point": [
+    25.9,
+    -142.4
+   ],
+   "mapped": "2026-07",
+   "address": "30 North Street",
+   "osm": "node/323967533",
+   "fronts": [
+    [
+     26.03,
+     -143.72,
+     25.76,
+     -141.17
+    ]
+   ],
+   "kind": "Italian restaurant",
+   "about": "Small Italian restaurant near the top of North Street.",
+   "phone": "+44 1233 666945",
+   "phoneFrom": "Love Ashford",
+   "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=100084741120297",
+    "instagram": "https://www.instagram.com/amici_ashford/"
+   }
+  },
+  {
+   "id": "hairloss",
+   "fronts": [
+    [
+     26.46,
+     -147.79,
+     26.19,
+     -145.25
+    ]
+   ],
+   "point": [
+    26.3,
+    -146.5
+   ],
+   "name": "Ashford Hair Loss Clinic",
+   "kind": "Hair clinic",
+   "about": "Hair loss treatment and hair replacement.",
+   "website": "https://book.heygoldie.com/Ashford-Hair-Loss-Clinic",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
   },
   {
    "id": "n324012807",
@@ -1447,6 +2650,22 @@
    ],
    "kind": "Newsagent and sweet shop",
    "about": "Newspapers, sweets, snacks and drinks."
+  },
+  {
+   "id": "w1584485919",
+   "name": "The Consulting Gamer",
+   "point": [
+    35.8,
+    -49.0
+   ],
+   "mapped": "2026-11",
+   "address": "2 Chapel Mews",
+   "phone": "+44 1233 621710",
+   "website": "https://consultinggamer.com/",
+   "hours": "Mo-Fr 11:00-22:00; Sa-Su 10:00-17:00",
+   "osm": "way/1584485919",
+   "kind": "Games shop",
+   "about": "Board games, card games and tabletop gaming, just off North Street."
   },
   {
    "id": "n324015317",

@@ -1,4 +1,4 @@
-"""Businesses on and around the High Street, for the panel that opens from a shopfront.
+"""Businesses on the High Street, Bank Street and North Street, for the panel that opens from a shopfront.
 
 Reads OpenStreetMap through Overpass and adds survey/business-details.json, which holds
 the shopfront positions, short descriptions and anything taken from a business's own
@@ -37,6 +37,9 @@ def walls():
                 points.append((x,z))
         found[node['name'].removeprefix('Photo').removeprefix('street-')]=max(
             ((p,q) for p in points for q in points),key=lambda ends:math.dist(*ends))
+    # Bank Street and North Street have their own survey, which runs from left to right.
+    for i,(_,x,z,X,Z,*_) in json.loads((ROOT/'public/side-streets/walls.json').read_text()).items():
+        found['side-'+i]=(X,Z),(x,z)
     return found
 
 def main():

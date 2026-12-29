@@ -25,11 +25,11 @@ test('open and closed follow Ashford time, including after midnight and in summe
   assert.equal(say('2026-07-01T16:45Z'),'Usually closed now · opens tomorrow 09:00')
 })
 test('every business has usable details and its own shopfront',()=>{
-  assert.ok(businesses.length>75)
+  assert.ok(businesses.length>125)
   assert.equal(new Set(businesses.map(b=>b.id)).size,businesses.length)
   for(const b of businesses){
     assert.ok(b.name&&b.kind&&b.about,b.id)
-    assert.ok(b.osm||b.website,b.name)
+    assert.ok(b.osm||b.website||b.source,b.name)
     if(b.hours)assert.ok(week(b.hours),b.name+': '+b.hours)
     if(b.phone)assert.match(b.phone.replace(/\s/g,''),/^\+44\d{9,10}$/,b.name)
     for(const url of [b.website,...Object.values(b.social||{}),mapLink(b)])if(url)assert.match(new URL(url).protocol,/^https?:$/)
@@ -40,6 +40,15 @@ test('O₂ opens from its own shopfront',()=>{
   const shop=at(businesses,-133.7,-39.9)
   assert.equal(shop.osm,'node/12847088772')
   assert.ok(shop.phone&&shop.website&&shop.hours&&shop.social.facebook)
+})
+test('Bank Street and North Street shops open from their own fronts',()=>{
+  const walls=JSON.parse(readFileSync('public/side-streets/walls.json'))
+  for(const [wall,along,name] of [[89,.4,'Subway'],[79,.75,'Kathmandu Jewellers'],[78,.3,'Pasal'],[78,.8,'Zone One'],[157,.52,'Amici'],[123,.5,'Fusion']]){
+    const [,x,z,X,Z]=walls[wall]
+    assert.equal(at(businesses,x+(X-x)*along,z+(Z-z)*along)?.name,name)
+  }
+  // The restaurant's old address on the web now belongs to somebody else.
+  assert.equal(businesses.find(b=>b.name==='Amici').website,undefined)
 })
 test('each shopfront side has one mark, held over the pavement',()=>{
   const [[x,z,nx,nz],...rest]=places(businesses.find(b=>b.name==='O₂'))
