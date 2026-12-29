@@ -1,3 +1,4 @@
+import {valeriesRoof} from './valeries.js'
 import {layoutEditor} from './layout-editor.js'
 import {layoutModels} from './layout-models.js'
 import {furniture,describe} from './layout.js'
@@ -616,7 +617,10 @@ load().then(model=>{
     if(m.name.startsWith('Photo') && m.material?.map)m.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     if(m.isMesh){m.receiveShadow=true;m.castShadow=m.name!=='Ground';if(legacy||m.name.startsWith('Photo')||['Detail','Facades','Walls'].includes(m.name))collisions(m)}
   })
-  if(!legacy)oilAll(town)
+  if(!legacy){
+    oilAll(town)
+    valeriesRoof(town,render)
+  }
   scene.add(town)
   reset(walking)
   renderer.shadowMap.autoUpdate=false
