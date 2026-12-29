@@ -95,6 +95,7 @@ async function show(){
       const state=meetingState(idea.meeting)
       node('p',state+' · '+londonTime(idea.meeting.start),item)
       node('a','Open meeting page',item).href='/discussion/'+idea.id
+      if(['Upcoming','Live'].includes(state))node('a','Host audio on meeting page',item).href='/discussion/'+idea.id+'?host=1'
       if(['Upcoming','Live'].includes(state))action(item,'Cancel meeting',()=>ask(IDEAS+model,{type:'cancel',id:idea.id}),'Confirm cancellation')
     }else if(model){
       const update=node('details','',item)

@@ -1,3 +1,4 @@
+import {broadcast} from '../netlify/functions/broadcast.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {memory} from './store.js'
@@ -287,4 +288,34 @@ test('hosting requires owner access, rejects overlaps and retains cancellations'
     assert.equal(result.meeting.cancelled,true)
     assert.equal((await admin(invitation)).status,200)
   }finally{delete process.env.ADMIN_PASSWORD}
+})
+
+test('broadcast requires owner, live schedule and the approved socket',async t=>{
+  const old=process.env.ADMIN_PASSWORD
+  process.env.ADMIN_PASSWORD='broadcast-local-test'
+  t.after(()=>{if(old===undefined)delete process.env.ADMIN_PASSWORD
+    else process.env.ADMIN_PASSWORD=old})
+  const store=memory(),id=crypto.randomUUID(),challenge=crypto.randomUUID()
+  const meeting={start:Date.now()+60000,minutes:20}
+  const save=()=>store.set('bng1',[{id,meeting}])
+  const call=(type,token=challenge,admin=false)=>broadcast(new Request('https://localhost/',{
+    method:'POST',body:JSON.stringify({type,id,challenge:token}),
+    headers:admin?{Authorization:'Bearer '+process.env.ADMIN_PASSWORD}:{}
+  }),store)
+  await save()
+  assert.equal((await call('grant',challenge,true)).status,403)
+  meeting.start-=120000
+  await save()
+  assert.equal((await call('grant')).status,401)
+  assert.equal((await call('check')).status,403)
+  assert.equal((await call('grant',challenge,true)).status,200)
+  assert.equal((await call('check',crypto.randomUUID())).status,403)
+  assert.deepEqual(await (await call('check')).json(),{end:meeting.start+1200000})
+  meeting.cancelled=true
+  await save()
+  assert.equal((await call('check')).status,403)
+  meeting.cancelled=false
+  meeting.start-=1200000
+  await save()
+  assert.equal((await call('check')).status,403)
 })

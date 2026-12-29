@@ -1,3 +1,4 @@
+import {player} from './broadcast.js'
 import {topics} from './topics.js'
 
 export const walkStops=topics.filter(t=>['project-music','project-heritage','project-arts','project-evening','project-terraces'].includes(t.id))
@@ -24,12 +25,15 @@ export function startWalk({row,arrive,leave,discuss,available}){
   const meeting=row?.meeting
   let index=Math.max(stopAt(meeting),0)
   const state=()=>meetingState(meeting)
+  let removePlayer
   function display(){
     const stop=walkStops[index]
     name.textContent=state()+' · '+(index+1)+'/'+walkStops.length+' · '+stop.place
     previous.disabled=index===0
     next.disabled=index===walkStops.length-1
     const live=stopAt(meeting)
+    if(live>=0)removePlayer??=player(panel,row.id)
+    else if(removePlayer){removePlayer();removePlayer=null}
     catchUp.hidden=live<0||index===live
     if(!catchUp.hidden)catchUp.textContent='Join group at '+walkStops[live].place
     link.hidden=!available(row?.id||stop.id)
@@ -53,5 +57,5 @@ export function startWalk({row,arrive,leave,discuss,available}){
   panel.hidden=false
   go(index)
   const timer=setInterval(display,5000)
-  return ()=>{clearInterval(timer);panel.hidden=true;panel.replaceChildren()}
+  return ()=>{clearInterval(timer);removePlayer?.();panel.hidden=true;panel.replaceChildren()}
 }

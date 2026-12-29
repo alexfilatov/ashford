@@ -126,8 +126,25 @@ function historyFor(row){
     add(item,'p',entry.text)
   }
 }
+import {player} from './broadcast.js'
+let removePlayer
+function audioPanel(row){
+  const box=$('broadcast')
+  box.hidden=!row?.meeting||meetingState(row.meeting)!=='Live'
+  if(box.hidden){
+    removePlayer?.()
+    removePlayer=null
+    box.replaceChildren()
+  }else if(!removePlayer){
+    const host=new URLSearchParams(location.search).get('host')==='1'&&!!sessionStorage.owner
+    add(box,'h2',host?'Host audio':'Town hall audio')
+    add(box,'p',host?'Your microphone will be public. Keep this page visible while broadcasting.':'Listen without a microphone. Ask questions in the comments below.')
+    removePlayer=player(box,row.id,host)
+  }
+}
 function thread(){
   current=rows.find(r=>r.id===id)
+  audioPanel(current)
   $('discussion').hidden=!current
   if(!current){
     $('message').textContent='This discussion is unavailable. '

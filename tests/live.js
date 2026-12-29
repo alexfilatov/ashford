@@ -102,3 +102,15 @@ test('voice requires two nearby opt-ins, routes privately and closes on separati
   assert.deepEqual(b.links,[])
   assert.deepEqual(a.links,[])
 })
+
+test('town hall listeners cannot transmit audio', {timeout:5000},async()=>{
+  const ws=new WebSocket(url+'/broadcast/'+crypto.randomUUID(),{headers:{Origin:'http://127.0.0.1:8123'}})
+  ws.onopen=()=>ws.send('listen')
+  const received=[]
+  ws.onmessage=({data})=>{
+    received.push(data)
+    ws.send(new Uint8Array(3200))
+  }
+  await new Promise(resolve=>ws.onclose=resolve)
+  assert.deepEqual(received,['waiting'])
+})

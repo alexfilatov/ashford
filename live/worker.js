@@ -1,3 +1,5 @@
+import {BroadcastRoom} from './broadcast.js'
+const meeting=req=>new URL(req.url).pathname.match(/^\/broadcast\/([a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})$/)?.[1]
 import {DurableObject} from 'cloudflare:workers'
 import {GESTURES,allowed,cleanName,cleanPlace} from './rules.js'
 import {pairWalkers,signal} from './voice.js'
@@ -7,7 +9,7 @@ export default {
   fetch(req,env){
     if(req.headers.get('Upgrade')!=='websocket')return new Response('Ashford Together live server')
     if(!allowed(req.headers.get('Origin')))return new Response('Not allowed',{status:403})
-    return env.TOWN.get(env.TOWN.idFromName('ashford'),{locationHint:'weur'}).fetch(req)
+    return env.TOWN.get(env.TOWN.idFromName(meeting(req)||'ashford'),{locationHint:'weur'}).fetch(req)
   }
 }
 
@@ -21,6 +23,8 @@ export class Town extends DurableObject{
   }
   open(){return this.ctx.getWebSockets().filter(ws=>ws.readyState===WebSocket.OPEN)}
   async fetch(req){
+    const idForAudio=meeting(req)
+    if(idForAudio)return (this.room??=new BroadcastRoom()).connect(idForAudio,this.env)
     const [client,ws]=Object.values(new WebSocketPair()),address=req.headers.get('CF-Connecting-IP')||'local'
     const here=this.open()
     if(here.length>=MOST||this.ctx.getWebSockets(address).length>=PER_ADDRESS){
