@@ -1076,7 +1076,7 @@ function updateThread(){
   root.replaceChildren()
   const byline=r=>r.name+' · '+new Date(r.created).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})
   node('h1',row.title,root)
-  if(!legacy)node('small',locationText(row.point)+' · ',root)
+  if(!legacy)node('small',(row.place||locationText(row.point))+' · ',root)
   node('small',row.project?'Ashford Together · Discussion starter':byline(row),root)
   node('p',row.text,root)
   const actions=node('div','',root,'actions')
@@ -1088,6 +1088,7 @@ function updateThread(){
     vote.disabled=false
   }
   if(!legacy)node('button','Take me there',actions).onclick=()=>{
+    if(!area)return notify('The map is still loading. Please try again in a moment.')
     const [x,,z]=row.point
     leap(()=>walkTo(x,z))
   }
