@@ -140,5 +140,7 @@ test('live names and places are checked',()=>{
   assert.deepEqual(cleanPlace([1.234,2,3,4,0]),[1.23,2,3,4,0])
   for(const bad of [[1,2,3,4],[1e9,0,0,0,0],[0,0,0,0,NaN],{},'x'])assert.equal(cleanPlace(bad),undefined)
   assert.ok(allowed('https://ashford-together.netlify.app')&&allowed('http://127.0.0.1:8123'))
+  assert.ok(allowed('https://ashfordtogether.co.uk')&&allowed('https://www.ashfordtogether.co.uk'))
+  assert.ok(!allowed('https://ashfordtogether.co.uk.evil.com')&&!allowed('https://evil-ashfordtogether.co.uk')&&!allowed('http://ashfordtogether.co.uk'))
   assert.ok(!allowed('https://ashford-together.netlify.app.evil.com')&&!allowed('https://evil.com')&&!allowed(null))
 })

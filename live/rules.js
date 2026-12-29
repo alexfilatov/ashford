@@ -1,5 +1,5 @@
 export const GESTURES=['wave','point','cheer']
-const SITE=/^https:\/\/([\w-]+--)?ashford-together\.netlify\.app$|^http:\/\/(localhost|127\.0\.0\.1):\d+$/
+const SITE=/^https:\/\/([\w-]+--)?ashford-together\.netlify\.app$|^https:\/\/(www\.)?ashfordtogether\.co\.uk$|^http:\/\/(localhost|127\.0\.0\.1):\d+$/
 export const allowed=origin=>SITE.test(origin||'')
 
 // Names float over characters that children may see, so unsuitable ones are refused.
