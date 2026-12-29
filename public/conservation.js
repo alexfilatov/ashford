@@ -20,12 +20,13 @@ function photograph(path,render){
 
 // Keep the reference studies' perspective corrections and the original
 // doorway positions, including the entrance spanning two panels at H&B.
-function study(group,[,file,l,r,top,corners],width,height,render){
+// A straight-on texture can override the guide's street-level photograph.
+function study(group,[,file,l,r,top,corners,texture],width,height,render){
   const geometry=new T.PlaneGeometry((r-l)*width,(1-top)*height)
   for(const [i,k] of [0,1,3,2].entries()){
     geometry.attributes.uv.setXY(i,corners[2*k],1-corners[2*k+1])
   }
-  const mesh=new T.Mesh(geometry,photograph('/comparisons/'+file+'-proposal.jpg',render))
+  const mesh=new T.Mesh(geometry,photograph(texture??'/comparisons/'+file+'-proposal.jpg',render))
   mesh.position.set((l+r-1)*width/2,(1-top)*height/2,.16)
   mesh.userData.action='shopfront-guide'
   group.add(mesh)

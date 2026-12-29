@@ -147,6 +147,11 @@ test('future panels face the street and stay within the image',t=>{
     frontage(group,name,8,10,()=>{})
     const study=shopReview[name]?.[0]==='study'
     assert.equal(group.children.length,Number(study)+Number(!!photos[name]),name)
+    if(shopReview[name]?.[1]==='health'){
+      const texture=shopReview[name][6]
+      assert.equal(readFileSync('public'+texture).readUInt16BE(0),0xffd8)
+      assert.deepEqual([...group.children[0].geometry.attributes.uv.array],[0,1,1,1,0,0,1,0])
+    }
     for(const mesh of group.children){
       const {uv,position}=mesh.geometry.attributes
       assert.ok(uv.array.every(f=>f>=0&&f<=1),name)

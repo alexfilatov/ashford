@@ -113,7 +113,9 @@ occlusion exclusions are in the generator. Sign positions refer to those wall ID
 The High Street review in `public/shop-review.js` uses the mesh names from
 `public/venues.js`. Unreviewed walls keep their original architecture. The six
 design studies use UV corners in clockwise order from the upper left of each
-proposal. Their August 2024 Google Street View source cameras are 14 (health),
+proposal. Holland & Barrett uses a separate straight-on texture in the
+model so the guide's foreground pedestrian remains outside the scene.
+Their August 2024 Google Street View source cameras are 14 (health),
 10 (bakery), 32 (optics), 42 (café), 46 (barber) and 47 (cakes).
 In Possible future, `public/frontage-photos.js` maps each reviewed mesh or
 side street wall ID to a JPEG in `public/frontages`. Sheets 0–9 and 13 use

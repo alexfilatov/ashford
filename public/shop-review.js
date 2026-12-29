@@ -39,7 +39,7 @@ export const shopReview={
   "Photostreet-51-380788640-0": ["photo"],
   "Photostreet-07-1348962190-0": ["photo"],
   "Photostreet-09-r13378414-17": ["photo"],
-  "Photostreet-15-849785171-1": ["study","health",0.468,1.342,0.393,[0.185,0.323,0.805,0.203,0.811,0.986,0.18,0.871]],
+  "Photostreet-15-849785171-1": ["study","health",0.468,1.342,0.393,[0,0,1,0,1,1,0,1],'/frontages/health.jpg'],
   "Photostreet-14-857781599-0": ["photo"],
   "Photostreet-28-4533731-11": ["photo"],
   "Photostreet-32-857781603-1": ["study","optics",0,1,0.564,[0.18,0.33,0.808,0.26,0.84,0.985,0.188,0.99]],
