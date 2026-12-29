@@ -61,10 +61,28 @@ function resize(){
 function tips(){
   const tap=touch.matches?'Tap':'Click'
   const idea=future?tap+' a surface to add an idea':tap+' anywhere to add an idea, or ⓘ for a shop'
-  hint.textContent=!walking?'Drag to rotate · '+(future?'Pinch or scroll to zoom · '+idea:'Zoom in to see the ⓘ on each shop · '+tap+' anywhere else to add an idea'):
-    touch.matches?'Push the stick further to run · Drag to look · '+idea:'WASD to move · Shift to run · Space to jump · M for map · '+idea
+  hint.textContent=!walking?touch.matches?'Pinch to zoom · Tap to add an idea':'Drag to rotate · '+(future?'Scroll to zoom · '+idea:'Zoom in to see the ⓘ on each shop · '+tap+' anywhere else to add an idea'):
+    touch.matches?'Drag to look · Tap to add an idea':'WASD to move · Shift to run · Space to jump · M for map · '+idea
+}
+// On a phone the hint leaves once there has been time to read it, and returns when it changes.
+let hintTimer
+new MutationObserver(()=>{
+  hint.classList.remove('read')
+  clearTimeout(hintTimer)
+  hintTimer=setTimeout(()=>{if(town)hint.classList.add('read')},5500)
+}).observe(hint,{childList:true})
+// On a phone, search and the gestures each open from one button.
+function unfold(button,open){
+  button.setAttribute('aria-expanded',open)
+  if(button.id==='find')document.body.classList.toggle('searching',open)
+  else $('#gestures').classList.toggle('open',open)
+}
+for(const button of [$('#find'),$('#social')])button.onclick=()=>{
+  unfold(button,button.getAttribute('aria-expanded')!=='true')
+  if(document.body.classList.contains('searching'))$('#search').focus()
 }
 function reset(walk=false){
+  unfold($('#find'),false)
   focusPoint=null
   walking=walk
   keys.clear()
@@ -140,7 +158,7 @@ function arrive(x,z,X,Z,tilt=.1){
 // Look straight at a wall, clear of the open panel. Returns a way back to the earlier view.
 function faceWall(centre,nx,nz,width,height){
   const before={walking,yaw,pitch,distance,target:target.clone(),eye:eye.clone()}
-  const w=canvas.clientWidth,h=canvas.clientHeight,small=innerWidth<=850
+  const w=canvas.clientWidth,h=canvas.clientHeight,small=innerWidth<=850&&innerHeight>500
   // The part of the screen the panel leaves free.
   const freeW=small||panel.hidden?w:w-400,freeH=small&&!panel.hidden?Math.max(120,h-innerHeight*.6):h
   reset()
@@ -312,6 +330,7 @@ function pan(dx,dy){
 let moved=false,origin
 const gap=()=>{const [a,b]=fingers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1}
 canvas.onpointerdown=e=>{
+  unfold($('#find'),false)
   canvas.setPointerCapture(e.pointerId)
   fingers.set(e.pointerId,e)
   origin=e
@@ -330,7 +349,8 @@ canvas.onpointermove=e=>{
   const multi=fingers.size===2, before=multi?gap():1
   fingers.set(e.pointerId,e)
   const dx=e.clientX-old.clientX,dy=e.clientY-old.clientY
-  if(!walking&&(multi||e.shiftKey||e.buttons===2)){
+  if(walking&&multi)zoom(before/gap())
+  else if(!walking&&(multi||e.shiftKey||e.buttons===2)){
     pan(dx/(multi?2:1),dy/(multi?2:1))
     if(multi)zoom(before/gap())
   }else{
@@ -393,7 +413,11 @@ window.onresize=()=>{resize();render()}
 const keyName=e=>({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'}[e.key]||e.key.toLowerCase())
 window.onkeydown=e=>{
   if($('#voice-dialog').open||$('#vision-intro').open||$('#welcome').open)return
-  if(e.key==='Escape'){closePanel();$('#matches').hidden=true}
+  if(e.key==='Escape'){
+    closePanel()
+    $('#matches').hidden=true
+    if(document.body.classList.contains('searching')){unfold($('#find'),false);$('#find').focus()}
+  }
   if(e.target.matches('input,textarea,select'))return
   if(!walking||!panel.hidden||$('#atlas').open||e.ctrlKey||e.metaKey||e.altKey)return
   const k=keyName(e)
@@ -686,7 +710,12 @@ function setupSearch(){
     matches.hidden=true
     hint.textContent='Tap anywhere to add an idea, or ⓘ for a shop'
     render()
-    if(shop)business(shop)
+    if(shop){
+      business(shop)
+      // Move the place out from behind the panel.
+      innerWidth<=850&&innerHeight>500?pan(0,-canvas.clientHeight*.25):pan(-170,0)
+      render()
+    }
   }
   area.stops=[]
   for(const [label,name] of [['High Street','Bandstand'],['Station','Ashford International'],['Victoria Park','Victoria Park'],['Stour Centre','The Stour Centre'],['Warren Retail Park','Warren Retail Park'],['Hythe Road','Hythe Road'],['West Street','West Street']]){
