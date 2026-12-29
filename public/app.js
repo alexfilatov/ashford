@@ -878,7 +878,7 @@ function showFuturePlan(selectedAction){
     button.onclick=()=>{
       showFuturePlan(action)
       if(action.where){
-        const stop={odeon:views['Former Odeon'],valeries:views['Valerie’s'],'late-opening':[-103,-20,-103,-12],'business-mix':[-137,-35,-136,-27],'pedestrian-street':[103,23,130,26],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
+        const stop={odeon:views['Former Odeon'],valeries:views['Valerie’s'],'late-opening':[-103,-20,-103,-12],'business-mix':[-137,-35,-136,-27],'pedestrian-street':[103,23,130,26],'one-floor':[124,19,108,16],'dog-friendly':[99,14.5,93,12],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
         arrive(...stop[action.id])
       }
     }

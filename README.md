@@ -91,6 +91,8 @@ The district index in public/tiles/district.json contains 8 m terrain samples, s
 
 Run `survey/paving.py` after changing street furniture or kerbs. It checks tree pits, benches and bollards against the road and parking bays and generates `public/surfaces.png` and `public/grain.png`. The shader in `public/paving.js` combines the street plan with repeating herringbone brick, stone and asphalt textures. Kerbs and markings are estimates from the panoramas.
 
+In Possible future one stone covers the whole street. `survey/floor.py` writes its two patterns to `public/floor.png`, and `public/floor.js` holds the middle line, the width of the middle band and the colours. `public/dogs.js` places the dogs, water bowls, bins and lead posts.
+
 The fountain, 20 benches and bollards are built by `survey/street.py`. Panoramas 41–43 show a recessed tiled basin with a metal grate and no visible jet. The fountain position, seat locations and dimensions are approximate. Scene metadata carries their walking boundaries and the 56 central tree locations into the viewer. `public/trees.js` builds branching trunks and instanced leaf sprays for those trees. Low LiDAR readings under the crowns are supplemented by estimated heights from the street views. The outer district keeps its simplified trees.
 
 The local correction in `survey/footprints.py` closes the gap between 25 and 27 High Street in the mesh, panorama projection and walking map. The original OSM outlines remain in `survey/features.json`. Panorama 43 and the LiDAR roof heights show continuous coverage here. The rear boundary is estimated.

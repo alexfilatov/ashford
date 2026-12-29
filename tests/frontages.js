@@ -261,3 +261,43 @@ test('Valerie’s has its own conservation and courtyard access proposal',t=>{
   assert.equal(group.children[0].userData.action,'valeries')
   for(const id of ['valeries','odeon'])assert.ok(actions.find(action=>action.id===id)?.where)
 })
+
+import {course,from,length,middle} from '../public/floor.js'
+import {dogs,walkers,bowls,bins,posts,dogFriendly} from '../public/dogs.js'
+
+const inside=(x,z,ring)=>{
+  let hit=false
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [a,b]=ring[i],[c,d]=ring[j]
+    if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)hit=!hit
+  }
+  return hit
+}
+
+test('the floor follows the middle of the street without jumps',()=>{
+  const data=course(),{core}=JSON.parse(readFileSync('public/tiles/district.json'))
+  assert.equal(data.length,length*4)
+  assert.ok(data.every(Number.isFinite))
+  for(let i=1;i<length;i++){
+    const step=data[i*4+2]-data[i*4-2]
+    assert.ok(step>=1&&step<1.2,'Distance at '+(from+i))
+    assert.ok(Math.abs(data[i*4+1]-data[i*4-3])<.06,'Bend at '+(from+i))
+  }
+  for(const [x,z,half] of middle)if(x>-170)for(const s of [-1,1]){
+    assert.ok(!core.some(ring=>inside(x,z+s*half,ring)),'Middle band enters a building at '+x)
+  }
+})
+
+test('dogs and their fittings stand clear of buildings and the walking route',()=>{
+  const {core}=JSON.parse(readFileSync('public/tiles/district.json')),data=course(),obstacles=[]
+  for(const [x,z] of [...dogs,...walkers,...bowls,...bins,...posts]){
+    assert.ok(!core.some(ring=>inside(x,z,ring)),x+', '+z)
+  }
+  for(const [x,z] of [...walkers,...bowls,...bins,...posts]){
+    const i=Math.round(x-from)*4
+    assert.ok(Math.abs(z-data[i])>data[i+3]-.5,'In the walking route: '+x+', '+z)
+  }
+  dogFriendly({ground:()=>0,base:()=>{},put:(shape,col,...n)=>assert.ok(col&&n.slice(0,6).every(Number.isFinite)),obstacles})
+  assert.equal(obstacles.length,dogs.length+2*walkers.length+bowls.length+bins.length+posts.length)
+  for(const id of ['one-floor','dog-friendly'])assert.ok(actions.find(a=>a.id===id)?.where)
+})

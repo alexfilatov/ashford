@@ -1,4 +1,5 @@
 import {garden} from './garden.js'
+import {dogFriendly} from './dogs.js'
 import {lateOpening} from './late-opening.js'
 import {frontage} from './conservation.js'
 import * as T from 'three'
@@ -159,6 +160,7 @@ export function futureStreet(scene,town,ground,render){
     }
   }
   garden({seated,root,ground,put,base,obstacles,box,round,ball,lit,illuminate})
+  dogFriendly({root,ground,base,put,box,round,ball,obstacles})
   for(const [x,z,a,style] of terraces){
     const y=ground(x,z)
     illuminate(x,z)

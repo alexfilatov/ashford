@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {floorCourse,floorShader} from './floor.js'
 
 // The surface plan stores two 200 m strips one above the other. Grain is
 // sampled in metres, independently of the plan's five-centimetre pixels.
@@ -9,20 +10,27 @@ export function streetPaving(material,render){
   plan.flipY=grain.flipY=false
   grain.wrapS=grain.wrapT=T.RepeatWrapping
   plan.anisotropy=grain.anisotropy=8
-  const streetPlan={value:plan}
+  const streetPlan={value:plan},newFloor={value:0},floorGrain={value:grain}
   let plaza
   material.userData.setFuture=on=>{
     if(on&&!plaza){
       plaza=loader.load('/promenade.png',render)
       plaza.flipY=false
       plaza.anisotropy=8
+      const stone=loader.load('/floor.png',render)
+      stone.flipY=false
+      stone.wrapS=stone.wrapT=T.RepeatWrapping
+      stone.anisotropy=16
+      floorGrain.value=stone
     }
     streetPlan.value=on?plaza:plan
+    newFloor.value=on?1:0
   }
+  const course={value:floorCourse()}
   material.onBeforeCompile=shader=>{
-    shader.uniforms.streetPlan=streetPlan
+    Object.assign(shader.uniforms,{streetPlan,newFloor,floorGrain,course})
     shader.uniforms.surfaceGrain={value:grain}
-    shader.fragmentShader='uniform sampler2D streetPlan, surfaceGrain;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+    shader.fragmentShader='uniform sampler2D streetPlan, surfaceGrain, floorGrain;\nuniform highp sampler2D course;\nuniform float newFloor;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
       #include <map_fragment>
       vec2 p=(vMapUv-.5)*vec2(424.,216.);
       float row=p.y-.225*p.x+32.;
@@ -49,6 +57,7 @@ export function streetPaving(material,render){
       float grain=(aggregate-.5)*(.38+.72*tar)+weather*.38+chips*tar*1.45;
       grain+=clay*(brick-.50)*1.23+granite*(sett-.50)*1.13;
       vec3 albedo=pow(surface*max(.42,1.+grain),vec3(2.2));
+      ${floorShader}
       diffuseColor.rgb=mix(diffuseColor.rgb,albedo,weight);
     `)
   }
