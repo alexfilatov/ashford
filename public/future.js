@@ -1,3 +1,4 @@
+import {shopPlants} from './shop-plants.js'
 import {garden} from './garden.js'
 import {dogFriendly} from './dogs.js'
 import {lateOpening} from './late-opening.js'
@@ -84,6 +85,7 @@ export function futureStreet(scene,town,ground,render){
     wall.geometry.computeBoundingBox()
     const group=new T.Group()
     group.name='Future-'+name
+    group.userData.width=width
     group.applyMatrix4(frame.matrix)
     const height=(odeon?extent.max.y:wall.geometry.boundingBox.max.y)-y
     frontage(group,name,width,height,render)
@@ -215,6 +217,7 @@ export function futureStreet(scene,town,ground,render){
       bulb(i*.24,h-.05,-.58,.081)
     }
   }
+  shopPlants({root,ground,base,put,round,ball,obstacles})
   for(const {shape,mat,items} of batches.values()){
     const mesh=new T.InstancedMesh(shape,mat,items.length)
     items.forEach(([matrix,col],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(col))})

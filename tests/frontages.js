@@ -262,6 +262,33 @@ test('Valerie’s has its own conservation and courtyard access proposal',t=>{
   for(const id of ['valeries','odeon'])assert.ok(actions.find(action=>action.id===id)?.where)
 })
 
+import {planting} from '../public/planting.js'
+import {shopPlants} from '../public/shop-plants.js'
+
+test('planting follows surveyed wall orientation and leaves key entrances clear',()=>{
+  const root=new T.Group(),obstacles=[]
+  for(const [name,[type,...positions]] of Object.entries(planting)){
+    assert.ok(venues[name],name)
+    assert.ok(['olive','bay','green','herb','rose','lavender'].includes(type))
+    assert.ok(positions.every(u=>u>0&&u<1))
+    const wall=new T.Group()
+    wall.name='Future-'+name
+    wall.userData.width=10
+    wall.rotation.y=Math.PI/2
+    root.add(wall)
+  }
+  shopPlants({root,ground:()=>0,obstacles,base:()=>{},put:()=>{}})
+  assert.equal(obstacles.length,Object.values(planting).reduce((n,row)=>n+row.length-1,0))
+  assert.ok(obstacles.every(([x,z,r])=>x>r&&x<.7&&Math.abs(z)<5))
+  for(const [wall,left,right] of [
+    ['43-444769365-3',.49,.68], // Valerie’s courtyard
+    ['15-849785171-1',.35,.65], // Holland & Barrett
+    ['40-356000205-3',.5,1],['39-356000205-3',0,.5] // theatre entrance
+  ]){
+    assert.ok(planting['Photostreet-'+wall].slice(1).every(u=>u<left||u>right))
+  }
+})
+
 import {course,from,length,middle} from '../public/floor.js'
 import {dogs,walkers,bowls,bins,posts,dogFriendly} from '../public/dogs.js'
 
