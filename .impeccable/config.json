@@ -98,6 +98,15 @@
         ],
         "createdAt": "2026-12-29T14:45:51.000Z",
         "reason": "Agent: verified light page with no desktop shadow and a downward 12px offset, 17% opacity mobile menu shadow."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "public/community.html"
+        ],
+        "createdAt": "2026-12-29T17:43:15.902Z",
+        "reason": "Agent: verified the light Community page has no desktop shadow. The only mobile shadow is a 12px downward offset at 17% opacity beneath the open navigation menu."
       }
     ]
   }
