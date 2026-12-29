@@ -14,12 +14,13 @@ import {people} from './people.js'
 import {actions as futureActions} from './vision.js'
 import {futureStreet} from './future.js'
 import {at as shopAt,near as shopsNear,show as showShop} from './businesses.js'
+import {shopMarks} from './marks.js'
 import { GLTFLoader } from './vendor/examples/jsm/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), hint=$('#hint'), panel=$('aside'), section=$('section')
 const legacy=new URLSearchParams(location.search).has('legacy')
 $("#versions").hidden=legacy
-let updateStreets,area,focusPoint,photos,crowd
+let updateStreets,area,focusPoint,photos,crowd,marks
 const limits=legacy?[100,56]:[212,108]
 const dataset=legacy?null:await fetch('/places.json').then(r=>r.json())
 // The street still works without the business details.
@@ -57,6 +58,12 @@ function resize(){
   if(v?.enabled)camera.setViewOffset(w,h,v.offsetX*w/v.fullWidth,v.offsetY*h/v.fullHeight,w,h)
   camera.updateProjectionMatrix()
 }
+function tips(){
+  const tap=touch.matches?'Tap':'Click'
+  const idea=future?tap+' a surface to add an idea':tap+' anywhere to add an idea, or ⓘ for a shop'
+  hint.textContent=!walking?'Drag to rotate · '+(future?'Pinch or scroll to zoom · '+idea:'Zoom in to see the ⓘ on each shop · '+tap+' anywhere else to add an idea'):
+    touch.matches?'Push the stick further to run · Drag to look · '+idea:'WASD to move · Shift to run · Space to jump · M for map · '+idea
+}
 function reset(walk=false){
   focusPoint=null
   walking=walk
@@ -83,7 +90,7 @@ function reset(walk=false){
   }
   camera.far=legacy?Math.max(1200,distance*2):12000
   camera.updateProjectionMatrix()
-  hint.textContent=walk?(touch.matches?'Push the stick further to run · Drag to look · Tap a shop or the street':'WASD to move · Shift to run · Space to jump · M for map · Click a shop or the street'):'Drag to rotate · Pinch or scroll to zoom · Tap a shop or the street'
+  tips()
   scene.background=legacy?walk?new T.Color(0xc8e4ee):null:future?evening.sky:sky
   scene.fog=walk?new T.FogExp2(legacy?0xc8e4ee:future?0x84768b:0xd5ded8,.006):null
   if(!town)hint.textContent='Loading High Street…'
@@ -111,6 +118,7 @@ function setVersion(value,explain=true){
   ambient.intensity=future?1.05:1.85
   if(!legacy){scene.background=future?evening?.sky:sky;if(scene.fog)scene.fog.color.set(future?0x84768b:0xd5ded8)}
   document.body.classList.toggle('future-view',future)
+  tips()
   const url=new URL(location.href)
   future?url.searchParams.set('vision','future'):url.searchParams.delete('vision')
   history.replaceState(null,'',url)
@@ -201,6 +209,7 @@ function render(){
   const near=walking?.08:Math.max(.08,distance/1000)
   if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix()}
   crowd?.place(camera,canvas,walking)
+  marks?.place(camera,canvas.clientHeight,!future&&mode!=='photo')
   renderer.render(scene,camera)
   const labels=$('#districtLabels')
   labels.hidden=walking||distance<1250||!area||!panel.hidden
@@ -258,6 +267,8 @@ function pins(){
 }
 function pick(e){
   if(!town||mode==='photo')return
+  const shop=marks?.at(e,camera,canvas,town)
+  if(shop)return business(shop)
   const r=canvas.getBoundingClientRect()
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
   const hit=ray.intersectObject(town,true)[0]
@@ -268,11 +279,6 @@ function pick(e){
       const id=upperAt!==undefined&&shop.uv.y>upperAt?'whole-front':action
       return showFuturePlan(futureActions.find(a=>a.id===id))
     }
-  }
-  // In Today a wall opens the shop behind it. Pavements and roofs still start an idea.
-  if(hit&&!future&&hit.face&&Math.abs(hit.face.normal.clone().transformDirection(hit.object.matrixWorld).y)<.5){
-    const shop=shopAt(trade.businesses,hit.point.x,hit.point.z)
-    if(shop)return business(shop,hit)
   }
   if(hit&&(legacy||radius(hit.point.x,hit.point.z)<=1000))compose(hit.point.toArray().map(n=>+n.toFixed(3)),hit)
 }
@@ -313,7 +319,12 @@ canvas.onpointerdown=e=>{
 }
 canvas.onpointermove=e=>{
   const old=fingers.get(e.pointerId)
-  if(!old)return
+  if(!old){
+    const shop=e.pointerType==='mouse'&&marks?.at(e,camera,canvas,town)
+    canvas.style.cursor=shop?'pointer':''
+    canvas.title=shop?'About '+shop.name:''
+    return
+  }
   if(Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>4)moved=true
   if(!moved)return
   const multi=fingers.size===2, before=multi?gap():1
@@ -583,6 +594,7 @@ load().then(model=>{
     crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,jacket:person.jacket,changed:()=>{if($('#atlas').open)chart()}})
     $('#gestures').hidden=!walking
     setupSearch()
+    marks=shopMarks(scene,trade.businesses,floor,free,town)
     const review=new URLSearchParams(location.search).get('review')
     if(review&&sessionStorage.owner)photos.review(review)
     render()
@@ -594,6 +606,8 @@ load().then(model=>{
 }).catch(()=>hint.textContent='Model unavailable. Reload to try again.')
 
 function locationText([x,_,z]){
+  const shop=shopAt(trade.businesses,x,z)
+  if(shop)return 'At '+shop.name
   const near=dataset.places.map(p=>[Math.hypot(x-p.point[0],z-p.point[1]),p]).sort((a,b)=>a[0]-b[0])[0]
   return near[0]<15?'Near '+near[1].name:'Grid E '+Math.round(601030+x)+' N '+Math.round(142805-z)
 }
@@ -670,7 +684,7 @@ function setupSearch(){
     input.value=''
     input.blur()
     matches.hidden=true
-    hint.textContent='Walk nearby, or tap a shop or the street'
+    hint.textContent='Tap anywhere to add an idea, or ⓘ for a shop'
     render()
     if(shop)business(shop)
   }
@@ -986,15 +1000,15 @@ function compose(point,hit){
   }
   formFor('idea')
 }
-// Who trades here now. hit is the tapped wall, if there was one.
-function business(shop,hit){
+// Who trades here now.
+function business(shop){
   openPanel('business')
   draft=null
   selected=null
   pins()
   const [x,z]=shop.point
   showShop(section,shop,{shops:trade.businesses,checked:trade.checked,open:s=>business(s),
-    suggest:()=>compose(hit?hit.point.toArray().map(n=>+n.toFixed(3)):[x,+(floor(x,z)+1.5).toFixed(3),z],hit)})
+    suggest:()=>compose([x,+(floor(x,z)+1.5).toFixed(3),z])})
 }
 function detail(id){
   openPanel('detail')

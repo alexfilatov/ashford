@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {places} from '../public/marks.js'
 import {week,spell,status,at,mapLink} from '../public/businesses.js'
 const {businesses}=JSON.parse(readFileSync('public/businesses.json'))
 
@@ -39,4 +40,10 @@ test('O₂ opens from its own shopfront',()=>{
   const shop=at(businesses,-133.7,-39.9)
   assert.equal(shop.osm,'node/12847088772')
   assert.ok(shop.phone&&shop.website&&shop.hours&&shop.social.facebook)
+})
+test('each shopfront side has one mark, held over the pavement',()=>{
+  const [[x,z,nx,nz],...rest]=places(businesses.find(b=>b.name==='O₂'))
+  assert.equal(rest.length,0)
+  assert.ok(Math.hypot(x+133.7,z+39.9)<.2&&nz>.8&&Math.abs(Math.hypot(nx,nz)-1)<1e-9)
+  for(const b of businesses.filter(b=>b.fronts))assert.ok(places(b).length>0&&places(b).length<4,b.name)
 })

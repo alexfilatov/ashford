@@ -52,7 +52,7 @@ function gap(shop,x,z){
   }))
 }
 export const near=(shops,x,z,reach)=>shops.map(shop=>[gap(shop,x,z),shop]).filter(r=>r[0]<=reach).sort((a,b)=>a[0]-b[0])
-// The shop at a tapped wall. Shops without a known front need more slack, but never beat one that has it.
+// The shop at a point on a wall. Shops without a known front need more slack, but never beat one that has it.
 export const at=(shops,x,z)=>(near(shops.filter(s=>s.fronts),x,z,1.2)[0]||near(shops.filter(s=>!s.fronts),x,z,5)[0])?.[1]
 export const mapLink=shop=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([shop.name.normalize('NFKC'),shop.address,'Ashford, Kent'].filter(Boolean).join(', '))
 
@@ -86,6 +86,8 @@ export function show(root,shop,{shops,checked,open,suggest}){
   }
   link('See it on Google Maps',mapLink(shop),root,'cta')
 
+  add('button','Add a comment or idea here',root,'card shop-idea').onclick=suggest
+
   const list=add('dl','',root,'shop-facts')
   const fact=(label,text,href)=>{add('dt',label,list);link(text,href,add('dd','',list))}
   if(shop.phone)fact('Phone',shown(shop.phone),'tel:'+shop.phone.replace(/\s/g,''))
@@ -113,7 +115,6 @@ export function show(root,shop,{shops,checked,open,suggest}){
   const missing=[!shop.hours&&'opening hours',!shop.phone&&'phone number',!shop.website&&!shop.social&&'website'].filter(Boolean)
   if(missing.length)add('p','We don’t have '+(missing.length>1?missing.slice(0,-1).join(', ')+' or '+missing.at(-1):missing[0])+' for this business yet. Google Maps may have more.',root,'shop-gap')
 
-  add('button','Suggest an idea for this place',root,'card').onclick=suggest
   const beside=near(shops,...shop.point,16).map(r=>r[1]).filter(s=>s!==shop).slice(0,3)
   if(beside.length){
     add('h3','Nearby')
