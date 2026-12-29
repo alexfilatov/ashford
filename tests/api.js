@@ -41,7 +41,7 @@ test('mapped locations have metre bounds and their own discussion history',async
   assert.equal((await call('bng1',[-1085.26,0,-17.96])).status,400)
   assert.deepEqual(await (await call('town')).json(),[])
   assert.equal((await call('town',[1,2,3])).status,200)
-  assert.deepEqual((await (await call('bng1')).json()).map(i=>i.point),[[-1085.25,0,-17.96],[500,0,0],[171,-1,21]])
+  assert.deepEqual((await (await call('bng1')).json()).filter(i=>!i.project).map(i=>i.point),[[-1085.25,0,-17.96],[500,0,0],[171,-1,21]])
 })
 
 test('district tiles reference valid footprints, roof faces and walls',async()=>{
@@ -143,4 +143,42 @@ test('live names and places are checked',()=>{
   assert.ok(allowed('https://ashfordtogether.co.uk')&&allowed('https://www.ashfordtogether.co.uk'))
   assert.ok(!allowed('https://ashfordtogether.co.uk.evil.com')&&!allowed('https://evil-ashfordtogether.co.uk')&&!allowed('http://ashfordtogether.co.uk'))
   assert.ok(!allowed('https://ashford-together.netlify.app.evil.com')&&!allowed('https://evil.com')&&!allowed(null))
+})
+
+import {discussion} from '../netlify/functions/discussion.mjs'
+import {topics} from '../public/topics.js'
+test('project questions start empty, share votes and replies, and respect moderation',async()=>{
+  const store=memory()
+  const call=async(body,visitor='a',headers={})=>handle(new Request('https://localhost/?model=bng1',{
+    method:body?'POST':'GET',body:body&&JSON.stringify(body),
+    headers:{'content-type':'application/json','x-visitor':visitor.repeat(36),...headers}
+  }),store)
+  const rows=await (await call()).json()
+  assert.equal(rows.length,10)
+  assert.ok(rows.every(r=>r.project&&!r.score&&!r.replies.length))
+  assert.equal(new Set(rows.map(r=>r.id)).size,topics.length)
+  assert.equal(await store.get('bng1'),undefined)
+  const {id}=rows[0]
+  await Promise.all([call({type:'vote',id,active:true}),call({type:'reply',id,text:'Keep the crossing clear.'},'b')])
+  const [thread]=await (await call(null,'b')).json()
+  assert.equal(thread.score,1)
+  assert.equal(thread.voted,false)
+  assert.equal(thread.replies.length,1)
+  process.env.ADMIN_PASSWORD='a-test-password'
+  try{
+    await call({type:'remove',id},'a',{authorization:'Bearer a-test-password'})
+    assert.ok(!(await (await call()).json()).some(r=>r.id===id))
+    assert.equal((await call({type:'vote',id,active:true})).status,404)
+  }finally{delete process.env.ADMIN_PASSWORD}
+})
+
+test('discussion link previews escape public text and handle deleted posts',async()=>{
+  const store=memory()
+  const page=id=>discussion(new Request('https://example.org/discussion/'+id),store)
+  assert.equal((await page('missing')).status,404)
+  assert.match(await (await page('project-music')).text(),/https:\/\/example.org\/discussions\/music.jpg/)
+  await store.set('bng1',[{id:'abc',title:'</title><script>alert(1)</script>',text:'" onload="x'}])
+  const html=await (await page('abc')).text()
+  assert.ok(html.includes('&lt;script&gt;'))
+  assert.ok(!html.includes('onload="x'))
 })

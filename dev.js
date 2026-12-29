@@ -1,3 +1,4 @@
+import {discussion} from './netlify/functions/discussion.mjs'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {memory} from './tests/store.js'
@@ -9,7 +10,7 @@ const store=memory()
 createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost:8123')
-    const run={'/.netlify/functions/ideas':handle,'/.netlify/functions/skins':skins}[url.pathname]
+    const run=url.pathname.startsWith('/discussion/')?discussion:{'/.netlify/functions/ideas':handle,'/.netlify/functions/skins':skins}[url.pathname]
     if(run){
       const body=[]
       for await(const chunk of req)body.push(chunk)

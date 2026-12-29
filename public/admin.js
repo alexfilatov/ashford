@@ -74,7 +74,7 @@ async function show(){
     const item=node('article','',root)
     node('strong',idea.title,item)
     node('p',idea.text,item)
-    node('small',idea.name+' · '+when(idea.created),item)
+    node('small',idea.project?'Ashford Together · Discussion starter':idea.name+' · '+when(idea.created),item)
     action(node('div','',item,'actions'),'Remove idea',()=>ask(IDEAS+model,{type:'remove',id:idea.id}),'Tap again to delete')
     for(const reply of idea.replies){
       const r=node('div','',item,'reply')

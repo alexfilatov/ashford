@@ -273,6 +273,7 @@ function render(){
 function pins(){
   $('#pins').replaceChildren()
   for(const row of [...ideas,...(draft?[{point:draft}]:[])]){
+    if(row.project&&row.id!==selected)continue
     const el=document.createElement('button')
     el.className='pin'
     el.textContent=row.id?'▲ '+row.score:'+'
@@ -609,6 +610,7 @@ load().then(model=>{
   reset(walking)
   renderer.shadowMap.autoUpdate=false
   requestAnimationFrame(tick)
+  openSharedIdea()
   if(!legacy)district(town,originalFloor,render).then(result=>{
     area=result
     sideStreets(town,floor,render).then(update=>{updateStreets=update;render()}).catch(console.error)
@@ -619,6 +621,7 @@ load().then(model=>{
     $('#gestures').hidden=!walking
     setupSearch()
     marks=shopMarks(scene,trade.businesses,floor,free,town)
+    if(new URLSearchParams(location.search).has('propose'))hint.textContent='Tap a building or the street to place your idea'
     const review=new URLSearchParams(location.search).get('review')
     if(review&&sessionStorage.owner)photos.review(review)
     render()
@@ -766,10 +769,10 @@ function setupSearch(){
 }
 // Walking overlays: mini-map, the idea within reach and the full map.
 let atlasScale=1,chart=()=>{}
-const spots=()=>ideas.map(row=>[row.point[0],row.point[2]])
+const spots=()=>ideas.filter(row=>!row.project).map(row=>[row.point[0],row.point[2]])
 function overlay(){
   const button=$('#nearby')
-  const close=walking&&panel.hidden&&ideas.map(row=>[Math.hypot(row.point[0]-eye.x,row.point[2]-eye.z),row]).sort((a,b)=>a[0]-b[0])[0]
+  const close=walking&&panel.hidden&&ideas.filter(row=>!row.project).map(row=>[Math.hypot(row.point[0]-eye.x,row.point[2]-eye.z),row]).sort((a,b)=>a[0]-b[0])[0]
   const shop=walking&&panel.hidden&&!future&&shopsNear(trade.businesses,eye.x,eye.z,7)[0]
   button.hidden=!shop&&(!close||close[0]>7)
   if(shop&&!(close?.[0]<=shop[0])){
@@ -848,6 +851,7 @@ async function sync(action){
     const changed=JSON.stringify(rows)!==JSON.stringify(ideas)
     ideas=rows
     $('#total').textContent=ideas.length
+    openSharedIdea()
     notify('')
     if(changed || (mode==='list' && !ideas.length)){
       pins()
@@ -956,11 +960,28 @@ function showFuturePlan(selectedAction){
   }
   node('small','These are proposed investigation steps. No business, funding, vehicle restriction, licence or works approval is implied.')
 }
+let sharedIdea=legacy?null:new URLSearchParams(location.search).get('idea')
+function openSharedIdea(){
+  if(!sharedIdea||!town||!online)return
+  const row=ideas.find(i=>i.id===sharedIdea)
+  sharedIdea=null
+  if(!row)return list()
+  if(row.view)arrive(...row.view)
+  else{
+    reset()
+    target.set(...row.point)
+    distance=36
+    if(innerWidth>850)pan(-170,0)
+    else pan(0,-canvas.clientHeight*.32)
+  }
+  detail(row.id)
+}
 function list(){
   openPanel('list')
   draft=null
   pins()
   node('h1','Community ideas')
+  if(!legacy)node('a','Browse and share discussions ↗').href='/community.html'
   node('p',!online?'Connecting to the community…':ideas.length?'Choose an idea to see it on the map.':'Be the first to suggest a change to High Street.')
   node('button','＋ Add an idea',section,'on').onclick=()=>{
     closePanel()
@@ -1056,7 +1077,7 @@ function updateThread(){
   const byline=r=>r.name+' · '+new Date(r.created).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})
   node('h1',row.title,root)
   if(!legacy)node('small',locationText(row.point)+' · ',root)
-  node('small',byline(row),root)
+  node('small',row.project?'Ashford Together · Discussion starter':byline(row),root)
   node('p',row.text,root)
   const actions=node('div','',root,'actions')
   const vote=node('button','▲ '+row.score+(row.voted?' Voted':' Vote'),actions)
@@ -1070,6 +1091,7 @@ function updateThread(){
     const [x,,z]=row.point
     leap(()=>walkTo(x,z))
   }
+  if(!legacy)node('a','Open discussion and share ↗',root).href='/discussion/'+encodeURIComponent(row.id)
   node('h3','Comments ('+row.replies.length+')',root)
   for(const reply of row.replies){
     const article=node('article','',root)

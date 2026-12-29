@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Propose changes to Ashford High Street, vote and join the conversation.">
+<title>Community | Ashford Together</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/community.css">
+</head>
+<body class="community">
+<header><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 27V14l8-7 8 7v13H2Zm8 0V16l10-11 10 11v11H10Z"/></svg><strong>Ashford <em>Together</em></strong></a>
+<nav id="site" popover aria-label="Main"><a href="/">High Street</a><a href="/community.html" aria-current="page">Community</a><a href="/idea.html">The idea</a><a href="/goals.html">Our goals</a><a href="/shops.html">Businesses</a><a href="/who.html">Who we are</a></nav>
+<div class="actions"><button id="menu" popovertarget="site" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button></div></header>
+<main>
+<div id="message" role="status">Loading discussions…</div>
+<div id="feedPage" hidden>
+<div class="heading">
+<div><h1>Community ideas</h1>
+<p>What would make you spend more time on Ashford High Street?</p></div>
+<button id="propose" class="primary">＋ Propose an idea</button>
+</div>
+<form id="proposal" hidden>
+<h2>What would you change?</h2>
+<label>Place<select name="place" required><option value="">Choose a landmark</option></select></label>
+<a href="/?propose=1">Pin a different spot in the 3D model ↗</a>
+<label>Idea title<input name="title" maxlength="90" required placeholder="Give your idea a short name"></label>
+<label>Describe your idea<textarea name="text" maxlength="1200" rows="4" required placeholder="Who would it help? How could we try it?"></textarea></label>
+<label>Display name (optional)<input name="name" maxlength="36" placeholder="Neighbour"></label>
+<p>Your post and display name will be public.</p>
+<button class="primary">Post idea</button> <button id="cancel" type="button">Cancel</button>
+</form>
+<div class="filters">
+<input type="search" id="query" placeholder="Search by idea or place" aria-label="Search ideas">
+<select id="filter" aria-label="Filter ideas"><option>All ideas</option><option>From residents</option><option>Unanswered</option><option>Saved</option></select>
+<select id="sort" aria-label="Sort ideas"><option>Latest activity</option><option>Newest</option><option>Most votes</option><option>Most comments</option></select>
+</div>
+<div id="results"></div>
+</div>
+<div id="discussion" hidden><a href="/community.html">← All ideas</a>
+<article id="post"></article>
+<div class="controls">
+<button id="vote" class="primary"></button><button id="save"></button><button id="share">Share</button>
+<a id="visit">View in 3D ↗</a>
+</div>
+<p id="feedback" role="status"></p>
+<h2 id="commentCount"></h2>
+<div id="comments"></div>
+<form id="reply">
+<label>Join the discussion<textarea name="text" rows="3" maxlength="1200" required placeholder="What would work here? What should change?"></textarea></label>
+<label>Display name (optional)<input name="name" maxlength="36" placeholder="Neighbour"></label>
+<p>Your comment and display name will be public.</p>
+<button class="primary">Post comment</button></form>
+</div>
+<footer>Discussion starters come from Ashford Together’s action plan. Votes show support from participating browsers. They are not a formal consultation. <a href="/sources.html">Model credits</a></footer>
+</main>
+<script type="module" src="/community.js"></script>
+</body></html>

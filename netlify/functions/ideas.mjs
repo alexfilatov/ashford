@@ -1,3 +1,4 @@
+import {topics} from '../../public/topics.js'
 import { storeName } from '../../store-name.js'
 import { owner } from '../../admin.js'
 import { getStore } from '@netlify/blobs'
@@ -7,6 +8,17 @@ const respond=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Cont
 const fail=(error,status=400)=>respond({error},status)
 function clean(s,max){
   return typeof s==='string' && s.trim().length<=max ? s.trim() : ''
+}
+// Keep editorial wording in source. Store only engagement and moderation state.
+// Removed topics stay removed across deployments and never recreate a thread.
+export function discussions(rows,mapped){
+  if(!mapped)return rows
+  const state=new Map(rows.map(row=>[row.id,row]))
+  const visible=topics.filter(topic=>!state.get(topic.id)?.removed)
+  return [...rows.filter(row=>!row.project),...visible.map(topic=>{
+    const saved=state.get(topic.id)
+    return {...topic,votes:saved?.votes||[],replies:saved?.replies||[]}
+  })]
 }
 function view(rows,user){
   return rows.map(({votes,...rest})=>({...rest,score:votes.length,voted:votes.includes(user)}))
@@ -20,7 +32,7 @@ export async function handle(req,store){
   const client=req.headers.get('x-visitor')
   if(!/^[\da-f-]{36}$/i.test(client||''))return fail('Missing browser identity')
   const user=createHash('sha256').update(client).digest('hex')
-  if(req.method==='GET')return respond(view(await store.get(key,{type:'json'})||[],user))
+  if(req.method==='GET')return respond(view(discussions(await store.get(key,{type:'json'})||[],mapped),user))
   if(req.method!=='POST')return fail('Method unavailable',405)
   if(!req.headers.get('content-type')?.startsWith('application/json'))return fail('JSON required')
   const raw=await req.text()
@@ -45,10 +57,16 @@ export async function handle(req,store){
         return fail('Choose a place and add a title and description.')
       rows.unshift({...item,title,point,votes:[],replies:[]})
     }else{
-      const idea=rows.find(row=>row.id===id)
+      let idea=rows.find(row=>row.id===id)
+      if(idea?.removed)return fail('This idea is no longer available.',404)
+      if(!idea&&mapped&&topics.some(topic=>topic.id===id)){
+        idea={id,project:true,votes:[],replies:[]}
+        rows.push(idea)
+      }
       if(!idea)return fail('This idea is no longer available.',404)
       if(type==='remove'){
         if(input.reply)idea.replies=idea.replies.filter(r=>r.id!==input.reply)
+        else if(idea.project)rows[rows.indexOf(idea)]={id,project:true,removed:true}
         else rows.splice(rows.indexOf(idea),1)
       }else if(type==='reply'){
         if(!text)return fail('Write a comment first.')
@@ -60,7 +78,7 @@ export async function handle(req,store){
       }
     }
     const result=await store.setJSON(key,rows,current?{onlyIfMatch:current.etag}:{onlyIfNew:true})
-    if(result.modified)return respond(view(rows,user))
+    if(result.modified)return respond(view(discussions(rows,mapped),user))
   }
   return fail('Someone else just posted. Please try again.',409)
 }
