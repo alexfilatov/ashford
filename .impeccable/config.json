@@ -26,6 +26,60 @@
           "public/elevations.js"
         ],
         "createdAt": "2026-12-28T23:34:08.916Z"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/who.html"
+        ],
+        "createdAt": "2026-12-29T14:04:36.241Z",
+        "reason": "Agent: shared paper colour deliberately matches the existing Ashford green and paper navigation and reading pages."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "public/who.html"
+        ],
+        "createdAt": "2026-12-29T14:04:36.260Z",
+        "reason": "Agent: verified light page with no desktop shadow and a downward 12px offset, 17% opacity mobile menu shadow."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/idea.html"
+        ],
+        "createdAt": "2026-12-29T14:04:36.323Z",
+        "reason": "Agent: shared paper colour deliberately matches the existing Ashford green and paper navigation and reading pages."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "public/idea.html"
+        ],
+        "createdAt": "2026-12-29T14:04:36.340Z",
+        "reason": "Agent: verified light page with no desktop shadow and a downward 12px offset, 17% opacity mobile menu shadow."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/goals.html"
+        ],
+        "createdAt": "2026-12-29T14:04:36.406Z",
+        "reason": "Agent: shared paper colour deliberately matches the existing Ashford green and paper navigation and reading pages."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "public/goals.html"
+        ],
+        "createdAt": "2026-12-29T14:04:36.424Z",
+        "reason": "Agent: verified light page with no desktop shadow and a downward 12px offset, 17% opacity mobile menu shadow."
       }
     ]
   }
