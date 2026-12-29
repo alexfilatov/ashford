@@ -45,3 +45,22 @@ body.community{background:#f7faf9;overflow:auto;color:#153934}
   .community form{padding:16px}
   .community main{font-size:16px}
 }
+#businessScope,#updates{margin:0 0 18px}
+#makePoll summary{cursor:pointer;font-weight:650}
+.newActivity,.pollCount{display:inline-block;color:var(--green);font-size:14px;margin:0 14px 4px 0}
+.newActivity{border-left:4px solid var(--accent);padding-left:8px}
+#history,#poll{margin:26px 0;padding:22px 0;border-block:1px solid #b9cfc7}
+#history article{padding:12px 0 0 16px;border-left:3px solid var(--green);margin-top:12px}
+#history p{white-space:pre-wrap}
+.community main .answer{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;overflow:hidden;border-radius:7px;text-align:left;background:white;border:1px solid #a6c1b7;width:100%;margin:9px 0;padding:13px 14px}
+.answer span:first-child{overflow-wrap:anywhere}
+.answer span:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.answer .barFill{position:absolute;bottom:0;left:0;height:4px;background:#38806b}
+.community main .answer[aria-pressed=true],.community #follow[aria-pressed=true]{background:#d1ebdd;border-color:var(--green)}
+.community main .withdraw{margin-top:10px;background:transparent;padding:8px 0;text-decoration:underline}
+#post a.place{display:block;overflow-wrap:anywhere}
+.community #cancel{color:var(--green)}
+.community #proposal select{max-width:100%}
+#post{padding:0;border:0}
+#history article{border-top:0}
+#post+#poll:not([hidden])+#history{border-top:0;padding-top:0}

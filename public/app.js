@@ -1,3 +1,4 @@
+import {unread} from './participation.js'
 import {restorationExample} from './restoration.js'
 import {alignShopPhotos} from './high-street-bays.js'
 import {destinations} from './destinations.js'
@@ -851,6 +852,12 @@ async function sync(action){
     const changed=JSON.stringify(rows)!==JSON.stringify(ideas)
     ideas=rows
     $('#total').textContent=ideas.length
+    if(!legacy){
+      const updates=ideas.filter(unread).length
+      const community=$('#site a[href^="/community"]')
+      community.textContent=updates?'Community ('+updates+')':'Community'
+      community.href=updates?'/community.html?filter=unread':'/community.html'
+    }
     openSharedIdea()
     notify('')
     if(changed || (mode==='list' && !ideas.length)){
@@ -981,7 +988,10 @@ function list(){
   draft=null
   pins()
   node('h1','Community ideas')
-  if(!legacy)node('a','Browse and share discussions ↗').href='/community.html'
+  if(!legacy){
+    node('a','Browse and share discussions ↗').href='/community.html'
+    if(ideas.some(unread))node('a','See unread updates ↗',section,'card').href='/community.html?filter=unread'
+  }
   node('p',!online?'Connecting to the community…':ideas.length?'Choose an idea to see it on the map.':'Be the first to suggest a change to High Street.')
   node('button','＋ Add an idea',section,'on').onclick=()=>{
     closePanel()
@@ -1000,7 +1010,7 @@ function list(){
     }
   }
 }
-function formFor(type){
+function formFor(type,shop){
   const form=node('form','')
   function field(label,name,max,value=''){
     const wrap=node('label',label,form)
@@ -1022,7 +1032,7 @@ function formFor(type){
     const input=Object.fromEntries(new FormData(form))
     const prev=new Set(ideas.map(row=>row.id))
     button.disabled=true
-    if(await sync({...input,type,id:selected,point:draft})){
+    if(await sync({...input,type,id:selected,point:draft,shop})){
       localStorage.nickname=input.name
       if(form.isConnected){
         if(type==='idea'){
@@ -1035,7 +1045,7 @@ function formFor(type){
     button.disabled=false
   }
 }
-function compose(point,hit){
+function compose(point,hit,shop){
   openPanel('compose')
   draft=point
   selected=null
@@ -1048,7 +1058,7 @@ function compose(point,hit){
     if(by)node('small',' · Photo by '+by)
     node('button','Add a photo of this wall',section,'card photo-start').onclick=()=>photos.start(wall)
   }
-  formFor('idea')
+  formFor('idea',shop)
 }
 // Who trades here now.
 function business(shop){
@@ -1058,7 +1068,8 @@ function business(shop){
   pins()
   const [x,z]=shop.point
   showShop(section,shop,{shops:trade.businesses,checked:trade.checked,open:s=>business(s),
-    suggest:()=>compose([x,+(floor(x,z)+1.5).toFixed(3),z])})
+    suggest:()=>compose([x,+(floor(x,z)+1.5).toFixed(3),z],null,shop.id)})
+  node('a','Discussions about '+shop.name+' ↗').href='/community.html?shop='+encodeURIComponent(shop.id)
 }
 function detail(id){
   openPanel('detail')
@@ -1079,6 +1090,11 @@ function updateThread(){
   if(!legacy)node('small',(row.place||locationText(row.point))+' · ',root)
   node('small',row.project?'Ashford Together · Discussion starter':byline(row),root)
   node('p',row.text,root)
+  if(row.updates?.length){
+    const update=row.updates.at(-1)
+    node('strong','Project update · '+update.stage,root)
+    node('p',update.text,root)
+  }
   const actions=node('div','',root,'actions')
   const vote=node('button','▲ '+row.score+(row.voted?' Voted':' Vote'),actions)
   vote.setAttribute('aria-pressed',row.voted)
@@ -1092,7 +1108,7 @@ function updateThread(){
     const [x,,z]=row.point
     leap(()=>walkTo(x,z))
   }
-  if(!legacy)node('a','Open discussion and share ↗',root).href='/discussion/'+encodeURIComponent(row.id)
+  if(!legacy)node('a',row.poll?'Answer the poll and follow discussion ↗':'Open discussion and share ↗',root).href='/discussion/'+encodeURIComponent(row.id)
   node('h3','Comments ('+row.replies.length+')',root)
   for(const reply of row.replies){
     const article=node('article','',root)

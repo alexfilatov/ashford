@@ -145,3 +145,9 @@ uses illustrative costs and does not save or submit financial information.
 Open /community.html to browse without WebGL. Residents can choose a landmark or pin any location in the model. Both interfaces use the mapped ideas store and the same visitor ID. Saves stay in local storage. Sharing opens /discussion/:id with server-rendered social metadata. The discussion function bundles public/community.html.
 
 The ten project questions in public/topics.js are editorial prompts. They start with no votes or comments. Only engagement and removal records are persisted for these prompts. Keep their IDs stable and never reuse an ID for a different question. The owner can remove them and individual comments in the existing admin page. Images in public/discussions are model views of Possible future. Resident links use a general High Street preview.
+
+Residents can attach a two-to-five choice poll to a Community post. Poll responses are independent of idea votes and can be changed or withdrawn per browser. Only aggregate counts and that visitor’s selection are returned. These are informal responses, not verified individuals. Keep published editorial option order stable.
+
+Businesses link to /community.html?shop=ID. New business-specific posts use directory IDs and coordinates. Older untagged pins are not assigned automatically. Followed threads and read times are stored locally. Check Community for new comments or progress updates. No emails or push messages are sent.
+
+In /admin.html, expand Progress on a mapped idea, choose the stage and publish a dated note. Notes are public and append to the history. Check any formal decision before marking a proposal approved.

@@ -20,27 +20,34 @@
 <p>What would make you spend more time on Ashford High Street?</p></div>
 <button id="propose" class="primary">＋ Propose an idea</button>
 </div>
-<form id="proposal" hidden>
+<div id="updates" hidden><button id="showUpdates"></button></div>
+<div id="businessScope" hidden><strong></strong> · <a href="/community.html">All places</a></div>
+<form id="proposal"  hidden>
 <h2>What would you change?</h2>
 <label>Place<select name="place" required><option value="">Choose a landmark</option></select></label>
 <a href="/?propose=1">Pin a different spot in the 3D model ↗</a>
 <label>Idea title<input name="title" maxlength="90" required placeholder="Give your idea a short name"></label>
 <label>Describe your idea<textarea name="text" maxlength="1200" rows="4" required placeholder="Who would it help? How could we try it?"></textarea></label>
+<details id="makePoll"><summary>Add a poll (optional)</summary>
+<label>Choices, one per line<textarea name="choices" rows="4" maxlength="360" placeholder="Weekdays only&#10;Weekends only&#10;Every day"></textarea></label>
+<small>Use the title as your question. Add two to five choices, up to 70 characters each.</small></details>
 <label>Display name (optional)<input name="name" maxlength="36" placeholder="Neighbour"></label>
 <p>Your post and display name will be public.</p>
 <button class="primary">Post idea</button> <button id="cancel" type="button">Cancel</button>
 </form>
 <div class="filters">
 <input type="search" id="query" placeholder="Search by idea or place" aria-label="Search ideas">
-<select id="filter" aria-label="Filter ideas"><option>All ideas</option><option>From residents</option><option>Unanswered</option><option>Saved</option></select>
+<select id="filter" aria-label="Filter ideas"><option>All ideas</option><option>From residents</option><option>Unanswered</option><option>Saved</option><option>Polls</option><option>Following</option><option>Unread updates</option><option>Progress updates</option></select>
 <select id="sort" aria-label="Sort ideas"><option>Latest activity</option><option>Newest</option><option>Most votes</option><option>Most comments</option></select>
 </div>
 <div id="results"></div>
 </div>
 <div id="discussion" hidden><a href="/community.html">← All ideas</a>
 <article id="post"></article>
+<section id="poll" hidden></section>
+<section id="history" hidden></section>
 <div class="controls">
-<button id="vote" class="primary"></button><button id="save"></button><button id="share">Share</button>
+<button id="vote" class="primary"></button><button id="save"></button><button id="follow"></button><button id="share">Share</button>
 <a id="visit">View in 3D ↗</a>
 </div>
 <p id="feedback" role="status"></p>

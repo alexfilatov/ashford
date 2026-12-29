@@ -1,3 +1,5 @@
+import directory from '../../public/businesses.json' with {type:'json'}
+import {polls,stages} from '../../public/participation.js'
 import {topics} from '../../public/topics.js'
 import { storeName } from '../../store-name.js'
 import { owner } from '../../admin.js'
@@ -17,11 +19,20 @@ export function discussions(rows,mapped){
   const visible=topics.filter(topic=>!state.get(topic.id)?.removed)
   return [...rows.filter(row=>!row.project),...visible.map(topic=>{
     const saved=state.get(topic.id)
-    return {...topic,votes:saved?.votes||[],replies:saved?.replies||[]}
+    return {...saved,...topic,votes:saved?.votes||[],replies:saved?.replies||[]}
   })]
 }
 function view(rows,user){
-  return rows.map(({votes,...rest})=>({...rest,score:votes.length,voted:votes.includes(user)}))
+  return rows.map(({votes,ballots={},options,...rest})=>{
+    const row={...rest,score:votes.length,voted:votes.includes(user)}
+    const labels=options||polls[row.id]
+    if(labels){
+      const counts=labels.map(()=>0)
+      for(const choice of Object.values(ballots))counts[choice]++
+      row.poll={labels,counts,choice:ballots[user]??null}
+    }
+    return row
+  })
 }
 
 export async function handle(req,store){
@@ -39,9 +50,13 @@ export async function handle(req,store){
   if(raw.length>6000)return fail('Please shorten your post.')
   let input
   try{input=JSON.parse(raw)}catch{return fail('Invalid JSON')}
-  if(!input || !['idea','reply','vote','remove'].includes(input.type))return fail('Unknown action')
-  const {type,id,point,active}=input
-  if(type==='remove'&&!await owner(req))return fail('That password is not right.',401)
+  if(!input || !['idea','reply','vote','remove','progress','ballot'].includes(input.type))return fail('Unknown action')
+  const {type,id,active}=input
+  if(!mapped&&['progress','ballot'].includes(type))return fail('Use the mapped community.')
+  const shop=mapped&&type==='idea'&&directory.businesses.find(s=>s.id===input.shop)
+  if(type==='idea'&&input.shop&&!shop)return fail('Choose a listed business.')
+  const point=shop?[shop.point[0],1,shop.point[1]]:input.point
+  if(['remove','progress'].includes(type)&&!await owner(req))return fail('That password is not right.',401)
   const name=clean(input.name,36)||'Neighbour'
   const text=clean(input.text,1200)
   const title=clean(input.title,90)
@@ -55,6 +70,15 @@ export async function handle(req,store){
         !point.every((v,k)=>Number.isFinite(v)&&v>=min[k]&&v<=max[k])||
         (mapped&&Math.hypot(point[0]+85.25,point[2]+17.96)>1000.001))
         return fail('Choose a place and add a title and description.')
+      if(mapped&&input.options!==undefined){
+        if(!Array.isArray(input.options)||input.options.length<2||input.options.length>5)
+          return fail('Provide two to five poll choices.')
+        const options=input.options.map(label=>clean(label,70))
+        if(options.includes('')||new Set(options.map(s=>s.toLowerCase())).size!==options.length)
+          return fail('Use distinct choices of up to 70 characters each.')
+        item.options=options
+      }
+      if(shop){item.shop=shop.id;item.place=shop.name}
       rows.unshift({...item,title,point,votes:[],replies:[]})
     }else{
       let idea=rows.find(row=>row.id===id)
@@ -68,6 +92,18 @@ export async function handle(req,store){
         if(input.reply)idea.replies=idea.replies.filter(r=>r.id!==input.reply)
         else if(idea.project)rows[rows.indexOf(idea)]={id,project:true,removed:true}
         else rows.splice(rows.indexOf(idea),1)
+      }else if(type==='progress'){
+        if(!stages.includes(input.stage)||!text||text.length>500)return fail('Select a stage and add a public note of up to 500 characters.')
+        idea.updates??=[]
+        idea.updates.push({stage:input.stage,text,created})
+      }else if(type==='ballot'){
+        const choices=idea.options||polls[id]
+        const choice=input.choice
+        if(!choices||!(choice===null||Number.isInteger(choice)&&choice>=0&&choice<choices.length))
+          return fail('Choose a valid poll option.')
+        idea.ballots??={}
+        if(choice===null)delete idea.ballots[user]
+        else idea.ballots[user]=choice
       }else if(type==='reply'){
         if(!text)return fail('Write a comment first.')
         idea.replies.push(item)

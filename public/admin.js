@@ -1,3 +1,4 @@
+import {stages,stage} from './participation.js'
 const $=s=>document.querySelector(s)
 const PHOTOS='/.netlify/functions/skins',IDEAS='/.netlify/functions/ideas'
 const visitor=localStorage.visitor ||= crypto.randomUUID()
@@ -75,6 +76,19 @@ async function show(){
     node('strong',idea.title,item)
     node('p',idea.text,item)
     node('small',idea.project?'Ashford Together · Discussion starter':idea.name+' · '+when(idea.created),item)
+    if(model){
+      const update=node('details','',item)
+      node('summary','Progress · '+stage(idea),update)
+      for(const entry of idea.updates||[])node('p',when(entry.created)+' · '+entry.stage+' — '+entry.text,update)
+      const label=node('label','Stage ',update)
+      const select=node('select','',label)
+      for(const s of stages)select.add(new Option(s,s))
+      select.value=stage(idea)
+      const note=node('textarea','',node('label','Public update',update))
+      note.maxLength=500
+      note.placeholder='Describe what happened. Cite the decision for any formal approval.'
+      action(update,'Publish update',()=>ask(IDEAS+model,{type:'progress',id:idea.id,stage:select.value,text:note.value}),'Confirm public update')
+    }
     action(node('div','',item,'actions'),'Remove idea',()=>ask(IDEAS+model,{type:'remove',id:idea.id}),'Tap again to delete')
     for(const reply of idea.replies){
       const r=node('div','',item,'reply')

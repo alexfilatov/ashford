@@ -182,3 +182,62 @@ test('discussion link previews escape public text and handle deleted posts',asyn
   assert.ok(html.includes('&lt;script&gt;'))
   assert.ok(!html.includes('onload="x'))
 })
+
+function community(store,body,visitor='a',password){
+  return handle(new Request('https://localhost/?model=bng1',{
+    method:body?'POST':'GET',body:body&&JSON.stringify(body),
+    headers:{'content-type':'application/json','x-visitor':visitor.repeat(36),
+      ...(password?{authorization:'Bearer '+password}:{})}
+  }),store)
+}
+
+test('poll answers are private, mutable, independent of support and aggregated across visitors',async()=>{
+  const store=memory(),id='project-evening'
+  const answer=(choice,v)=>community(store,{type:'ballot',id,choice},v)
+  assert.equal((await answer(-1)).status,400)
+  assert.equal((await answer('1')).status,400)
+  await Promise.all([answer(0),answer(1,'b')])
+  const [first]=await (await answer(1)).json()
+  assert.deepEqual(first.poll.counts,[0,2,0,0])
+  assert.equal(first.poll.choice,1)
+  assert.equal(first.score,0)
+  assert.ok(!('ballots' in first))
+  const [second]=await (await answer(null)).json()
+  assert.deepEqual(second.poll.counts,[0,1,0,0])
+  assert.equal(second.poll.choice,null)
+  const [other]=await (await community(store,null,'b')).json()
+  assert.equal(other.poll.choice,1)
+  assert.equal((await community(store,{type:'ballot',id:'project-fronts',choice:0})).status,400)
+})
+
+test('shop posts use directory coordinates and validated resident choices',async()=>{
+  const store=memory()
+  const data={type:'idea',title:'Menu',text:'Which day?',shop:'n13330925492',point:[99,0,99]}
+  for(const options of [['one'],['Yes',' yes '],['','No'],['a','b','c','d','e','f']]){
+    assert.equal((await community(store,{...data,options})).status,400)
+  }
+  assert.equal((await community(store,{...data,shop:'unknown'})).status,400)
+  const [row]=await (await community(store,{...data,options:[' Thursday ','Friday']})).json()
+  assert.deepEqual(row.point,[-95.8,1,-9.2])
+  assert.equal(row.place,'Kokoro')
+  assert.deepEqual(row.poll.labels,['Thursday','Friday'])
+  const [voted]=await (await community(store,{type:'ballot',id:row.id,choice:0})).json()
+  assert.deepEqual(voted.poll.counts,[1,0])
+})
+
+test('only the administrator can append public progress notes',async()=>{
+  const store=memory()
+  const data={type:'progress',id:'project-music',stage:'Under review',text:'Meeting held'}
+  const password='a-test-password'
+  process.env.ADMIN_PASSWORD=password
+  try{
+    assert.equal((await community(store,data)).status,401)
+    for(const bad of [{stage:'invented'},{text:'  '},{text:'x'.repeat(501)}]){
+      assert.equal((await community(store,{...data,...bad},'a',password)).status,400)
+    }
+    await community(store,data,'a',password)
+    await community(store,{...data,stage:'On hold',text:'Second note'},'a',password)
+    const rows=await (await community(store)).json()
+    assert.deepEqual(rows.find(r=>r.id===data.id).updates.map(u=>u.stage),['Under review','On hold'])
+  }finally{delete process.env.ADMIN_PASSWORD}
+})

@@ -12,5 +12,6 @@ export const topics=[
   ['heritage','Buildings','The George','Which historic frontage should we repair first?','Imagine a joint repair scheme for shopfronts and the floors above them. Which building should be the first example, and which details must stay?',[-51,3,-23],[-51,-14,-51,-23]],
   ['terraces','Friday evenings','Valerie’s','How much room should summer terraces take?','Picture small tables on both sides of the courtyard entrance. Where would you draw the boundary to keep the pavement usable for wheelchairs, pushchairs and deliveries?',[91,0,25],[93,16.4,91,25]]
 ].map(([slug,category,place,title,text,point,view])=>({
+  shop:({fronts:'n323996837',heritage:'n324010918',terraces:'n13391446696'})[slug],
   id:'project-'+slug,project:true,name:'Ashford Together',category,place,title,text,point,view,image:'/discussions/'+slug+'.jpg'
 }))

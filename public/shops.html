@@ -58,7 +58,13 @@ try{
       const names=add(row,'dl')
       for(const [type,some] of count(list,'type')){
         add(names,'dt',type+' · '+some.length)
-        add(names,'dd',some.map(s=>s.name).sort((a,b)=>a.localeCompare(b)).join(', '))
+        const links=add(names,'dd')
+        for(const shop of [...some].sort((a,b)=>a.name.localeCompare(b.name))){
+          if(links.childElementCount)links.append(', ')
+          const link=add(links,'a',shop.name)
+          link.href='/community.html?shop='+encodeURIComponent(shop.id)
+          link.title='Discussions about '+shop.name
+        }
       }
     }
     const types=count(shops,'type').filter(t=>t[1].length>1).slice(0,8)

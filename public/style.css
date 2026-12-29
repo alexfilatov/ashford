@@ -341,3 +341,7 @@ a.cta{text-decoration:none}
   header #site a{font-size:13px;padding-inline:7px;white-space:nowrap}
   header #here,header #feed{padding-inline:8px;white-space:nowrap}
 }
+.admin details{margin:14px 0}
+.admin details summary{cursor:pointer;font-weight:650}
+.admin details select{font:inherit;padding:8px}
+.admin details textarea{margin-bottom:10px}
