@@ -115,7 +115,7 @@ test('future photographs cover reviewed shopfronts and join across shared panels
   const tiles=new Map()
   for(const [name,[sheet,cell,top,l=0,r=1]] of Object.entries(photos)){
     assert.ok(name.startsWith('side')?sides[name.slice(4)]:venues[name],name)
-    assert.ok(Number.isInteger(cell)&&cell>=0&&cell<([12,14,15,16,17].includes(sheet)?1:sheet===10||sheet===11?4:12),name)
+    assert.ok(Number.isInteger(cell)&&cell>=0&&cell<([12,14,15,16,17,18].includes(sheet)?1:sheet===10||sheet===11?4:12),name)
     assert.ok(top>=0&&top<1&&l>=0&&r<=1&&l<r,name)
     const key=sheet+'-'+cell
     if(!tiles.has(key))tiles.set(key,[])
@@ -235,4 +235,29 @@ test('County Square keeps its glazed atrium from pavement to roof',t=>{
   const bounds=new T.Box3().setFromObject(mesh)
   assert.ok(Math.abs(bounds.max.y-9.1)<1e-5)
   assert.ok(Math.abs(bounds.max.x-bounds.min.x-12.6)<1e-5)
+})
+
+test('former Odeon spans both surveys with one continuous theatre elevation',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const halves=[40,39].map(id=>{
+    const wall='Photostreet-'+id+'-356000205-3'
+    const group=new T.Group()
+    frontage(group,wall,8.26,9.4,()=>{})
+    assert.equal(group.children.length,1)
+    const [mesh]=group.children
+    assert.equal(mesh.userData.action,'odeon')
+    return mesh
+  })
+  assert.equal(halves[0].material,halves[1].material)
+  assert.deepEqual([...halves[0].geometry.attributes.uv.array],[0,1,.5,1,0,0,.5,0])
+  assert.deepEqual([...halves[1].geometry.attributes.uv.array],[.5,1,1,1,.5,0,1,0])
+})
+
+test('Valerie’s has its own conservation and courtyard access proposal',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const group=new T.Group()
+  frontage(group,'Photostreet-43-444769365-3',10.5,7.8,()=>{})
+  assert.equal(group.children.length,1)
+  assert.equal(group.children[0].userData.action,'valeries')
+  for(const id of ['valeries','odeon'])assert.ok(actions.find(action=>action.id===id)?.where)
 })

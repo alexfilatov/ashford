@@ -34,7 +34,7 @@ function study(group,[,file,l,r,top,corners,texture],width,height,render){
   group.add(mesh)
 }
 
-const fullElevation=new Map([[12,.56],[14,.52],[15,.58],[16,.46],[17,.465]])
+const fullElevation=new Map([[12,.56],[14,.52],[15,.58],[16,.46],[17,.465],[18,.416]])
 function tile(sheet,cell){
   if(fullElevation.has(sheet))return [0,0,1,1]
   const wide=sheet===10||sheet===11
@@ -110,6 +110,8 @@ function panel(group,[sheet,cell,top,start=0,end=1],width,height,render,left,rig
   }
   const mesh=new T.Mesh(geometry,photograph('/frontages/'+sheet+'.jpg',render))
   // On a full-height image, keep ground-floor actions below the fascia.
-  if(fullElevation.has(sheet))mesh.userData.upperAt=fullElevation.get(sheet)
+  if(sheet===18)mesh.userData.action='odeon'
+  else if(sheet===12)mesh.userData.action='valeries'
+  else if(fullElevation.has(sheet))mesh.userData.upperAt=fullElevation.get(sheet)
   group.add(mesh)
 }

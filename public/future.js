@@ -1,3 +1,4 @@
+import {garden} from './garden.js'
 import {lateOpening} from './late-opening.js'
 import {frontage} from './conservation.js'
 import * as T from 'three'
@@ -55,6 +56,13 @@ export function futureStreet(scene,town,ground,render){
     }
     panel(hours.get(until),(x-.5)*width,1.52,.29,.82,.316,'late-opening')
   }
+  // The two survey panels step with the hill. Give the theatre one datum.
+  const theatre=['Photostreet-40-356000205-3','Photostreet-39-356000205-3']
+  const extent=new T.Box3()
+  for(const id of theatre){
+    const wall=town.getObjectByName(id)
+    if(wall)extent.expandByObject(wall)
+  }
   for(const [name,[title,kind]] of Object.entries(venues)){
     const wall=town.getObjectByName(name)
     if(!wall)continue
@@ -68,22 +76,43 @@ export function futureStreet(scene,town,ground,render){
       if(d>width){width=d;x=p.getX(i);z=p.getZ(i)}
     }
     if(!width)continue
-    const y=Math.min(ground(x,z),ground(X,Z))-.09
+    const odeon=theatre.includes(name)
+    const y=odeon?extent.min.y-.06:Math.min(ground(x,z),ground(X,Z))-.09
     base((x+X)/2,y,(z+Z)/2,Math.atan2(z-Z,X-x))
     if(lateOpening[title])openingSign(title,width)
     wall.geometry.computeBoundingBox()
     const group=new T.Group()
     group.name='Future-'+name
     group.applyMatrix4(frame.matrix)
-    frontage(group,name,width,wall.geometry.boundingBox.max.y-y,render)
+    const height=(odeon?extent.max.y:wall.geometry.boundingBox.max.y)-y
+    frontage(group,name,width,height,render)
+    if(name===theatre[0]){
+      // Carry the printed fascia out onto a projecting canopy.
+      const w=width*1.18,h=height*.086
+      const canopy=new T.Mesh(new T.BoxGeometry(w,h,1.22),new T.MeshStandardMaterial({color:0xe6d5c0}))
+      canopy.position.set(width/2,height*.373,.625)
+      group.add(canopy)
+      const face=new T.Mesh(new T.PlaneGeometry(w,h),group.children[0].material)
+      const uv=face.geometry.attributes.uv
+      for(let i=0;i<uv.count;i++)uv.setXY(i,.205+.59*uv.getX(i),.33+.086*uv.getY(i))
+      face.position.set(width/2,height*.373,1.24)
+      group.add(face)
+      for(let i=-3;i<=3;i++)put(round,'#ffdf9e',width/2+i*1.36,height*.33,.86,.21,.025,.21,0,0,lit)
+    }
     for(const mesh of group.children){
+      if(odeon)mesh.userData.action='odeon'
       mesh.userData.action??=kind>=4?'business-mix':title?'evening-offer':'shopfront-guide'
       shops.push(mesh)
     }
     if(group.children.length)root.add(group)
   }
-  const terraces=[[-154, -42, 0.34], [-126, -34, 0.32], [-98, -27, 0.26], [-95, -26, 0.26], [-92, -25, 0.26], [-98, -14, 0.4], [-94, -13, 0.4], [-66, -22, 0.15], [-30, -16, 0.2], [14, -8, 0.2], [30, 4, 0.24], [45, 14, 0.22], [53, 15, 0.2], [71, 17, 0.2], [75, 18, 0.2], [96, 23, 0.25], [103, 25, 0.25], [111, 27, 0.2], [119, 28, 0.17], [131, 29, 0.05], [146, 28, -0.1], [160, 16, 0.18], [170, 26, -0.1], [176, 20, 0.1]]
-  const wood='#ac6a3e',iron='#26312f',gold='#ffcf77'
+  const terraces=[[-154, -42, 0.34], [-126, -34, 0.32], [-98, -27, 0.26], [-95, -26, 0.26], [-92, -25, 0.26], [-98, -14, 0.4], [-94, -13, 0.4], [-66, -22, 0.15], [-30, -16, 0.2], [14, -8, 0.2], [30, 4, 0.24], [42,12.5,.22],[45.5,13.25,.22],[49,14,.2],
+    // Leave the full theatre entrance clear. Café terraces follow the south wall.
+    [66,16,.2],[69.4,16.7,.2],[72.8,17.4,.2],[76.2,18.1,.2],[79.6,18.8,.2],[83,19.5,.2],
+    [68.4,13.6,.2,'bistro'],[71.8,14.3,.2,'bistro'],[75.2,15,.2,'bistro'],
+    // The courtyard approach crosses the terrace between these two tables.
+    [88.2,20.6,.28,'wine'],[94.3,22.35,.28,'wine'],[97.8,23.35,.28], [103, 25, 0.25], [111, 27, 0.2], [119, 28, 0.17], [131, 29, 0.05], [146, 28, -0.1], [160, 16, 0.18], [170, 26, -0.1], [176, 20, 0.1]]
+  const wood='#ac6a3e',iron='#26312f'
   function bulb(x,y,z,r){
     put(ball,'#fff0ad',x,y,z,r,r,r,0,0,lit)
   }
@@ -95,18 +124,57 @@ export function futureStreet(scene,town,ground,render){
   const light=new T.MeshBasicMaterial({map:halo,transparent:true,depthWrite:false,blending:T.AdditiveBlending})
   const pool=new T.PlaneGeometry(4.8,4.8,8,8).rotateX(-Math.PI/2)
   let guest=0
-  for(const [x,z,a] of terraces){
-    const y=ground(x,z)
+  function illuminate(x,z){
     const glow=new T.Mesh(pool.clone(),light)
     const points=glow.geometry.attributes.position
     for(let i=0;i<points.count;i++)points.setY(i,ground(x+points.getX(i),z+points.getZ(i))+.035)
     glow.position.set(x,0,z);root.add(glow)
+  }
+  function seated(){
+    const n=guest++,skin=['#d19470','#e8b38a','#905137','#c28258'][n%4]
+    const shirt=['#b94e3a','#245454','#e2c6a1','#566984','#a37848','#6b4258','#526043'][n%7]
+    const hair=['#39241d','#83553b','#231f22','#bb8248','#ada7a2'][n%5]
+    put(ball,shirt,0,.79,0,.46,.68,.35,.12)
+    put(round,skin,0,1.1,.05,.135,.21,.135)
+    put(ball,skin,0,1.24,.07,.275,.337,.29)
+    put(ball,hair,0,1.31,.025,.30,.27,.30)
+    if(n%3===0)put(ball,hair,0,1.17,-.08,.32,.42,.19)
+    for(const s of [-1,1]){
+      put(ball,'#32201b',s*.055,1.25,.205,.022,.019,.015)
+      put(ball,'#273243',s*.11,.54,.19,.19,.18,.55)
+      put(ball,'#273243',s*.11,.30,.39,.145,.49,.15)
+      put(ball,iron,s*.11,.08,.45,.155,.13,.30)
+      put(ball,shirt,s*.222,.85,.092,.143,.385,.15,-.53)
+      put(ball,shirt,s*.22,.77,.30,.12,.345,.12,1.18)
+      put(ball,skin,s*.20,.846,.47,.09,.09,.135)
+    }
+  }
+  // Listeners use the existing benches, leaving gaps for other visitors.
+  for(const [x,z,a] of town.userData.benches){
+    if((x>80&&x<90&&z>4&&z<9)||Math.abs(x+85)<2&&z<-22){
+      for(const s of [-1,1]){
+        base(x+s*.38*Math.cos(a),ground(x,z),z+s*.38*Math.sin(a),-a-s*.14)
+        seated()
+      }
+    }
+  }
+  garden({seated,root,ground,put,base,obstacles,box,round,ball,lit,illuminate})
+  for(const [x,z,a,style] of terraces){
+    const y=ground(x,z)
+    illuminate(x,z)
     base(x,y,z,-a)
     obstacles.push([x,z,1.21])
-    for(const side of [-1,1])obstacles.push([x+side*1.32*Math.cos(a)+.58*Math.sin(a),z+side*1.32*Math.sin(a)-.58*Math.cos(a),.43])
+    const wine=style==='wine'
+    if(!style)for(const side of [-1,1])obstacles.push([x+side*1.32*Math.cos(a)+.58*Math.sin(a),z+side*1.32*Math.sin(a)-.58*Math.cos(a),.43])
     put(round,iron,0,.05,0,.52,.08,.52)
     put(round,iron,0,.39,0,.085,.72,.085)
-    put(round,wood,0,.75,0,1.03,.07,1.03)
+    put(round,wine?'#fff0dd':wood,0,.75,0,1.03,.07,1.03)
+    if(wine){
+      put(round,'#253a2a',.14,.91,.21,.085,.255,.085)
+      put(round,trim,.14,1.08,.21,.042,.1,.042)
+      put(round,'#eee1b9',.14,.9,.21,.087,.105,.087)
+      put(round,'#ede3ce',0,.67,0,1.04,.17,1.04)
+    }
     put(round,trim,0,.83,0,.09,.1,.09)
     bulb(0,.94,0,.14)
     for(const side of [-1,1]){
@@ -121,23 +189,7 @@ export function futureStreet(scene,town,ground,render){
       put(ball,'#cd7133',0,y-ground(u,v)+.83,.48,.17,.06,.17)
       put(round,lettering,.21,.87,.59,.018,.16,.018)
       put(ball,'#942f37',.21,.94,.59,.09,.11,.09)
-      const n=guest++,skin=['#d19470','#e8b38a','#905137','#c28258'][n%4]
-      const shirt=['#b94e3a','#245454','#e2c6a1','#566984','#a37848','#6b4258','#526043'][n%7]
-      const hair=['#39241d','#83553b','#231f22','#bb8248','#ada7a2'][n%5]
-      put(ball,shirt,0,.79,0,.46,.68,.35,.12)
-      put(round,skin,0,1.1,.05,.135,.21,.135)
-      put(ball,skin,0,1.24,.07,.275,.337,.29)
-      put(ball,hair,0,1.31,.025,.30,.27,.30)
-      if(n%3===0)put(ball,hair,0,1.17,-.08,.32,.42,.19)
-      for(const s of [-1,1]){
-        put(ball,'#32201b',s*.055,1.25,.205,.022,.019,.015)
-        put(ball,'#273243',s*.11,.54,.19,.19,.18,.55)
-        put(ball,'#273243',s*.11,.30,.39,.145,.49,.15)
-        put(ball,iron,s*.11,.08,.45,.155,.13,.30)
-        put(ball,shirt,s*.222,.85,.092,.143,.385,.15,-.53)
-        put(ball,shirt,s*.22,.77,.30,.12,.345,.12,1.18)
-        put(ball,skin,s*.20,.846,.47,.09,.09,.135)
-      }
+      seated()
     }
   }
   base(-85.25,ground(-85.25,-17.96),-17.96,0)
@@ -146,7 +198,8 @@ export function futureStreet(scene,town,ground,render){
     bulb(3.42*Math.cos(t),3.10,3.42*Math.sin(t),.103)
   }
   // Festoon lighting between freestanding posts at the ends of each terrace.
-  for(const [x,z,a] of terraces){
+  for(const [x,z,a,style] of terraces){
+    if(style)continue
     base(x,ground(x,z),z,-a)
     for(const s of [-1,1]){
       put(round,iron,1.32*s,1.52,-.58,.044,3.04,.044)

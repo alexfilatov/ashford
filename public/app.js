@@ -605,7 +605,8 @@ const views={
   'St Mary’s':[-26,39,-9,60],
   'Boots':[-7,-8,-7,-18],
   'Fountain':[83.5,13.55,87.8,9.7],
-  'Valerie’s':[103,23,105.4,29.7],
+  'Former Odeon':[59.5,9,57.6,19.37,-.15],
+  'Valerie’s':[93,16.4,90.9,25.54,-.13],
   'Lower High Street':[176,22,130,24]
 }
 if(legacy){
@@ -619,7 +620,7 @@ if(legacy){
     if(!town||!select.value)return
     const [x,z,X,Z]=views[select.value]
     closePanel()
-    arrive(x,z,X,Z,select.value==='St Mary’s'?-.3:select.value==='Fountain'?.26:0)
+    arrive(x,z,X,Z,select.value==='St Mary’s'?-.3:select.value==='Fountain'?.26:views[select.value][4]??0)
     select.value=''
   }
   $('#street').onclick=()=>{
@@ -736,7 +737,7 @@ function atlas(){
   }
   $('#stops').replaceChildren()
   const stops=wide?area.stops.map(([label,point])=>[label,()=>walkTo(...point)]):
-    Object.entries(views).map(([label,[a,b,c,d]])=>[label,()=>arrive(a,b,c,d,label==='St Mary’s'?-.3:0)])
+    Object.entries(views).map(([label,[a,b,c,d]])=>[label,()=>arrive(a,b,c,d,label==='St Mary’s'?-.3:views[label][4]??0)])
   if(future)for(const d of destinations)stops.push([d.label+' · Proposed',()=>arrive(...d.view)])
   for(const [label,go] of stops)node('button',label,$('#stops')).onclick=()=>leap(go)
 }
@@ -873,7 +874,7 @@ function showFuturePlan(selectedAction){
     button.onclick=()=>{
       showFuturePlan(action)
       if(action.where){
-        const stop={'late-opening':[-103,-20,-103,-12],'business-mix':[-137,-35,-136,-27],'pedestrian-street':[103,23,130,26],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
+        const stop={odeon:views['Former Odeon'],valeries:views['Valerie’s'],'late-opening':[-103,-20,-103,-12],'business-mix':[-137,-35,-136,-27],'pedestrian-street':[103,23,130,26],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
         arrive(...stop[action.id])
       }
     }
