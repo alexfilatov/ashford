@@ -373,7 +373,7 @@ function walkTo(x,z){
 window.onresize=()=>{resize();render()}
 const keyName=e=>({ArrowUp:'w',ArrowLeft:'a',ArrowRight:'d',ArrowDown:'s'}[e.key]||e.key.toLowerCase())
 window.onkeydown=e=>{
-  if($('#voice-dialog').open||$('#vision-intro').open)return
+  if($('#voice-dialog').open||$('#vision-intro').open||$('#welcome').open)return
   if(e.key==='Escape'){closePanel();$('#matches').hidden=true}
   if(e.target.matches('input,textarea,select'))return
   if(!walking||!panel.hidden||$('#atlas').open||e.ctrlKey||e.metaKey||e.altKey)return
@@ -820,6 +820,10 @@ $('#feed').onclick=$('#back').onclick=list
 $('#today').onclick=()=>setVersion(false,false)
 $('#future').onclick=()=>setVersion(true)
 $('#vision-ok').onclick=()=>$('#vision-intro').close()
+// The welcome may already have been answered while this file was loading.
+const begin=()=>{if($('#welcome').returnValue==='walk')$('#walk').click()}
+$('#welcome').onclose=begin
+begin()
 $('#plan-open').onclick=()=>showFuturePlan()
 function showFuturePlan(selectedAction){
   openPanel('future-plan')

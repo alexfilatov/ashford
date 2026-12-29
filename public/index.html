@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Walk around a model of Ashford High Street, see how it could change and add your own ideas.">
 <title>Ashford Together | High Street</title>
 <link rel="stylesheet" href="/style.css">
 <script type="importmap">{"imports":{"three":"/vendor/build/three.module.js"}}</script>
 </head>
 <body>
 <header><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 27V14l8-7 8 7v13H2Zm8 0V16l10-11 10 11v11H10Z"/></svg><strong>Ashford <em>Together</em></strong></div>
-<div class="actions"><button id="here" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="6.5" r="3"/><path d="M1.8 17c.3-3.4 2.6-5.3 5.7-5.3s5.4 1.9 5.7 5.3M13 3.8a3 3 0 0 1 0 5.4m2.3 3c1.7.8 2.7 2.4 2.9 4.8"/></svg><b>0</b></button><button id="feed">Ideas <span id="total">0</span></button></div></header>
+<nav id="site" popover aria-label="Main"><a href="/" aria-current="page">High Street</a><a href="/idea.html">The idea</a><a href="/goals.html">Our goals</a><a href="/who.html">Who we are</a></nav>
+<div class="actions"><button id="here" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="6.5" r="3"/><path d="M1.8 17c.3-3.4 2.6-5.3 5.7-5.3s5.4 1.9 5.7 5.3M13 3.8a3 3 0 0 1 0 5.4m2.3 3c1.7.8 2.7 2.4 2.9 4.8"/></svg><b>0</b></button><button id="feed">Ideas <span id="total">0</span></button><button id="menu" popovertarget="site" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button></div></header>
 <main>
 <canvas tabindex="-1" aria-label="Interactive model of Ashford High Street"></canvas>
 <span id="concept" hidden>Friday 7 pm · Proposed hours</span>
@@ -28,6 +30,23 @@
 <div class="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="/sources.html" target="_blank">Google imagery &amp; data</a> · <a id="version" href="/?legacy">Original model</a></div>
 </main>
 <aside hidden><div class="bar"><button id="back">‹ All ideas</button><button id="close" aria-label="Close">×</button></div><section></section></aside>
+<dialog id="welcome" aria-labelledby="welcome-title">
+<form method="dialog">
+<h2 id="welcome-title">Welcome to Ashford High Street</h2>
+<p>This is a model of our town centre that you can walk around, made by people who live and work here. We want to see more people on the High Street, and we’d like your ideas.</p>
+<ul><li><b>Walk the street.</b> Other visitors here now can see you, and you can wave to them.</li><li><b>Switch to Possible future</b> to see how an evening here could look.</li><li><b>Tap a shop, wall or pavement</b> to say what you would change.</li></ul>
+<button class="cta" value="walk" autofocus>Start walking</button>
+<div class="other"><button value="above">See it from above</button><a href="/idea.html">Why we’re building this</a></div>
+</form>
+</dialog>
+<script>
+// Runs before the model loads, so that there is something to read meanwhile.
+if(!localStorage.welcomed&&!location.search){
+  const welcome=document.querySelector('#welcome')
+  welcome.addEventListener('close',()=>localStorage.welcomed='1')
+  welcome.showModal()
+}
+</script>
 <dialog id="vision-intro"><h2>Possible future</h2><p>Imagine High Street at 7 pm on a Friday. Look for green window signs and tap one to see the late-opening trial. All hours and shop changes are proposals for discussion.</p><button id="vision-ok">Explore the concept</button></dialog>
 <dialog id="voice-dialog" aria-labelledby="voice-title">
 <h2 id="voice-title">Talk to nearby walkers</h2>
