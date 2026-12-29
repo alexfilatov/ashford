@@ -107,3 +107,55 @@ test('proposed opening times and grouped destinations have matching routes',()=>
   }
   for(const id of ['late-opening','service-groups'])assert.ok(actions.some(a=>a.id===id))
 })
+
+import {photos} from '../public/frontage-photos.js'
+
+test('future photographs cover reviewed shopfronts and join across shared panels',()=>{
+  const sides=JSON.parse(readFileSync('public/side-streets/walls.json'))
+  const tiles=new Map()
+  for(const [name,[sheet,cell,top,l=0,r=1]] of Object.entries(photos)){
+    assert.ok(name.startsWith('side')?sides[name.slice(4)]:venues[name],name)
+    assert.ok(Number.isInteger(cell)&&cell>=0&&cell<(sheet===12||sheet===14?1:sheet===10||sheet===11?4:12),name)
+    assert.ok(top>=0&&top<1&&l>=0&&r<=1&&l<r,name)
+    const key=sheet+'-'+cell
+    if(!tiles.has(key))tiles.set(key,[])
+    tiles.get(key).push([l,r])
+  }
+  for(const [key,ranges] of tiles){
+    if(ranges.length===1)continue
+    ranges.sort((a,b)=>a[0]-b[0])
+    let edge=0
+    for(const [l,r] of ranges){assert.equal(l,edge,key);edge=r}
+    assert.equal(edge,1,key)
+  }
+  for(const [name,[title]] of Object.entries(venues)){
+    const mode=shopReview[name][0]
+    if(title||mode==='photo')assert.ok(photos[name]||mode==='study',name)
+  }
+  for(const sheet of new Set(Object.values(photos).map(a=>a[0]))){
+    assert.equal(readFileSync('public/frontages/'+sheet+'.jpg').readUInt16BE(0),0xffd8)
+  }
+})
+
+import * as T from 'three'
+import {frontage} from '../public/conservation.js'
+
+test('future panels face the street and stay within the image',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  for(const name of new Set([...Object.keys(venues),...Object.keys(photos)])){
+    const group=new T.Group()
+    frontage(group,name,8,10,()=>{})
+    const study=shopReview[name]?.[0]==='study'
+    assert.equal(group.children.length,Number(study)+Number(!!photos[name]),name)
+    for(const mesh of group.children){
+      const {uv,position}=mesh.geometry.attributes
+      assert.ok(uv.array.every(f=>f>=0&&f<=1),name)
+      assert.ok(position.array.every(Number.isFinite),name)
+      assert.ok(uv.getX(0)<uv.getX(1)&&uv.getY(0)>uv.getY(2),name)
+      mesh.geometry.computeBoundingBox()
+      const bounds=mesh.geometry.boundingBox
+      assert.ok(Math.abs(bounds.min.y+mesh.position.y)<1e-5,name)
+      assert.ok(bounds.max.y+mesh.position.y<=10,name)
+    }
+  }
+})

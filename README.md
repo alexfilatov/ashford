@@ -115,5 +115,11 @@ The High Street review in `public/shop-review.js` uses the mesh names from
 design studies use UV corners in clockwise order from the upper left of each
 proposal. Their August 2024 Google Street View source cameras are 14 (health),
 10 (bakery), 32 (optics), 42 (café), 46 (barber) and 47 (cakes).
+In Possible future, `public/frontage-photos.js` maps each reviewed mesh or
+side street wall ID to a JPEG in `public/frontages`. Sheets 0–9 and 13 use
+three columns and four rows. Sheets 10 and 11 use four wide rows. Sheet 12
+covers the complete arched elevation. Sheet 14 wraps the bakery corner. Tile indices start at zero. The third
+value measures down from the eaves. Adjacent panels can share a crop across
+a corner. Verify the join in Walk mode after changing a wall.
 The future rota and service destinations are illustrative. Edit
 `public/late-opening.js`, `public/destinations.js` and `public/vision.js` together.

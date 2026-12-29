@@ -163,7 +163,7 @@ function faceWall(centre,nx,nz,width,height){
 }
 // Longest camera distance with no building between the walker and the camera.
 function fit(){
-  const flat=Math.cos(pitch),blocked=(x,z)=>(future&&evening?.underAwning(x,z))||(area?area.inside(x,z):!free(x,z))
+  const flat=Math.cos(pitch),blocked=(x,z)=>(area?area.inside(x,z):!free(x,z))
   for(let d=.25;d<=boom+.25;d+=.25){
     if(blocked(eye.x+Math.sin(yaw)*flat*d,eye.z+Math.cos(yaw)*flat*d))return Math.max(0,d-.5)
   }

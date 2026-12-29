@@ -1,9 +1,8 @@
-import {interiors} from './studio-windows.js'
 import {lateOpening} from './late-opening.js'
-import {conservation} from './conservation.js'
+import {frontage} from './conservation.js'
 import * as T from 'three'
 import {venues} from './venues.js'
-import {paints,lettering,trim} from './frontage-style.js'
+import {lettering,trim} from './frontage-style.js'
 
 function texture(w,h,paint){
   const c=document.createElement('canvas')
@@ -15,7 +14,7 @@ function texture(w,h,paint){
   return t
 }
 export function futureStreet(scene,town,ground,render){
-  const root=new T.Group(),obstacles=[],canopies=[],shops=[],batches=new Map()
+  const root=new T.Group(),obstacles=[],shops=[],batches=new Map()
   scene.add(root)
   const sky=texture(512,512,c=>{
     const g=c.createLinearGradient(0,0,0,512)
@@ -23,7 +22,6 @@ export function futureStreet(scene,town,ground,render){
     c.fillStyle=g;c.fillRect(0,0,512,512)
   })
   sky.mapping=T.EquirectangularReflectionMapping
-  const windows=interiors(render)
   const box=new T.BoxGeometry(),round=new T.CylinderGeometry(.5,.5,1,14),ball=new T.SphereGeometry(.5,10,8)
   const matte=new T.MeshStandardMaterial(),lit=new T.MeshBasicMaterial()
   const frame=new T.Object3D(),part=new T.Object3D()
@@ -57,96 +55,32 @@ export function futureStreet(scene,town,ground,render){
     }
     panel(hours.get(until),(x-.5)*width,1.52,.29,.82,.316,'late-opening')
   }
-  const palette=Object.values(paints)
-  const examples={'Kings Bakehouse':0,'Via Roma':1,'Cantina Sera':2}
-  // Taller fascias in the original photographs need a deeper backing board.
-  const backing={'Trattoria Bella':1.28,'TGJones • Post Office':.91,'Metro Bank':.91,
-    'DEBRA • Home':.73,'Nail Forever':.52,'Cake Box':.48,'Shoe Zone':.57,'The Music Room':.68,'The Gorge':.48,
-    'Momo Kingdom':.44,'Market Grill':.46,'Tesco Express':.45,'Boots':.56}
-  // Keep adjacent returns in the same paint as the main sign.
-  const families={r13378414:2,380786336:0,849785172:2,1278881115:1,380788641:3}
-  const treat=conservation(root,shops,render,windows)
-  let index=0
   for(const [name,[title,kind]] of Object.entries(venues)){
     const wall=town.getObjectByName(name)
     if(!wall)continue
-    const pos=wall.geometry.attributes.position
-    let x=Infinity,X=-Infinity,z,Z
-    for(let i=0;i<pos.count;i++){
-      if(pos.getX(i)<x){x=pos.getX(i);z=pos.getZ(i)}
-      if(pos.getX(i)>X){X=pos.getX(i);Z=pos.getZ(i)}
+    // The survey exporter starts at the viewer’s right, including returns
+    // that run north–south. Measure along the actual edge, not the X axis.
+    const p=wall.geometry.attributes.position
+    const X=p.getX(0),Z=p.getZ(0)
+    let width=0,x,z
+    for(let i=1;i<p.count;i++){
+      const d=Math.hypot(p.getX(i)-X,p.getZ(i)-Z)
+      if(d>width){width=d;x=p.getX(i);z=p.getZ(i)}
     }
-    // Nationwide and the glazed County Square entrance share one photo.
-    // Leave the western side of the image and the original doors exposed.
-    if(title==='Nationwide'){
-      const dx=(X-x)*.41,dz=(Z-z)*.41
-      base(x+dx/2,ground(x+dx/2,z+dz/2),z+dz/2,Math.atan2(dz,-dx))
-      const entrance=texture(640,84,c=>{
-        c.fillStyle=paints['Ink blue'];c.fillRect(0,0,640,84)
-        c.strokeStyle=trim;c.lineWidth=2;c.strokeRect(5,5,630,74)
-        c.fillStyle=lettering;c.textAlign='center';c.font='bold 48px Georgia,serif'
-        c.fillText('County Square',320,58)
-      })
-      panel(new T.MeshBasicMaterial({map:entrance}),0,2.94,.2,Math.hypot(dx,dz),.66,'business-mix')
-      x=X-(X-x)*.59
-      z=Z-(Z-z)*.59
-    }
-    // The photo exporter runs along the outside of each footprint.
-    const side=pos.getX(0)>pos.getX(2)?1:-1
-    const width=Math.hypot(X-x,Z-z)-.06,a=Math.atan2(-side*(Z-z),side*(X-x))
+    if(!width)continue
     const y=Math.min(ground(x,z),ground(X,Z))-.09
-    base((x+X)/2,y,(z+Z)/2,a)
+    base((x+X)/2,y,(z+Z)/2,Math.atan2(z-Z,X-x))
     if(lateOpening[title])openingSign(title,width)
     wall.geometry.computeBoundingBox()
-    const bounds=wall.geometry.boundingBox
-    if(treat(name,title,kind,frame.matrix,width,bounds.max.y-y))continue
-    const corner=name.startsWith('Photokings')||title==='Vino'
-    const building=name.split('-')[2]
-    const paint=palette[corner?1:examples[title]??families[building]??(index++ + kind*2)%5]
-    const display=corner?2:kind
-    const height=3.65+Math.abs(ground(x,z)-ground(X,Z))*.5
-    const doorWidth=width>3&&title?1.3:0,panes=Math.max(1,Math.round((width-doorWidth)/3.6)),span=(width-doorWidth)/panes
-    const entry=doorWidth?Math.floor(panes/2):panes+1
-    put(box,paint,0,(height-.8)/2,.06,width,height-.8,.1)
-    for(let j=0;j<panes+Number(!!doorWidth);j++){
-      const door=j===entry,w=door?1.3:span,u=-width/2+Math.min(j,entry)*span+Math.max(0,j-entry-1)*span+(j>entry?1.3:0)+w/2
-      const grid=display>=8?4:2,tile=display>=8?display-8:display%4
-      const uv=panel(windows[Math.min(2,display>>2)],u,1.63,.13,w-.13,2.32,
-        display>=4?'business-mix':'evening-offer')
-      for(let k=0;k<4;k++){
-        let t=uv.getX(k)
-        // One continuous interior across all the panes and entrance.
-        t=(u+width/2+(t-.5)*w)/width
-        const ySample=uv.getY(k)
-        uv.setXY(k,(tile%grid+.02+t*.96)/grid,(grid-1-Math.floor(tile/grid)+.02+ySample*.96)/grid)
-      }
-      for(const s of [-1,1])put(box,paint,u+s*(w/2-.064),1.46,.16,.125,2.92,.21)
-      put(box,paint,u,2.32,.17,w,.065,.12)
-      put(box,trim,u,.47,.18,w,.028,.12)
-      if(door)put(round,trim,u+.42,1.14,.25,.045,.46,.045)
-      else for(const s of [-1,1])put(box,paint,u+s*w*.17,1.63,.16,.045,2.34,.08)
+    const group=new T.Group()
+    group.name='Future-'+name
+    group.applyMatrix4(frame.matrix)
+    frontage(group,name,width,wall.geometry.boundingBox.max.y-y,render)
+    for(const mesh of group.children){
+      mesh.userData.action??=kind>=4?'business-mix':title?'evening-offer':'shopfront-guide'
+      shops.push(mesh)
     }
-    const pixels=Math.round(width*100)
-    const sign=texture(pixels,84,c=>{
-      c.fillStyle=paint;c.fillRect(0,0,pixels,84)
-
-      c.fillStyle=lettering;c.textAlign='center';c.textBaseline='middle'
-      c.font='38px Georgia,serif'
-      if(c.measureText(title).width>pixels*.84)c.font=Math.floor(38*pixels*.84/c.measureText(title).width)+'px Georgia,serif'
-      c.fillText(title,pixels/2,43)
-    })
-    put(box,paint,0,height-.42,.14,width,.86,.24)
-    panel(new T.MeshBasicMaterial({map:sign}),0,height-.42,.27,width,.84,'shopfront-guide')
-    const extra=backing[title]||(building==='r13378414'&&kind===10&&title!=='Nationwide'?.91:.15)
-    put(box,paint,0,height+extra/2,.085,width,extra,.15)
-    put(box,paint,0,height,.19,width+.04,.1,.4)
-    put(box,trim,0,height-.065,.39,width,.032,.04)
-    if(title&&kind!==2&&kind<8&&width>4&&width<16){
-      canopies.push([(x+X)/2,(z+Z)/2,Math.cos(a),Math.sin(a),width/2])
-      put(box,paint,0,height-1.01,.69,width-.16,.07,1.18,.29)
-      put(box,paint,0,height-1.25,1.24,width-.16,.19,.065)
-      put(box,trim,0,height-1.33,1.28,width-.16,.018,.02)
-    }
+    if(group.children.length)root.add(group)
   }
   const terraces=[[-154, -42, 0.34], [-126, -34, 0.32], [-98, -27, 0.26], [-95, -26, 0.26], [-92, -25, 0.26], [-98, -14, 0.4], [-94, -13, 0.4], [-66, -22, 0.15], [-30, -16, 0.2], [14, -8, 0.2], [30, 4, 0.24], [45, 14, 0.22], [53, 15, 0.2], [71, 17, 0.2], [75, 18, 0.2], [96, 23, 0.25], [103, 25, 0.25], [111, 27, 0.2], [119, 28, 0.17], [131, 29, 0.05], [146, 28, -0.1], [160, 16, 0.18], [170, 26, -0.1], [176, 20, 0.1]]
   const wood='#ac6a3e',iron='#26312f',gold='#ffcf77'
@@ -232,9 +166,5 @@ export function futureStreet(scene,town,ground,render){
     root.add(mesh)
   }
   return {root,sky,shops,
-    underAwning:(x,z)=>canopies.some(([u,v,c,s,w])=>{
-      const depth=(x-u)*s+(z-v)*c
-      return depth>=-.12&&depth<1.52&&Math.abs((x-u)*c-(z-v)*s)<w+.2
-    }),
     blocked:(x,z)=>obstacles.some(([a,b,r])=>Math.hypot(a-x,b-z)<r)}
 }
