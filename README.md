@@ -120,7 +120,8 @@ Their August 2024 Google Street View source cameras are 14 (health),
 In Possible future, `public/frontage-photos.js` maps each reviewed mesh or
 side street wall ID to a JPEG in `public/frontages`. Sheets 0–9 and 13 use
 three columns and four rows. Sheets 10 and 11 use four wide rows. Sheet 12
-covers the complete arched elevation. Sheet 14 wraps the bakery corner. Tile indices start at zero. The third
+covers the complete arched elevation. Sheet 14 wraps the bakery corner. Sheets 15 and 16 cover the George Hotel and the Glass House.
+The shared Starbucks and Brit Vape elevation uses panorama 13. See `public/high-street-bays.js` for the neighbouring photo joins. Tile indices start at zero. The third
 value measures down from the eaves. Adjacent panels can share a crop across
 a corner. Verify the join in Walk mode after changing a wall.
 The future rota and service destinations are illustrative. Edit

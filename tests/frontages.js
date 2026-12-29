@@ -115,7 +115,7 @@ test('future photographs cover reviewed shopfronts and join across shared panels
   const tiles=new Map()
   for(const [name,[sheet,cell,top,l=0,r=1]] of Object.entries(photos)){
     assert.ok(name.startsWith('side')?sides[name.slice(4)]:venues[name],name)
-    assert.ok(Number.isInteger(cell)&&cell>=0&&cell<(sheet===12||sheet===14?1:sheet===10||sheet===11?4:12),name)
+    assert.ok(Number.isInteger(cell)&&cell>=0&&cell<([12,14,15,16].includes(sheet)?1:sheet===10||sheet===11?4:12),name)
     assert.ok(top>=0&&top<1&&l>=0&&r<=1&&l<r,name)
     const key=sheet+'-'+cell
     if(!tiles.has(key))tiles.set(key,[])
@@ -139,6 +139,7 @@ test('future photographs cover reviewed shopfronts and join across shared panels
 
 import * as T from 'three'
 import {frontage} from '../public/conservation.js'
+import {sharedWall,alignShopPhotos} from '../public/high-street-bays.js'
 
 test('future panels face the street and stay within the image',t=>{
   t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
@@ -146,7 +147,7 @@ test('future panels face the street and stay within the image',t=>{
     const group=new T.Group()
     frontage(group,name,8,10,()=>{})
     const study=shopReview[name]?.[0]==='study'
-    assert.equal(group.children.length,Number(study)+Number(!!photos[name]),name)
+    assert.equal(group.children.length,name===sharedWall?3:Number(study)+Number(!!photos[name]),name)
     if(shopReview[name]?.[1]==='health'){
       const texture=shopReview[name][6]
       assert.equal(readFileSync('public'+texture).readUInt16BE(0),0xffd8)
@@ -159,8 +160,34 @@ test('future panels face the street and stay within the image',t=>{
       assert.ok(uv.getX(0)<uv.getX(1)&&uv.getY(0)>uv.getY(2),name)
       mesh.geometry.computeBoundingBox()
       const bounds=mesh.geometry.boundingBox
-      assert.ok(Math.abs(bounds.min.y+mesh.position.y)<1e-5,name)
-      assert.ok(bounds.max.y+mesh.position.y<=10,name)
+      if(mesh.userData.action!=='whole-front')assert.ok(Math.abs(bounds.min.y+mesh.position.y)<1e-5,name)
+      assert.ok(bounds.max.y+mesh.position.y<=10+1e-5,name)
     }
   }
+})
+
+test('Brit Vape and Starbucks meet inside one wall without moving the OSM corner',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const group=new T.Group()
+  frontage(group,sharedWall,16,10,()=>{})
+  const [upper,brit,coffee]=group.children.map(mesh=>new T.Box3().setFromObject(mesh))
+  assert.equal(brit.min.x,-8)
+  assert.equal(coffee.max.x,8)
+  assert.equal(brit.max.x,coffee.min.x)
+  assert.ok(Math.abs(brit.max.y-upper.min.y)<1e-5)
+  assert.equal(readFileSync('public/frontages/89-91-upper.jpg').readUInt16BE(0),0xffd8)
+  const town=new T.Group()
+  for(const [i,id] of [18,15,14].entries()){
+    const geometry=new T.BufferGeometry()
+    geometry.setAttribute('position',new T.Float32BufferAttribute([(i+1)*7,0,i+1,i*7,0,i],3))
+    geometry.setAttribute('uv',new T.Float32BufferAttribute([.998,1,.002,1],2))
+    const wall=new T.Mesh(geometry)
+    wall.name='Photostreet-'+id+'-849785171-1'
+    town.add(wall)
+  }
+  alignShopPhotos(town)
+  const [a,b,c]=town.children.map(m=>m.geometry.boundingBox)
+  assert.equal(a.min.x,0)
+  assert.equal(c.max.x,21)
+  assert.ok(a.max.equals(b.min)&&b.max.equals(c.min))
 })

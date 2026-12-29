@@ -1,10 +1,11 @@
+import {joins} from './high-street-bays.js'
 // Surveyed High Street walls. Studies use measured quadrilaterals.
 // Arches and split use bespoke pictures, returns retain the survey.
 export const shopReview={
   "Photostreet-05-1348962188-3": ["photo"],
   "Photostreet-04-r13378414-15": ["photo"],
   "Photostreet-10-1496409904-0": ["study","bakery",0.055,0.99,0.4,[0.294,0.438,0.732,0.419,0.731,0.83,0.292,0.807]],
-  "Photostreet-14-849785171-1": ["photo"],
+  "Photostreet-14-849785171-1": ["continuation"],
   "Photostreet-20-857781600-1": ["photo"],
   "Photostreet-27-4533731-7": ["photo"],
   "Photostreet-35-399511380-1": ["photo"],
@@ -39,7 +40,7 @@ export const shopReview={
   "Photostreet-51-380788640-0": ["photo"],
   "Photostreet-07-1348962190-0": ["photo"],
   "Photostreet-09-r13378414-17": ["photo"],
-  "Photostreet-15-849785171-1": ["study","health",0.468,1.342,0.393,[0,0,1,0,1,1,0,1],'/frontages/health.jpg'],
+  "Photostreet-15-849785171-1": ["study","health",0.468,(1-joins[1])/(joins[2]-joins[1]),0.393,[0,0,1,0,1,1,0,1],'/frontages/health.jpg'],
   "Photostreet-14-857781599-0": ["photo"],
   "Photostreet-28-4533731-11": ["photo"],
   "Photostreet-32-857781603-1": ["study","optics",0,1,0.564,[0.18,0.33,0.808,0.26,0.84,0.985,0.188,0.99]],

@@ -1,3 +1,4 @@
+import {alignShopPhotos} from './high-street-bays.js'
 import {destinations} from './destinations.js'
 import {sideStreets} from './side-streets.js'
 import {district,cx,cz,radius,roofTiles,brickwork} from './district.js'
@@ -510,6 +511,7 @@ load().then(model=>{
   town=model.scene
   town.updateMatrixWorld(true)
   if(!legacy){
+    alignShopPhotos(town)
     const mesh=town.getObjectByName('Ground')
     // The exporter omits normals on flat meshes. Shadow lookup still
     // needs vertex normals even when lighting uses face derivatives.
@@ -590,6 +592,9 @@ const views={
   'Hollywood Nails':[75,11,73,22],
   'Tops Pizza':[28,4,30,-7],
   'McDonald’s':[42,6,44,-6],
+  'The Glass House':[104,10,107,3],
+  'Brit Vape':[-111,-25,-114,-18],
+  'Starbucks':[-117,-29,-120,-20],
   'The George':[-55,-15,-53,-26],
   'Middle Row':[-25,2,-8,6],
   'St Mary’s':[-26,39,-9,60],
@@ -824,6 +829,16 @@ function showFuturePlan(selectedAction){
     node('p',selectedAction.status,section,'plan-status')
     node('h2','Next step')
     node('p',selectedAction.next)
+    for(const [title,detail] of selectedAction.details||[]){
+      node('h2',title)
+      node('p',detail)
+    }
+    for(const [label,url] of selectedAction.links||[]){
+      const link=node('a',label,section,'guide')
+      link.href=url
+      link.target='_blank'
+      link.rel='noopener'
+    }
     if(selectedAction.id==='service-groups'){
       for(const d of destinations){
         const visit=node('button','Visit '+d.label.toLowerCase()+' · '+d.area,section,'card')

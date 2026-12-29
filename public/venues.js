@@ -3,7 +3,7 @@ export const venues={
   "Photostreet-05-1348962188-3": ["The Bakehouse", 0],
   "Photostreet-04-r13378414-15": ["Homeplus Furniture", 16],
   "Photostreet-10-1496409904-0": ["Greggs", 0],
-  "Photostreet-14-849785171-1": ["Brit Vape", 11],
+  "Photostreet-14-849785171-1": ["", 11],
   "Photostreet-20-857781600-1": ["Shoe Zone", 13],
   "Photostreet-27-4533731-7": ["Kings Bakehouse", 0],
   "Photostreet-35-399511380-1": ["Market Bakery", 0],
