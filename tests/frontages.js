@@ -401,3 +401,34 @@ test('lower High Street shares photos across bays and keeps the crest in both ve
   assert.equal(crest.visible,true)
   assert.equal(crest.children.at(-1).material,today.getObjectByName('Survey-'+bays25).children[0].material)
 })
+
+import {marketRow} from '../public/row46.js'
+test('46–52 has three dormers, shares two photos and stops before the next unit',t=>{
+  const town=new T.Group(),urls=[]
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    urls.push(url)
+    return new T.Texture()
+  })
+  const ids=['36-399511381-3','37-399511389-0','37-399511379-0','38-399511377-0']
+  for(const id of ids){
+    const wall=new T.Mesh(new T.PlaneGeometry(10,8))
+    wall.name='Photostreet-'+id
+    town.add(wall)
+  }
+  const roof=new T.Mesh()
+  roof.name='Roofs'
+  town.add(roof)
+  const today=marketRow(town,()=>{})
+  assert.equal(today.children.length,4)
+  assert.equal(urls.length,2)
+  for(const url of urls)assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+  for(const wall of today.children.slice(0,3)){
+    const windows=wall.children.filter(m=>m.material.map&&m.geometry.attributes.position.getZ(0)<0)
+    assert.equal(windows.length,1)
+  }
+  for(const mesh of today.children[3].children){
+    mesh.geometry.computeBoundingBox()
+    mesh.updateMatrix()
+    assert.ok(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrix).max.x<6.901)
+  }
+})

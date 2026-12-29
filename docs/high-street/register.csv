@@ -43,13 +43,13 @@ n11768587006,Check boundary,10–12 Middle Row,EspressBros,,todo,todo,todo,todo,
 w1489510709,High Street,53 High Street,Yuma Hair & Beauty Salon,,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 w1489510710,High Street,51 High Street,The Tucked Away Take Away,,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n323970950,Check boundary,,Wyldfire,,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Confirm street and entrance
-n324012807,High Street,52 High Street,Tops Pizza,36-399511381-3,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n324012807,High Street,52 High Street,Tops Pizza,36-399511381-3,done,done,done,done,active,done,active,todo,todo,"52 High Street, Ashford, Kent TN24 8TE",Tops Pizza,H52p52|H52b,2026-12-29,Measure dormers and confirm dividing pier
 n324015320,High Street,45–49 High Street,Mann,37-1496414461-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n324012811,High Street,50 High Street,Camis,37-399511389-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n6049419434,High Street,48 High Street,Chocolate Box,37-399511389-0|37-399511379-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n324012811,High Street,50 High Street,Camis,37-399511389-0|36-399511381-3,done,blocked,active,done,active,done,active,todo,todo,"50 High Street, Ashford, Kent TN24 8TE","Hair salon, trading name unconfirmed",H50p52|H50b|H50c|H50d,2026-12-29,Confirm salon name with clear current sign photo
+n6049419434,High Street,48 High Street,Chocolate Box,37-399511379-0|37-399511389-0,done,done,done,done,active,done,active,todo,todo,"48 High Street, Ashford, Kent TN24 8TE",Chocolate Box,H48p52|H48p46|H48b|H48old,2026-12-29,Check window join and railing against front-on view
 w1584485919,Check boundary,2 Chapel Mews,The Consulting Gamer,,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Confirm street and entrance
 n324015317,High Street,39–41 High Street,HSBC UK,37-1496414461-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
-n1569970098,High Street,46 High Street,McDonald’s,38-399511377-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
+n1569970098,High Street,46 High Street,McDonald’s,38-399511377-0,done,done,done,done,active,done,active,todo,todo,"46 High Street, Ashford, Kent TN24 8TE",McDonald’s,H46p46|H46b,2026-12-29,Check entrance without pedestrian and confirm cornice height
 n13652386796,High Street,42 High Street,Sweeney’s,39-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n324012825,High Street,40 High Street,Soundcraft Hi-Fi,39-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
 n324012834,High Street,38 High Street,Nepal Jewellers UK,40-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Verify address and unit boundaries
@@ -90,7 +90,7 @@ wall-28-1496411217-15,Unmatched wall,,,28-1496411217-15,todo,todo,todo,todo,todo
 wall-30-399511383-0,Unmatched wall,,,30-399511383-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
 wall-34-399511386-2,Unmatched wall,,,34-399511386-2,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
 wall-34-399511386-3,Unmatched wall,,,34-399511386-3,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
-wall-35-399511378-3,Unmatched wall,,,35-399511378-3,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
+wall-35-399511378-3,Unmatched wall,,,35-399511378-3,active,todo,todo,todo,todo,todo,todo,todo,todo,,,H54lead|H52p52,2026-12-29,Check possible 54 against dated full view. Only the overlap with 52 has been corrected.
 wall-39-356000205-3,Unmatched wall,,,39-356000205-3,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
 wall-40-356000205-3,Unmatched wall,,,40-356000205-3,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall
 wall-42-546433833-0,Unmatched wall,,,42-546433833-0,todo,todo,todo,todo,todo,todo,todo,todo,todo,,,,,Identify premises or link to a return wall

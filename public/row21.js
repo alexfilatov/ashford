@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {surveyPanels} from './survey-panels.js'
+import {surveyPanels,frame,slope} from './survey-panels.js'
 import {valeriesRoof} from './valeries.js'
 
 // Tilman2007, 23 May 2026. Pixel references use the 500 × 750 Commons
@@ -10,30 +10,6 @@ const bays31A='Photostreet-42-1496414462-1'
 const bays31='Photostreet-41-1496414462-1'
 const divider=.52
 const passage=[.515,.618]
-
-function frame(town,name,parent){
-  const wall=town.getObjectByName(name)
-  if(!wall)return
-  const {position,uv}=wall.geometry.attributes
-  let lo=0,hi=0,top=-Infinity,left=Infinity,right=Infinity
-  for(let i=0;i<position.count;i++){
-    const u=uv.getX(i),y=position.getY(i)
-    if(u<uv.getX(lo))lo=i
-    if(u>uv.getX(hi))hi=i
-    if(u<.003)left=Math.min(left,y)
-    if(u>.997)right=Math.min(right,y)
-    top=Math.max(top,y)
-  }
-  const dx=position.getX(hi)-position.getX(lo),dz=position.getZ(hi)-position.getZ(lo)
-  const width=Math.hypot(dx,dz)
-  const group=new T.Group()
-  group.name='Survey-'+name
-  group.position.set(position.getX(lo),left,position.getZ(lo))
-  group.rotation.y=Math.atan2(-dz,dx)
-  group.userData.grade=(right-left)/width
-  parent.add(group)
-  return {group,width,height:top-left}
-}
 
 export function lowerStreet(town,render){
   const today=new T.Group()
@@ -50,23 +26,6 @@ export function lowerStreet(town,render){
     m.castShadow=m.receiveShadow=true
     group.add(m)
     return m
-  }
-  function slope(g,w,y0,y1,d0,d1){
-    const tiles=town.getObjectByName('Roofs').material
-    const surface=new T.PlaneGeometry(w,1)
-    const {position,uv}=surface.attributes
-    const colors=[]
-    for(let i=0;i<4;i++){
-      const u=uv.getX(i),v=uv.getY(i)
-      position.setXYZ(i,u*w,v?y1:y0,v?-d1:-d0)
-      uv.setXY(i,u*w,1000+v*Math.hypot(d1-d0,y1-y0))
-      colors.push(.17,.106,.071)
-    }
-    surface.setAttribute('color',new T.Float32BufferAttribute(colors,3))
-    surface.computeVertexNormals()
-    const mesh=new T.Mesh(surface,tiles)
-    mesh.receiveShadow=true
-    g.add(mesh)
   }
   const pair=frame(town,bays25,today)
   if(pair){
@@ -111,8 +70,8 @@ export function lowerStreet(town,render){
     }
     const ridge=12.12,run=2.43
     // Overlap the scan slightly on both sides of its uneven ridge.
-    slope(g,w,top+.19,ridge,-.11,run)
-    slope(g,w,ridge,11.42,run,4.88)
+    slope(town,g,w,top+.19,ridge,-.11,run)
+    slope(town,g,w,ridge,11.42,run,4.88)
     box(g,slate,w/2,ridge,-run,w,.095,.145)
     // Stacks are visible at the gable ends in the wider 25–27 views.
     const brick=new T.MeshStandardMaterial({color:0x82604a})
@@ -162,7 +121,7 @@ export function lowerStreet(town,render){
     upper.geometry.computeVertexNormals()
     const top=h+w*g.userData.grade/2
     box(g,slate,w/2,top,.05,w,.11,.32).rotation.z=g.userData.grade
-    slope(g,w,top+.06,top+1.58,-.08,3.54)
+    slope(town,g,w,top+.06,top+1.58,-.08,3.54)
     for(const [u,window] of [[.239,[182,158,194,234,157,194]],[.53,[350,155,191,400,154,190]],[.811,[516,148,181,575,146,180]]]){
       const x=u*w
       box(g,lime,x,top+.81,-1.5,1.29,1.03,2.1)

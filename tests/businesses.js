@@ -84,3 +84,10 @@ test('lower High Street uses doorway boundaries, including the independent passa
     [87.6,24.6,undefined],[76.5,23.1,'Bobinski Tattoo'],[74,22.6,'Hollywood Nails']
   ])assert.equal(at(businesses,x,z)?.name,name)
 })
+
+test('46–52 High Street follows shop divisions across panorama seams',()=>{
+  for(const [x,z,name] of [
+    [30,-7.24,'Tops Pizza'],[31,-7.09,'Camis'],[34.3,-6.64,'Camis'],
+    [35.3,-6.52,'Chocolate Box'],[38.5,-6.17,'Chocolate Box'],[40,-5.97,'McDonald’s']
+  ])assert.equal(at(businesses,x,z)?.name,name)
+})

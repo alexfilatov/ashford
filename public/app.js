@@ -1,3 +1,4 @@
+import {marketRow} from './row46.js'
 import {northFronts} from './row98.js'
 import {surveyedRow} from './row83.js'
 import {lowerStreet} from './row21.js'
@@ -623,7 +624,7 @@ load().then(model=>{
   })
   if(!legacy){
     oilAll(town)
-    currentFronts.push(...[surveyedRow(town,render),northFronts(town,render),lowerStreet(town,render)].filter(Boolean))
+    currentFronts.push(...[surveyedRow(town,render),northFronts(town,render),lowerStreet(town,render),marketRow(town,render)].filter(Boolean))
     for(const row of currentFronts)row.visible=!future
   }
   scene.add(town)

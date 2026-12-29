@@ -94,3 +94,23 @@ Review images include the May 2026 textures from Tilman2007, [CC BY-SA 4.0](http
 | Existing future proposal | [21–27](review/21-future-existing.jpg) | [31–31A](review/31-future-existing.jpg) |
 
 Model views include textures adapted from Tilman2007’s May 2026 photographs, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original photographs and other map credits](../../public/sources.html).
+
+### 2026-12-29 · 46–52 High Street
+
+- [x] Compared the model with two images captured on 23 May 2026. The old textures repeated Chocolate Box across the salon and clipped the dormers. The adjoining panorama repeated the Tops Pizza logo. See [photo sources and address checks](sources.csv), H46p46 through H54lead.
+- [x] Reprojected the four frontages in Today. The McDonald’s angle shows the entrance to Chocolate Box behind the lamp and flag. Retained the right-hand neighbour on the shared panel at 46. Modelled the roof slopes, eaves, three dormers and stack. Adjusted the shop selections to follow the photographed piers across the mesh edges.
+- [x] Inspected desktop, mobile, both approaches, roof and version switching in local Chrome. All four business markers opened their expected entries. Build and 50 tests passed.
+- [ ] Verify the name at 50. The May sign is partly hidden by a road sign. Two directories disagree and the registered office alone cannot settle this. Retained the existing Camis marker provisionally. A current oblique photo showing the full lettering would resolve it.
+- [ ] Check the estimated roof heights and pier positions, especially the join at 48. A railing, a road sign and a pedestrian seen from behind remain visible in the source photos. Seek unobstructed views. Verify the neighbouring frontage at possible number 54 before modelling it in full. The letting brochure has no confirmed capture date.
+- [ ] Carry the verified boundaries and roof into the future pass. The existing future proposal still uses the old divisions.
+
+**Running total** · 18 of 98 records have Today updates, using 13 photos. All 18 await final review. 21 candidate photographs remain unreviewed.
+
+**Resume** · Check the five views of 57–59, then 61 and 61A. Continue looking for clear recent shots of 29, 50 and 89–91.
+
+| Location | Original | Today | Review |
+| --- | --- | --- | --- |
+| 46 | [Before](review/46-before.jpg) | [Front](review/46-today.jpg) | [Angle](review/46-angle.jpg) · [Roof](review/46-roofs.jpg) |
+| 48–52 | [Before](review/48-before.jpg) | [Front](review/48-today.jpg) | [Angle](review/48-angle.jpg) · [Mobile](review/50-mobile.jpg) |
+
+[Existing future proposal](review/46-future-existing.jpg) · Model views include adapted photographs by Tilman2007, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Full credits](../../public/sources.html).
