@@ -1,6 +1,6 @@
 import {joins} from './high-street-bays.js'
 // Surveyed High Street walls. Studies use measured quadrilaterals.
-// Arches and split use bespoke pictures, returns retain the survey.
+// Arches and split use bespoke pictures, returns keep their original uses.
 export const shopReview={
   "Photostreet-05-1348962188-3": ["photo"],
   "Photostreet-04-r13378414-15": ["photo"],

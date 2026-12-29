@@ -1,3 +1,4 @@
+import {restorationExample} from './restoration.js'
 import {alignShopPhotos} from './high-street-bays.js'
 import {destinations} from './destinations.js'
 import {sideStreets} from './side-streets.js'
@@ -259,7 +260,11 @@ function pick(e){
   const hit=ray.intersectObject(town,true)[0]
   if(future&&evening){
     const shop=ray.intersectObjects(evening.shops,false)[0]
-    if(shop&&shop.distance<(hit?.distance??Infinity))return showFuturePlan(futureActions.find(a=>a.id===shop.object.userData.action))
+    if(shop&&shop.distance<(hit?.distance??Infinity)){
+      const {upperAt,action}=shop.object.userData
+      const id=upperAt!==undefined&&shop.uv.y>upperAt?'whole-front':action
+      return showFuturePlan(futureActions.find(a=>a.id===id))
+    }
   }
   if(hit&&(legacy||radius(hit.point.x,hit.point.z)<=1000))compose(hit.point.toArray().map(n=>+n.toFixed(3)),hit)
 }
@@ -823,12 +828,13 @@ function showFuturePlan(selectedAction){
   guide.target='_blank'
   if(selectedAction)node('button','‹ All actions',section,'card').onclick=()=>showFuturePlan()
   node('h1',selectedAction?.title||'High Street action plan')
-  node('p','These shop names and changes of use are illustrative. Any move would need willing traders and landlords.')
+  if(!selectedAction)node('p','Select an upper floor in the model to explore shared repair costs. Shop names and changes of use are illustrative. Any move would need willing traders and landlords.')
   if(selectedAction){
     node('p',selectedAction.area,section,'plan-area')
     node('p',selectedAction.status,section,'plan-status')
     node('h2','Next step')
     node('p',selectedAction.next)
+    if(selectedAction.id==='whole-front')restorationExample(node,section)
     for(const [title,detail] of selectedAction.details||[]){
       node('h2',title)
       node('p',detail)

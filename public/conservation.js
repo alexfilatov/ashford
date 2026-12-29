@@ -1,3 +1,4 @@
+import {upperFloors} from './upper-floors.js'
 import {sharedWall,coffeeStart} from './high-street-bays.js'
 import * as T from 'three'
 import {shopReview} from './shop-review.js'
@@ -44,9 +45,36 @@ function tile(sheet,cell){
   return [xs[x]+.003,ys[row]+.005,xs[x+1]-.003,ys[row+1]-.005]
 }
 
+// UVs run from the cornice down to the surveyed shop fascia. Wrap a
+// continuous elevation around corners instead of repeating a window per face.
+function upperFloor(group,name,width,height,render){
+  const [sheet,index]=upperFloors[name]
+  const [,,shopTop,start=0,end=1]=photos[name]||[]
+  const review=shopReview[name]
+  const fraction=sheet==='returns'?1:review[0]==='study'?review[4]:
+    review[0]==='continuation'?shopReview['Photostreet-15-849785171-1'][4]:shopTop
+  const map=photograph('/upper/'+sheet+'.jpg',render)
+  const rows=sheet==='returns'?3:4
+  const row=Math.floor(index/3),col=index%3
+  const left=col/3+.003,right=(col+1)/3-.003
+  const top=row/rows+.005,bottom=(row+1)/rows-.005
+  const h=height*fraction
+  const geometry=new T.PlaneGeometry(width,h)
+  const uv=geometry.attributes.uv
+  for(let i=0;i<uv.count;i++){
+    const u=uv.getX(i)?end:start
+    uv.setXY(i,left+(right-left)*u,1-(uv.getY(i)?top:bottom))
+  }
+  const mesh=new T.Mesh(geometry,map)
+  mesh.position.set(0,height-h/2,.035)
+  mesh.userData.action='whole-front'
+  group.add(mesh)
+}
+
 export function frontage(group,name,width,height,render){
   const review=shopReview[name]
   if(review?.[0]==='study')study(group,review,width,height,render)
+  if(upperFloors[name])upperFloor(group,name,width,height,render)
   if(!photos[name])return
   if(name===sharedWall){
     const top=photos[name][2]
@@ -80,5 +108,8 @@ function panel(group,[sheet,cell,top,start=0,end=1],width,height,render,left,rig
       uv.setXY(row*2+side,l+(r-l)*u,1-t-(b-t)*v)
     }
   }
-  group.add(new T.Mesh(geometry,photograph('/frontages/'+sheet+'.jpg',render)))
+  const mesh=new T.Mesh(geometry,photograph('/frontages/'+sheet+'.jpg',render))
+  // On a full-height image, keep ground-floor actions below the fascia.
+  if(fullElevation.has(sheet))mesh.userData.upperAt=({12:.56,14:.52,15:.58,16:.46})[sheet]
+  group.add(mesh)
 }

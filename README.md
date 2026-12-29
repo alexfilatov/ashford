@@ -126,3 +126,12 @@ value measures down from the eaves. Adjacent panels can share a crop across
 a corner. Verify the join in Walk mode after changing a wall.
 The future rota and service destinations are illustrative. Edit
 `public/late-opening.js`, `public/destinations.js` and `public/vision.js` together.
+
+### Upper floors in Possible future
+
+`public/upper-floors.js` maps High Street wall names to the proposed upper floors.
+Sheets 0–6 in `public/upper` each contain three columns and four rows. The
+three-by-three returns sheet covers secondary elevations. Complete building
+studies such as the George already include their upper floors. Click above a
+shop to open the shared repair plan. The estimator in `public/restoration.js`
+uses illustrative costs and does not save or submit financial information.

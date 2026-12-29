@@ -139,6 +139,7 @@ test('future photographs cover reviewed shopfronts and join across shared panels
 
 import * as T from 'three'
 import {frontage} from '../public/conservation.js'
+import {upperFloors} from '../public/upper-floors.js'
 import {sharedWall,alignShopPhotos} from '../public/high-street-bays.js'
 
 test('future panels face the street and stay within the image',t=>{
@@ -147,7 +148,7 @@ test('future panels face the street and stay within the image',t=>{
     const group=new T.Group()
     frontage(group,name,8,10,()=>{})
     const study=shopReview[name]?.[0]==='study'
-    assert.equal(group.children.length,name===sharedWall?3:Number(study)+Number(!!photos[name]),name)
+    assert.equal(group.children.length,name===sharedWall?3:Number(study)+Number(!!photos[name])+Number(!!upperFloors[name]),name)
     if(shopReview[name]?.[1]==='health'){
       const texture=shopReview[name][6]
       assert.equal(readFileSync('public'+texture).readUInt16BE(0),0xffd8)
@@ -190,4 +191,35 @@ test('Brit Vape and Starbucks meet inside one wall without moving the OSM corner
   assert.equal(a.min.x,0)
   assert.equal(c.max.x,21)
   assert.ok(a.max.equals(b.min)&&b.max.equals(c.min))
+})
+
+import {repairShares} from '../public/restoration.js'
+test('repair estimate balances across units with and without the proposed grant',()=>{
+  assert.deepEqual(repairShares(18000,3,true),{grant:9000,each:1000,owner:6000})
+  assert.deepEqual(repairShares(18000,3,false),{grant:0,each:2000,owner:12000})
+  const {grant,owner,each}=repairShares(42001,7,true)
+  assert.equal(grant,10000)
+  assert.equal(owner+grant+7*each,42001)
+})
+
+test('every reviewed High Street wall has a complete elevation or a fitted upper floor',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  for(const name of Object.keys(venues)){
+    if(name===sharedWall||photos[name]?.[2]===0)continue
+    assert.ok(upperFloors[name],name)
+    const [sheet,cell]=upperFloors[name]
+    assert.ok(cell>=0&&cell<(sheet==='returns'?9:12),name)
+    const group=new T.Group()
+    frontage(group,name,8,10,()=>{})
+    const upper=group.children.find(m=>m.userData.action==='whole-front')
+    const bounds=new T.Box3().setFromObject(upper)
+    assert.ok(Math.abs(bounds.max.y-10)<1e-5,name)
+    for(const mesh of group.children.filter(m=>m!==upper)){
+      const lower=new T.Box3().setFromObject(mesh)
+      assert.ok(Math.abs(bounds.min.y-lower.max.y)<.02,name)
+    }
+  }
+  for(const id of new Set(Object.values(upperFloors).map(([sheet])=>sheet))){
+    assert.equal(readFileSync('public/upper/'+id+'.jpg').readUInt16BE(0),0xffd8)
+  }
 })

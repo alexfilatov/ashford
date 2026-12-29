@@ -182,3 +182,11 @@ header .actions{gap:8px}
   #versions button,#plan-open{font-size:12px;padding:8px}
   #concept{max-width:calc(100vw - 130px)}
 }
+.repair-estimate{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding:16px 0;border-block:1px solid #14393740}
+.repair-estimate label{margin:0}
+.repair-estimate input{min-width:0}
+.repair-estimate .grant-option,.repair-estimate output,.repair-estimate small{grid-column:1/-1}
+.repair-estimate .grant-option{display:flex;gap:9px;align-items:center;cursor:pointer}
+.grant-option input{accent-color:var(--green)}
+.repair-estimate output span{display:flex;justify-content:space-between;gap:6px;margin-top:4px;font-variant-numeric:tabular-nums}
+.repair-estimate output span:last-child{font-weight:700;color:var(--green);font-size:17px}
