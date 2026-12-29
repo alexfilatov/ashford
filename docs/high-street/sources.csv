@@ -1,0 +1,5 @@
+source_id,record_id,feature,url_or_file,creator,capture_from,capture_to,capture_date_evidence,published,checked,rights,verdict,notes
+K01,n13330925492,branch address,https://www.kokorouk.com/locations,Kokoro,,,,,2026-12-29,reference,accept address,Branch locator lists 83 High Street TN24 8SA
+K02,n13330925492,occupant,https://ratings.food.gov.uk/business/1791606,Food Standards Agency,,,,,2026-12-29,reference,corroboration,Separate business record. No evidence of current facade
+K03,n13330925492,shopfront,public/street/street-18-849785171-1.jpg,existing model,,,unknown,,2026-12-29,unverified,reject for Today,Vacant windows with Stafford Perkins TO LET board
+K04,n13330925492,exterior search,https://www.foodyas.com/GB/Ashford/578744718647490/Kokoro-Ashford,branch posts mirrored by Foodyas,,,unknown,2026-10-23,2026-12-29,reference,insufficient,Recent promotion does not establish a recent exterior capture. Web and image searches for Ashford Kent 83 High Street opening and exterior inconclusive
