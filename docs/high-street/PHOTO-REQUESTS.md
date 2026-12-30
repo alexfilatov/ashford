@@ -8,94 +8,94 @@ Address and business names are search hints. Check signs and door numbers on sit
 
 | Address or panel | Business hint | Today | Check |
 | --- | --- | --- | --- |
-| 1–3 High Street | Kaspa’s | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 2–6 High Street | DEBRA | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 2–8 High Street | The Ashford Club | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 3A High Street | Variety Cash & Carry | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 5 High Street | Nail Forever | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 7–9 High Street | Former KFC or current branch to verify | Awaiting evidence | Resolve disused OSM node 3183092661 against the chain listing and photograph 7–9. |
+| 1–3 High Street | Kaspa’s | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 2–6 High Street | DEBRA | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 2–8 High Street | The Ashford Club | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 3A High Street | Variety Cash & Carry | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 5 High Street | Nail Forever | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 7–9 High Street | Former KFC or current branch to verify | Partial model, photo needed | Resolve disused OSM node 3183092661 against the chain listing and photograph 7–9. |
 | 10 High Street | The County Hotel | Updated, check on site | Check the obstructed left windows in the older rectification. |
-| 11 High Street | Momo Kingdom | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 12 High Street | Indian Diner | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 13 High Street | Cake Box | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 14 High Street | Cancer Research UK | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 15 High Street | Ashford Peri Peri | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 11 High Street | Momo Kingdom | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 12 High Street | Indian Diner | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 13 High Street | Cake Box | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 14 High Street | Cancer Research UK | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 15 High Street | Ashford Peri Peri | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 16 High Street | Imperial China | Updated, check on site | Confirm parapet hidden by foliage. |
-| 17 High Street | The Best Connection | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 17 High Street | The Best Connection | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 18–20 High Street | NatWest | Updated, check on site | Cash machines only. Check the bank entrance and height of the roof. |
-| 19 High Street | The Gorge | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 19 High Street | The Gorge | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 21 High Street | Kevin & Pink’s Nail Bar | Updated, check on site | Check bay dimensions and roof angle |
-| 22 High Street | The Glass House | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 22 High Street | The Glass House | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 23 High Street | The Fountain | Updated, check on site | Check bay dimensions and roof angle |
-| 24–28 High Street | Sports Direct | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 24–28 High Street | Sports Direct | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 25 High Street | Valerie’s Wine Bar | Updated, check on site | Survey passage depth and access |
 | 25A High Street | Cornerstone | Updated, check on site | Survey passage depth and access |
 | 27 High Street |  | Updated, check on site | Confirm current tenant and rear roof |
-| 29 High Street | Cafe Express | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 29 High Street | Cafe Express | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 30 High Street | Luxury Nails | Updated, check on site | Obtain the upper storey without the tree canopy. |
 | 31 High Street | Hollywood Nails | Updated, check on site | Measure dormer setbacks and check shop division |
 | 31A High Street | Bobinski Tattoo | Updated, check on site | Measure dormer setbacks and check shop division |
 | 32 High Street | Euro Express | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 33–37 High Street | Former Odeon | Awaiting evidence | Capture the full former Odeon and adjoining pier without market stalls. |
-| 34 High Street | Global Mart | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 36 High Street | The Break Room | Awaiting evidence | Find The Break Room entrance and check for shared access. |
-| 38 High Street | Nepal Jewellers UK | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 39–41 High Street | HSBC UK | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 40 High Street | Soundcraft Hi-Fi | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 42 High Street | Sweeney’s | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 43 High Street |  | Awaiting evidence | Confirm the entrance and occupier between HSBC and Mann. |
-| 44 High Street | Bella Vida Hair sign | Awaiting evidence | Resolve the Bella Vida directory entry against the May letting board. |
-| 45–49 High Street | Mann | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 33–37 High Street | Former Odeon | Partial model, photo needed | Capture the full former Odeon and adjoining pier without market stalls. |
+| 34 High Street | Global Mart | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 36 High Street | The Break Room | Entrance unconfirmed | Find The Break Room entrance and check for shared access. |
+| 38 High Street | Nepal Jewellers UK | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 39–41 High Street | HSBC UK | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 40 High Street | Soundcraft Hi-Fi | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 42 High Street | Sweeney’s | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 43 High Street |  | Partial model, photo needed | Confirm the entrance and occupier between HSBC and Mann. |
+| 44 High Street | Bella Vida Hair sign | Partial model, photo needed | Resolve the Bella Vida directory entry against the May letting board. |
+| 45–49 High Street | Mann | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 46 High Street | McDonald’s | Updated, check on site | Check entrance without pedestrian and confirm cornice height |
 | 48 High Street | Chocolate Box | Updated, check on site | Check window join and railing against front-on view |
 | 50 High Street | Camis | Updated, check on site | Confirm salon name with clear current sign photo |
-| 51 High Street | The Tucked Away Take Away | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 51 High Street | The Tucked Away Take Away | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 52 High Street | Tops Pizza | Updated, check on site | Measure dormers and confirm dividing pier |
-| 53 High Street | Yuma Hair & Beauty Salon | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 55 High Street |  | Awaiting evidence | Verify occupancy and obtain a full front view. Letting particulars alone are insufficient. |
-| 56 High Street | Boots | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 53 High Street | Yuma Hair & Beauty Salon | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 55 High Street |  | Partial model, photo needed | Verify occupancy and obtain a full front view. Letting particulars alone are insufficient. |
+| 56 High Street | Boots | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 57 High Street |  | Updated, check on site | Verify current use behind the letting sign. |
-| 58 High Street | Vision Express | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 58 High Street | Vision Express | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 59 High Street | Welfare Massage Centre | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 60 High Street | Santander | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 60 High Street | Santander | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 61 High Street | Rosewell’s Tattoo Studio | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 61A High Street |  | Awaiting evidence | Find the separate entrance, if any. Do not duplicate the tattoo shop. |
-| 62 High Street | Ladbrokes | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 61A High Street |  | Entrance unconfirmed | Find the separate entrance, if any. Do not duplicate the tattoo shop. |
+| 62 High Street | Ladbrokes | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 63 High Street |  | Updated, check on site | Confirm current use and measure the timber gable and projection. |
-| 64 High Street | Iceland | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 64 High Street | Iceland | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 65 High Street |  | Updated, check on site | Verify tenant and replace foreshortened image with a straight view. |
-| 66 High Street | Barclays | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 66 High Street | Barclays | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 67 High Street | First Call Contract Services | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 68 High Street | The George Hotel | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 69 High Street | Martins Estates | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 70–72 High Street | TGJones | Awaiting evidence | Confirm TGJones sign and shared Post Office entry. |
-| 70–72 High Street | Post Office | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 70–72 High Street | TGJones | Partial model, photo needed | Confirm TGJones sign and shared Post Office entry. |
+| 70–72 High Street | Post Office | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 71 High Street | Cheri Nail Bar | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 73 High Street | Your Move | Updated, check on site | Obtain a single view of the whole sign. |
 | 73A High Street | Craving House | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 74–76 High Street | Caffè M | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 74–76 High Street | Caffè M | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 75 High Street | Ability Plus | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 77 High Street | Connells | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 78 High Street | Ashford Fresh and Frozen Quality Fish | Awaiting evidence | Check the fish shop against the previous Shoe Zone sign. |
-| 80 High Street | Tesco Express | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 81 High Street | Lloyds Bank | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 82–86 High Street | B&M | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 77 High Street | Connells | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 78 High Street | Ashford Fresh and Frozen Quality Fish | Partial model, photo needed | Check the fish shop against the previous Shoe Zone sign. |
+| 80 High Street | Tesco Express | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 81 High Street | Lloyds Bank | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 82–86 High Street | B&M | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 83 High Street | Kokoro | Updated, check on site | Check corner cutback and side base dimensions |
 | 85 High Street | Pickwick | Updated, check on site | Verify roof depth and entrance recess before sign-off |
 | 87 High Street | Holland & Barrett | Updated, check on site | Verify roof depth and entrance recess before sign-off |
-| 88–90 High Street | CeX | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 88–90 High Street | CeX | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 89–91 High Street | Starbucks | Updated, check on site | Obtain current full frontage showing both doorways and upper floors. |
-| 92 High Street | Kamsons Pharmacy | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 93 High Street | Nationwide | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 94 High Street | Greggs | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 95 High Street | Metro Bank | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 92 High Street | Kamsons Pharmacy | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 93 High Street | Nationwide | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 94 High Street | Greggs | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 95 High Street | Metro Bank | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 98 High Street | O₂ | Updated, check on site | Resolve 96/98 numbering and confirm bay projection. |
 | 100 High Street | Snappy Snaps | Updated, check on site | Check eaves and projecting bay depths. Verify open-door view. |
 | 102 High Street | Mobile Street | Updated, check on site | Check eaves and projecting bay depths. Verify open-door view. |
 | 104 High Street | AJE1 | Updated, check on site | Check eaves and projecting bay depths. Verify open-door view. |
-| 106 High Street | Poppins | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 108–110 High Street | VapeStore | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| High Street entrance | County Square | Awaiting evidence | Capture the full glazed entrance with both adjoining banks. |
+| 106 High Street | Poppins | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 108–110 High Street | VapeStore | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| High Street entrance | County Square | Partial model, photo needed | Capture the full glazed entrance with both adjoining banks. |
 
 ## Boundary and adjoining streets
 
@@ -111,25 +111,25 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 5 Kings Parade | Skippers | Updated, check on site | Check the rear and obtain a wider front angle. |
 | 7 Middle Row |  | Updated, check on site | Check current use and get a clear view without foliage. |
 | 10–12 Middle Row | EspressBros | Updated, check on site | Confirm when the coffee shop signage changed and photograph both doors. |
-| 54 High Street |  | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 67A High Street |  | Awaiting evidence | Check the historic suffix and entrances before assigning a shop. |
-| 83A High Street |  | Awaiting evidence | Check the historic suffix and entrances before assigning a shop. |
-| 96 High Street |  | Awaiting evidence | Check the historic suffix and entrances before assigning a shop. |
+| 54 High Street |  | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 67A High Street |  | Entrance unconfirmed | Check the historic suffix and entrances before assigning a shop. |
+| 83A High Street |  | Entrance unconfirmed | Check the historic suffix and entrances before assigning a shop. |
+| 96 High Street |  | Entrance unconfirmed | Check the historic suffix and entrances before assigning a shop. |
 | 13-849785170-2 | Brit Vape | Updated, check on site | Check 89 unit suffix and full entrance beside Starbucks. Partial photo only. |
 | middle-399511376-0 | MA Beauty | Updated, check on site | Measure the split with the coffee shop. |
 | middlerow1 | Delilah’s Nails | Updated, check on site | Check upper gable depth and exact numbering. |
-| 46-1342069047-0 | Charisma | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
+| 46-1342069047-0 | Charisma | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
 
 ## Unassigned panels
 
 | Address or panel | Business hint | Today | Check |
 | --- | --- | --- | --- |
-| 02-1153855991-3 |  | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
-| 02-r13378414-13 |  | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
-| 02-r13378414-14 |  | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
-| 03-1278881115-8 |  | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
-| 04-r13378414-15 |  | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
-| 10-1496409904-6 |  | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
-| 34-399511386-3 |  | Updated, check on site | Check the return wall from inside the lane. |
-| 42-444769363-1 |  | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
-| 53-354283637-0 |  | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
+| 02-1153855991-3 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
+| 02-r13378414-13 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
+| 02-r13378414-14 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
+| 03-1278881115-8 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
+| 04-r13378414-15 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
+| 10-1496409904-6 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
+| 34-399511386-3 |  | Updated, check on site | Verify the partial view of the narrow return beside 2 Middle Row from inside the lane. |
+| 42-444769363-1 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
+| 53-354283637-0 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |

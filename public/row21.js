@@ -106,6 +106,8 @@ export function lowerStreet(town,render){
     const w=a+right.width
     g.userData.grade=(a*g.userData.grade+right.width*right.group.userData.grade)/w
     right.group.removeFromParent()
+    g.userData.elevation='31–31A High Street'
+    g.userData.extent=[w,h]
     const sign=3.83
     panel(g,31,0,w,-.04,sign,[40,365,540,674,355,533],.08)
     const upper=panel(g,31,0,w,sign,h,[58,203,365,662,186,355],.075,32)

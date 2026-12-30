@@ -37,6 +37,7 @@ export function churchRow(town,render){
   if(town.getObjectByName('Walls')){
     const g=new T.Group()
     g.name='57–65 High Street'
+    g.userData.extent=[23.94,9.42]
     g.position.set(1.9,0,22.72)
     g.rotation.y=Math.atan2(5.184,-23.359)
     today.add(g)
@@ -180,9 +181,20 @@ export function churchRow(town,render){
       g.add(new T.Mesh(triangle,upper.material))
     }
   })
+  const passage=surveyPanels('/corners/',{1:[590,393]},render)
   wall('35-399511380-0',(g,w,h)=>{
-    parade(g,19,0,w,-.05,h,[155,38,463,302,103,441],.1)
+    // The tile-hung wall above the passage faces the lane. The original
+    // pale shop image belonged around the corner on the other side.
+    passage(g,1,0,w*.77,.39*h,h,[353,130,284,440,121,282],.09)
+    parade(g,19,w*.77,w,.39*h,h,[159,138,284,216,161,299],.09)
+    passage(g,1,0,w,0,.39*h,[331,298,371,425,294,345],.075)
+    box(g,dark,w/2,.39*h,.11,w,.12,.22)
   })
+  const mobile=frame(town,'Photomiddlerow3side',today)
+  if(mobile){
+    const {group:g,width:w,height:h}=mobile
+    parade(g,23,0,w,-.06,h,[253,64,291,301,98,279],.09)
+  }
   wall('34-399511386-2',(g,w,h)=>{
     parade(g,21,0,w,-.05,h,[249,92,307,401,95,305],.1)
     for(const x of [.33,.72]){
@@ -214,6 +226,7 @@ export function churchRow(town,render){
   if(town.getObjectByName('Walls')){
     const coffee=new T.Group()
     coffee.name='10–12 Middle Row'
+    coffee.userData.extent=[8.22,5.95]
     coffee.position.set(6.4,.04,10.4)
     coffee.rotation.y=Math.atan2(-8.1,-1.4)
     today.add(coffee)

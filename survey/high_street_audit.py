@@ -35,7 +35,7 @@ def candidates():
             continue
         used.update(fronts)
         if scope == 'High Street':
-            fronts.extend(f for f, *_ in details[key].get('fronts', []) if f.startswith(('side-', 'church-')))
+            fronts.extend(f for f, *_ in details[key].get('fronts', []) if f.startswith(('side-', 'church-', 'highst')))
         yield key, scope, address, row['name'], '|'.join(fronts)
     for wall in sorted(walls - used):
         yield 'wall-' + wall, 'Unmatched wall', '', '', wall
@@ -84,7 +84,8 @@ def field_list(rows):
         for row in sorted(rows.values(), key=order):
             if row['scope'] not in scopes or row['today_review'] in ('na', 'done'):
                 continue
-            state = 'Updated, check on site' if row['today'] == 'done' else 'Awaiting evidence'
+            state = {'done': 'Updated, check on site', 'active': 'Partial model, photo needed',
+                     'blocked': 'Entrance unconfirmed'}.get(row['today'], 'Awaiting evidence')
             label = row['address_hint'] or row['wall_ids'].replace('|', ', ') or row['id']
             lines.append(f"| {label} | {row['business_hint']} | {state} | {row['next_step']} |")
         lines.append('')

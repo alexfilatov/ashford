@@ -499,3 +499,76 @@ test('Today keeps the two Starbucks bays clear of Brit Vape and the separate ent
   today.visible=false
   assert.ok(wall.visible)
 })
+
+import {cornerFronts} from '../public/corner-fronts.js'
+import {upperDetails} from '../public/upper-details.js'
+import {profiles} from '../public/elevation-profiles.js'
+import {elevationDepth} from '../public/elevation-depth.js'
+
+// Read the actual exported survey vertices, including downhill walls and
+// corners with cropped UV ranges, without a DOM or an image decoder.
+function surveyModel(){
+  const data=gunzipSync(readFileSync('public/ashford.glbz'))
+  const length=data.readUInt32LE(12)
+  const doc=JSON.parse(data.subarray(20,20+length))
+  const town=new T.Group()
+  for(const {name,mesh} of doc.nodes){
+    if(!name?.startsWith('Photo')&&!['Roofs','Walls'].includes(name))continue
+    const geometry=new T.BufferGeometry()
+    if(name.startsWith('Photo')){
+      const attrs=doc.meshes[mesh].primitives[0].attributes
+      for(const [key,index,size] of [['position',attrs.POSITION,3],['uv',attrs.TEXCOORD_0,2]]){
+        const a=doc.accessors[index],v=doc.bufferViews[a.bufferView]
+        const offset=28+length+(v.byteOffset||0)+(a.byteOffset||0)
+        geometry.setAttribute(key,new T.Float32BufferAttribute(new Float32Array(data.buffer,data.byteOffset+offset,a.count*size),size))
+      }
+    }
+    const obj=new T.Mesh(geometry,new T.MeshBasicMaterial())
+    obj.name=name
+    town.add(obj)
+  }
+  return town
+}
+
+test('all High Street panels have a Today treatment and switching leaves future anchors untouched',t=>{
+  const town=surveyModel(),urls=new Set()
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    if(!url.startsWith('data:'))urls.add(url)
+    return new T.Texture()
+  })
+  alignShopPhotos(town)
+  const walls=town.children.filter(m=>m.name.startsWith('Photostreet-'))
+  assert.equal(walls.length,97)
+  const before=walls.map(m=>m.geometry)
+  const rows=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,churchRow,cornerFronts,upperDetails].map(build=>build(town,()=>{}))
+  const update=elevationDepth(town,rows)
+  update(true)
+  const joined=new Set([sharedWall,'Photostreet-41-1496414462-1','Photostreet-42-1496414462-1',
+    ...[14,15,18].map(id=>'Photostreet-'+id+'-849785171-1')])
+  for(const [i,wall] of walls.entries()){
+    const id=wall.name.slice(12)
+    if(joined.has(wall.name))continue
+    assert.ok(profiles[id],id)
+    const group=town.getObjectByName('Survey-'+id)||town.getObjectByName('Survey-'+wall.name)
+    assert.ok(wall.geometry!==before[i]||group?.children.some(m=>m.geometry?.attributes.color),id)
+  }
+  for(const [id,features] of Object.entries(profiles)){
+    for(const [,l,r,t,b] of features)assert.ok(0<=l&&l<r&&r<=100&&0<=t&&t<b&&b<=100,id)
+  }
+  for(const url of urls)assert.ok(readFileSync('public'+url).length>0,url)
+  for(const id of [1,2,4,6])assert.ok(urls.has('/corners/'+id+'.jpg'))
+  let vertices=0
+  town.traverse(o=>{
+    const attrs=o.geometry?.attributes
+    if(!attrs?.position)return
+    if(o.material.vertexColors)assert.equal(attrs.color?.count,attrs.position.count,o.parent.name)
+    for(const attr of Object.values(attrs))assert.ok(attr.array.every(Number.isFinite),o.name||o.parent.name)
+    if(attrs.color)vertices+=attrs.position.count
+  })
+  assert.ok(vertices>10000&&vertices<350000,'detailed vertex count '+vertices)
+  const today=walls.map(m=>m.geometry)
+  update(false)
+  for(const [i,m] of walls.entries())assert.equal(m.geometry,before[i],m.name)
+  update(true)
+  for(const [i,m] of walls.entries())assert.equal(m.geometry,today[i],m.name)
+})

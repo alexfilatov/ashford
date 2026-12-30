@@ -29,6 +29,7 @@ export function surveyPanels(folder,size,render){
       position.setXYZ(i,at,(base+v*(top-base))+(parent.userData.grade||0)*at,depth)
     }
     const mesh=new T.Mesh(g,material(id))
+    mesh.userData.surveyPanel=true
     parent.add(mesh)
     return mesh
   }
@@ -41,11 +42,15 @@ export function frame(town,name,parent){
   const {position,uv}=wall.geometry.attributes
   let lo=0,hi=0,top=-Infinity,left=Infinity,right=Infinity
   for(let i=0;i<position.count;i++){
-    const u=uv.getX(i),y=position.getY(i)
+    const u=uv.getX(i)
     if(u<uv.getX(lo))lo=i
     if(u>uv.getX(hi))hi=i
-    if(u<.003)left=Math.min(left,y)
-    if(u>.997)right=Math.min(right,y)
+  }
+  // A cropped texture may end before u=1.
+  for(let i=0;i<position.count;i++){
+    const u=uv.getX(i),y=position.getY(i)
+    if(u===uv.getX(lo))left=Math.min(left,y)
+    if(u===uv.getX(hi))right=Math.min(right,y)
     top=Math.max(top,y)
   }
   const dx=position.getX(hi)-position.getX(lo),dz=position.getZ(hi)-position.getZ(lo)

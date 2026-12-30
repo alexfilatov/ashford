@@ -1,3 +1,6 @@
+import {upperDetails} from './upper-details.js'
+import {cornerFronts} from './corner-fronts.js'
+import {elevationDepth} from './elevation-depth.js'
 import {highStreet89} from './row89.js'
 import {churchRow} from './church-row.js'
 import {marketRow} from './row46.js'
@@ -54,6 +57,7 @@ scene.add(sun,ambient)
 const sky=legacy?null:oilSky(()=>render())
 const target=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster()
 const currentFronts=[]
+let showDepth
 let town,walking=false,yaw,pitch,distance,ideas=[],draft=null,selected=null,future=false,setPaving=()=>{},evening
 const showLayout=layoutModels(scene,floor)
 let editor=null,proposal,reviewing=false,layoutVisible=true
@@ -134,6 +138,7 @@ function reset(walk=false){
 function setVersion(value,explain=true){
   if(legacy)return
   future=!!value
+  showDepth?.(!future)
   for(const row of currentFronts)row.visible=!future
   $('#today').classList.toggle('on',!future)
   $('#future').classList.toggle('on',future)
@@ -626,7 +631,9 @@ load().then(model=>{
   })
   if(!legacy){
     oilAll(town)
-    currentFronts.push(...[surveyedRow(town,render),highStreet89(town,render),northFronts(town,render),lowerStreet(town,render),marketRow(town,render),churchRow(town,render)].filter(Boolean))
+    currentFronts.push(...[surveyedRow(town,render),highStreet89(town,render),northFronts(town,render),lowerStreet(town,render),marketRow(town,render),churchRow(town,render),cornerFronts(town,render),upperDetails(town,render)].filter(Boolean))
+    showDepth=elevationDepth(town,currentFronts)
+    showDepth(!future)
     for(const row of currentFronts)row.visible=!future
   }
   scene.add(town)

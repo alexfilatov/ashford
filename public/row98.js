@@ -38,6 +38,7 @@ export function northFronts(town,render){
     group.name='Survey-'+name
     group.position.set(start.x,0,start.z)
     group.rotation.y=Math.atan2(-dz,dx)
+    group.userData.extent=[w,top-base,base]
     today.add(group)
     const [x,y,Y,X,t,Tb]=box
     const [signLeft,signRight]=fascia

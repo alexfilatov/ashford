@@ -25,6 +25,8 @@ export function surveyedRow(town,render){
   row.rotation.y=Math.atan2(-dz,dx)
   town.add(row)
   row.add(today)
+  today.userData.elevation=row.name
+  today.userData.extent=[width,6.18,1.39]
   today.userData.grade=.14/width
   const panel=surveyPanels('/row83/',{830001:[960,667],830002:[960,640],850001:[500,750],870001:[960,640]},render)
   const cream=new T.MeshStandardMaterial({color:0xeee8d8})

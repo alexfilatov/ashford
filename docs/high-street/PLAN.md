@@ -148,3 +148,15 @@ The supplied Street View panorama returned no imagery. Brit Vape and the repeate
 [Before](review/89-before.jpg) · [Today](review/89-today.jpg) · [Go to Starbucks](review/89-arrival.jpg)
 
 50 records now have Today changes, including 36 High Street entries. The updated field list keeps the photographic gaps open.
+
+### 30 December 2026 · Today street-wide geometry review
+
+Walk and roof checks covered [97 original panels](panels.csv) mapped from 53 photo numbers. Several panels share one building and some walls span multiple units. The register tracks 88 High Street entries, including 36 previously updated, 50 partial models and two unresolved entrances. The wider register includes adjoining walls and boundary checks. Across both groups 50 Today updates await field review, 60 models remain partial and five entrances remain unconfirmed (36, 61A, 67A, 83A and 96). Seven linked or excluded records require no separate model.
+
+[Elevation profiles](../../public/elevation-profiles.js) describe estimated recesses, arches, fascias and projections. The dedicated Starbucks block retains its own geometry. Reworked the curved colonnade at Kings Parade, Middle Row passage, Bank Street return at 54 and dormer placement at 54, Cake Box and NatWest. Fixed dark roof details including the crest at Valerie’s. Tested switching back from Possible future. That design remains separate pending verification of Today.
+
+[1 Kings Parade](review/parade-corner.jpg) · [54 High Street](review/54-corner.jpg) · [NatWest](review/natwest.jpg)
+
+Adapted May 2026 photography by Tilman2007 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [image credits](../../public/sources.html) and [source register](sources.csv) for individual licences and architectural references.
+
+The walk checks tested rendering. Trees, street furniture and adjoining walls obscure some angles. People, market stalls or foliage remain in older photographs, including at the former Odeon and Glass House. Earlier images of upper walls at B&M and Café Madeleine inform architecture only. The TGJones lettering is illustrative. Check the narrow return beside 2 Middle Row from the lane. Use the [field checklist](PHOTO-REQUESTS.md) to replace obstructed views and verify door positions, widths, heights and current signs before signing off a building.
