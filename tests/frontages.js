@@ -501,6 +501,7 @@ test('Today keeps the two Starbucks bays clear of Brit Vape and the separate ent
 })
 
 import {cornerFronts} from '../public/corner-fronts.js'
+import {landmarks} from '../public/landmarks.js'
 import {upperDetails} from '../public/upper-details.js'
 import {profiles} from '../public/elevation-profiles.js'
 import {elevationDepth} from '../public/elevation-depth.js'
@@ -540,7 +541,7 @@ test('all High Street panels have a Today treatment and switching leaves future 
   const walls=town.children.filter(m=>m.name.startsWith('Photostreet-'))
   assert.equal(walls.length,97)
   const before=walls.map(m=>m.geometry)
-  const rows=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,churchRow,cornerFronts,upperDetails].map(build=>build(town,()=>{}))
+  const rows=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,churchRow,cornerFronts,upperDetails,landmarks].map(build=>build(town,()=>{}))
   const update=elevationDepth(town,rows)
   update(true)
   const joined=new Set([sharedWall,'Photostreet-41-1496414462-1','Photostreet-42-1496414462-1',
@@ -571,4 +572,24 @@ test('all High Street panels have a Today treatment and switching leaves future 
   for(const [i,m] of walls.entries())assert.equal(m.geometry,before[i],m.name)
   update(true)
   for(const [i,m] of walls.entries())assert.equal(m.geometry,today[i],m.name)
+})
+
+test('landmark details span both Odeon panels and keep the atrium on Nationwide’s wall',()=>{
+  const town=surveyModel()
+  const row=landmarks(town)
+  const model=id=>row.getObjectByName('Survey-Photostreet-'+id)
+  assert.equal(row.children.length,6)
+  const theatre=model('40-356000205-3')
+  const canopy=theatre.children.find(mesh=>mesh.isInstancedMesh)
+  canopy.computeBoundingBox()
+  assert.ok(Math.abs(canopy.boundingBox.max.x-16.52)<.02)
+  assert.ok(canopy.boundingBox.max.z>1.4)
+  const portal=model('11-r13378414-19')
+  const glass=model('44-546433834-0')
+  assert.ok(portal.children.some(mesh=>mesh.isInstancedMesh&&mesh.count>30))
+  assert.equal(glass.children.filter(mesh=>!mesh.isInstancedMesh).length,3)
+  for(const group of row.children)for(const mesh of group.children){
+    if(mesh.isInstancedMesh)assert.ok(mesh.instanceMatrix.array.every(Number.isFinite))
+    else assert.ok(mesh.geometry.attributes.uv.array.every(n=>n>=0&&n<=1))
+  }
 })

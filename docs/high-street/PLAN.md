@@ -160,3 +160,11 @@ Walk and roof checks covered [97 original panels](panels.csv) mapped from 53 pho
 Adapted May 2026 photography by Tilman2007 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [image credits](../../public/sources.html) and [source register](sources.csv) for individual licences and architectural references.
 
 The walk checks tested rendering. Trees, street furniture and adjoining walls obscure some angles. People, market stalls or foliage remain in older photographs, including at the former Odeon and Glass House. Earlier images of upper walls at B&M and Café Madeleine inform architecture only. The TGJones lettering is illustrative. Check the narrow return beside 2 Middle Row from the lane. Use the [field checklist](PHOTO-REQUESTS.md) to replace obstructed views and verify door positions, widths, heights and current signs before signing off a building.
+
+### 30 December 2026 · Five landmark frontages
+
+Walked the three arrival views and compared the six wall sections with Possible future. The work uses the existing August 2024 survey. All five records stay partial pending current photographs.
+
+- [Former Odeon](review/Former-Odeon.jpg) · Aligned six windows and a projecting canopy across two panels. Estimated the obscured wing, canopy panels and parts of the mural from visible sections. The [council proposal](https://www.ashford.gov.uk/odeon) belongs in Possible future.
+- [County Square, Nationwide and Metro Bank](review/County-Square.jpg) · The entrance is on panel 11 with Nationwide. Corrected the register, framed the full glazed atrium, modelled the angled return and joined the Metro fascia. Check door positions, sign projection and the obscured ATM.
+- [The Glass House](review/The-Glass-House.jpg) · Preserved the separate right doorway. The window spacing, adjacent sash and reflection are estimates where foliage covers the upper floors. [Love Ashford](https://www.loveashford.com/business-directory/the-glasshouse/) identifies the venue at 22 High Street.

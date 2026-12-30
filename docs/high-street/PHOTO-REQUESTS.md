@@ -25,7 +25,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 18–20 High Street | NatWest | Updated, check on site | Cash machines only. Check the bank entrance and height of the roof. |
 | 19 High Street | The Gorge | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 21 High Street | Kevin & Pink’s Nail Bar | Updated, check on site | Check bay dimensions and roof angle |
-| 22 High Street | The Glass House | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 22 High Street | The Glass House | Partial model, photo needed | Obtain a leaf-off view of both upper floors, bar entrance and separate right doorway. |
 | 23 High Street | The Fountain | Updated, check on site | Check bay dimensions and roof angle |
 | 24–28 High Street | Sports Direct | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 25 High Street | Valerie’s Wine Bar | Updated, check on site | Survey passage depth and access |
@@ -36,7 +36,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 31 High Street | Hollywood Nails | Updated, check on site | Measure dormer setbacks and check shop division |
 | 31A High Street | Bobinski Tattoo | Updated, check on site | Measure dormer setbacks and check shop division |
 | 32 High Street | Euro Express | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 33–37 High Street | Former Odeon | Partial model, photo needed | Capture the full former Odeon and adjoining pier without market stalls. |
+| 33–37 High Street | Former Odeon | Partial model, photo needed | Check canopy depth, six windows and complete mural without market stalls. |
 | 34 High Street | Global Mart | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 36 High Street | The Break Room | Entrance unconfirmed | Find The Break Room entrance and check for shared access. |
 | 38 High Street | Nepal Jewellers UK | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
@@ -86,16 +86,16 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 88–90 High Street | CeX | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 89–91 High Street | Starbucks | Updated, check on site | Obtain current full frontage showing both doorways and upper floors. |
 | 92 High Street | Kamsons Pharmacy | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 93 High Street | Nationwide | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 93 High Street | Nationwide | Partial model, photo needed | Confirm the ATM, bank door and upper right sash without pedestrians. |
 | 94 High Street | Greggs | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 95 High Street | Metro Bank | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 95 High Street | Metro Bank | Partial model, photo needed | Check the entrance, projecting logo and boundary with the atrium. |
 | 98 High Street | O₂ | Updated, check on site | Resolve 96/98 numbering and confirm bay projection. |
 | 100 High Street | Snappy Snaps | Updated, check on site | Check eaves and projecting bay depths. Verify open-door view. |
 | 102 High Street | Mobile Street | Updated, check on site | Check eaves and projecting bay depths. Verify open-door view. |
 | 104 High Street | AJE1 | Updated, check on site | Check eaves and projecting bay depths. Verify open-door view. |
 | 106 High Street | Poppins | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 108–110 High Street | VapeStore | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| High Street entrance | County Square | Partial model, photo needed | Capture the full glazed entrance with both adjoining banks. |
+| High Street entrance | County Square | Partial model, photo needed | Photograph the atrium head, portal and turn towards Metro Bank together. |
 
 ## Boundary and adjoining streets
 

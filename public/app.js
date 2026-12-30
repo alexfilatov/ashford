@@ -1,3 +1,4 @@
+import {landmarks} from './landmarks.js'
 import {upperDetails} from './upper-details.js'
 import {cornerFronts} from './corner-fronts.js'
 import {elevationDepth} from './elevation-depth.js'
@@ -631,7 +632,11 @@ load().then(model=>{
   })
   if(!legacy){
     oilAll(town)
-    currentFronts.push(...[surveyedRow(town,render),highStreet89(town,render),northFronts(town,render),lowerStreet(town,render),marketRow(town,render),churchRow(town,render),cornerFronts(town,render),upperDetails(town,render)].filter(Boolean))
+    const builders=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,
+      churchRow,cornerFronts,upperDetails,landmarks]
+    currentFronts.push(...builders.map(build=>build(town,render)).filter(Boolean))
+    // Hidden Today geometry must not intercept clicks on future shops.
+    for(const row of currentFronts)row.raycast=()=>row.visible
     showDepth=elevationDepth(town,currentFronts)
     showDepth(!future)
     for(const row of currentFronts)row.visible=!future
@@ -671,14 +676,14 @@ function locationText([x,_,z]){
   return near[0]<15?'Near '+near[1].name:'Grid E '+Math.round(601030+x)+' N '+Math.round(142805-z)
 }
 const views={
-  'County Square':[-137,-35,-136,-27],
+  'County Square':[-134,-35,-136,-27,-.16],
   'Bandstand':[-101,-23,-85.25,-17.96],
   'Kings Parade':[-73,-21,-52,-12],
   'County Hotel':[157,25,159,13],
   'Hollywood Nails':[75,11,73,22],
   'Tops Pizza':[28,4,30,-7],
   'McDonald’s':[42,6,44,-6],
-  'The Glass House':[104,10,107,3],
+  'The Glass House':[104,10,107,3,-.17],
   'Brit Vape':[-111,-25,-114,-18],
   'Starbucks':[-120,-26,-122,-21.4,-.09],
   'The George':[-55,-15,-53,-26],
@@ -1004,7 +1009,7 @@ function showFuturePlan(selectedAction){
     button.onclick=()=>{
       showFuturePlan(action)
       if(action.where){
-        const stop={odeon:views['Former Odeon'],valeries:views['Valerie’s'],'late-opening':[-103,-20,-103,-12],'business-mix':[-137,-35,-136,-27],'pedestrian-street':[103,23,130,26],'one-floor':[124,19,108,16],'dog-friendly':[99,14.5,93,12],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
+        const stop={odeon:views['Former Odeon'],valeries:views['Valerie’s'],'late-opening':[-103,-20,-103,-12],'business-mix':views['County Square'],'pedestrian-street':[103,23,130,26],'one-floor':[124,19,108,16],'dog-friendly':[99,14.5,93,12],'evening-bandstand':[-101,-23,-85,-18],'shopfront-guide':[-39,-16,-39,-12],'evening-offer':[74,13,71,22],'public-realm':[83.5,13.55,87.8,9.7],'delivery-plan':[151,23,172,21]}
         arrive(...stop[action.id])
       }
     }
