@@ -44,14 +44,18 @@ export function status(hours,date=new Date()){
   return {open:false,text:'Usually closed'}
 }
 
-function gap(shop,x,z){
+function gap(shop,x,z,yaw){
   const spans=shop.fronts||[[...shop.point,...shop.point]]
   return Math.min(...spans.map(([a,b,c,d])=>{
     const l=(c-a)**2+(d-b)**2,t=l?Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/l)):0
-    return Math.hypot(x-a-t*(c-a),z-b-t*(d-b))
+    const dx=x-a-t*(c-a),dz=z-b-t*(d-b)
+    // Walking yaw points from the target back towards the camera.
+    // Check each frontage separately so corner shops work from either side.
+    if(yaw!==undefined&&dx*Math.sin(yaw)+dz*Math.cos(yaw)<0)return Infinity
+    return Math.hypot(dx,dz)
   }))
 }
-export const near=(shops,x,z,reach)=>shops.map(shop=>[gap(shop,x,z),shop]).filter(r=>r[0]<=reach).sort((a,b)=>a[0]-b[0])
+export const near=(shops,x,z,reach,yaw)=>shops.map(shop=>[gap(shop,x,z,yaw),shop]).filter(r=>r[0]<=reach).sort((a,b)=>a[0]-b[0])
 // The shop at a point on a wall. Shops without a known front need more slack, but never beat one that has it.
 export const at=(shops,x,z)=>(near(shops.filter(s=>s.fronts),x,z,1.2)[0]||near(shops.filter(s=>!s.fronts),x,z,5)[0])?.[1]
 export const mapLink=shop=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([shop.name.normalize('NFKC'),shop.address,'Ashford, Kent'].filter(Boolean).join(', '))

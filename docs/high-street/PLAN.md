@@ -179,3 +179,9 @@ Compared [seven Today panels](review/retail-today.jpg) with [the same panels in 
 - 24–28 · Estimated the obscured upper bays from one visible sash and the central balcony. The Sports Direct lettering is illustrative. Retained the left passage and GAME shutter. A winter photograph is needed to verify the layout.
 
 Current store directories support [B&M](https://www.bmstores.co.uk/stores/ashford-park-mall-85), [Tesco](https://www.tesco.com/store-locator/ashford/tesco-express-aa6d6abd-fe95-4002-8ec7-70180d5bd7a6), [Barclays](https://www.barclays.co.uk/branch-finder/branch/ashford), [Boots](https://www.boots.com/stores/928-ashford-high-street-kent-tn24-8tb) and [Sports Direct](https://www.sportsdirect.com/stores/ashford-high-st-store-325). Iceland has a [directory lead](https://www.yell.com/biz/iceland-ashford-878070/). No new photographs met the current survey criteria. All six entries remain partial.
+
+### 30 December 2026 · Walking checks
+
+Deployed the landmark and retail changes in 430a355 and cbf9b32. The 97-panel desktop route found a walkable viewpoint at every stop and restored Today geometry after switching modes. The busiest sampled frame rose from 648 calls and 1,230,569 triangles to 681 calls and 1,234,633 triangles. Camera clearance and measured model accuracy still need individual checks.
+
+The mobile review showed prompts from shops behind the walker. Restricted the nearby shop prompt to forward-facing frontages and adjusted the Boots arrival. Rechecked Boots, County Square, The Glass House and switching views at the Odeon in a 390 × 844 browser. Build and 57 automated tests passed.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {places} from '../public/marks.js'
 import {sort,street,streets,count} from '../public/business-types.js'
-import {week,spell,status,at,mapLink} from '../public/businesses.js'
+import {week,spell,status,at,near,mapLink} from '../public/businesses.js'
 const {businesses}=JSON.parse(readFileSync('public/businesses.json'))
 
 test('opening hours are read as OpenStreetMap writes them',()=>{
@@ -99,4 +99,10 @@ test('churchyard passage and the two shops on Middle Row have distinct markers',
     [77.5,-1,'Euro Express'],[82.45,-.4,'Luxury Nails'],
     [-42.8,11.3,'Craving House'],[-47,10.1,'Your Move'],[-52,8.7,'Ability Plus']
   ])assert.equal(at(businesses,x,z)?.name,name)
+})
+
+test('walking prompts respect the direction of the Boots and County Square views',()=>{
+  assert.equal(near(businesses,-6,-10.4,7,0)[0][1].name,'Boots')
+  assert.equal(near(businesses,-6,-10.4,7,Math.PI)[0][1].name,'Mobile Cottage')
+  assert.equal(near(businesses,-134,-35,7,Math.atan2(2,-8)).length,0)
 })

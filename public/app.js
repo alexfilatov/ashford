@@ -690,7 +690,7 @@ const views={
   'The George':[-55,-15,-53,-26],
   'Middle Row':[-25,2,-8,6],
   'St Mary’s':[-26,39,-9,60],
-  'Boots':[-7,-8,-7,-18],
+  'Boots':[-6,-10.4,-6,-15.5,-.15],
   'Fountain':[83.5,13.55,87.8,9.7],
   'Former Odeon':[59.5,9,57.6,19.37,-.15],
   'Valerie’s':[93,16.4,90.9,25.54,-.13],
@@ -811,7 +811,7 @@ const spots=()=>ideas.filter(row=>!row.project).map(row=>[row.point[0],row.point
 function overlay(){
   const button=$('#nearby')
   const close=walking&&panel.hidden&&ideas.filter(row=>!row.project).map(row=>[Math.hypot(row.point[0]-eye.x,row.point[2]-eye.z),row]).sort((a,b)=>a[0]-b[0])[0]
-  const shop=walking&&panel.hidden&&!future&&shopsNear(trade.businesses,eye.x,eye.z,7)[0]
+  const shop=walking&&panel.hidden&&!future&&shopsNear(trade.businesses,eye.x,eye.z,7,yaw)[0]
   button.hidden=!shop&&(!close||close[0]>7)
   if(shop&&!(close?.[0]<=shop[0])){
     if(button.idea!==shop[1].id){
