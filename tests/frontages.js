@@ -501,6 +501,7 @@ test('Today keeps the two Starbucks bays clear of Brit Vape and the separate ent
 })
 
 import {cornerFronts} from '../public/corner-fronts.js'
+import {retailFronts} from '../public/retail-fronts.js'
 import {landmarks} from '../public/landmarks.js'
 import {upperDetails} from '../public/upper-details.js'
 import {profiles} from '../public/elevation-profiles.js'
@@ -541,7 +542,7 @@ test('all High Street panels have a Today treatment and switching leaves future 
   const walls=town.children.filter(m=>m.name.startsWith('Photostreet-'))
   assert.equal(walls.length,97)
   const before=walls.map(m=>m.geometry)
-  const rows=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,churchRow,cornerFronts,upperDetails,landmarks].map(build=>build(town,()=>{}))
+  const rows=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,churchRow,cornerFronts,upperDetails,landmarks,retailFronts].map(build=>build(town,()=>{}))
   const update=elevationDepth(town,rows)
   update(true)
   const joined=new Set([sharedWall,'Photostreet-41-1496414462-1','Photostreet-42-1496414462-1',
@@ -592,4 +593,28 @@ test('landmark details span both Odeon panels and keep the atrium on Nationwideâ
     if(mesh.isInstancedMesh)assert.ok(mesh.instanceMatrix.array.every(Number.isFinite))
     else assert.ok(mesh.geometry.attributes.uv.array.every(n=>n>=0&&n<=1))
   }
+})
+
+test('Boots uses a single canopy level and only the lower Bank Street entrance',t=>{
+  const town=surveyModel(),maps=new Map()
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    const texture=new T.Texture()
+    maps.set(url,texture)
+    return texture
+  })
+  const retail=retailFronts(town,()=>{})
+  assert.equal(retail.children.length,7)
+  const doors=maps.get('/side-streets/4.jpg')
+  assert.ok(doors.repeat.y<.5&&doors.offset.y+doors.repeat.y<.56)
+  const heights=['34','33'].map(id=>{
+    const group=retail.getObjectByName('Survey-Photostreet-'+id+'-380786336-4')
+    const mesh=group.children.find(m=>m.isInstancedMesh)
+    const m=new T.Matrix4()
+    for(let i=0;i<mesh.count;i++){
+      mesh.getMatrixAt(i,m)
+      if(Math.abs(m.elements[14]-.28)<.001)return group.position.y+m.elements[13]
+    }
+    assert.fail('Missing Boots canopy')
+  })
+  assert.ok(Math.abs(heights[0]-heights[1])<.01)
 })

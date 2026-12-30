@@ -6,6 +6,8 @@ export async function sideStreets(town,floor,render){
   if(!response.ok)throw Error('Side street survey unavailable')
   const loader=new T.TextureLoader()
   const walls=Object.entries(await response.json()).map(([id,[camera,x,z,X,Z,h,low]])=>{
+    // Boots uses the lower part of photo 4 on the full corner elevation.
+    if(id==='4'&&town.getObjectByName('High Street retail fronts'))return ()=>{}
     const w=Math.hypot(X-x,Z-z),a=Math.atan2(z-Z,X-x)
     const cx=(x+X)/2,cz=(z+Z)/2
     const group=new T.Group(),proposals=new T.Group()

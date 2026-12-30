@@ -4,29 +4,31 @@ import {frame} from './survey-panels.js'
 // Coordinates on the existing street textures, normalised to a 525 × 475
 // drawing. Keep the original GLB walls behind the joinery and use their
 // loaded textures. Projections are estimates, in metres.
-export function landmarks(town){
+export function frontageTools(town,name){
   const today=new T.Group()
-  today.name='High Street landmarks'
+  today.name=name
   const wall=id=>town.getObjectByName('Photostreet-'+id)
-  function build(id,draw){
+  function build(id,draw,datum){
     const source=wall(id)
     if(!source)return
     const {group:g,width,height}=frame(town,source.name,today)
-    const sx=width/525,sy=height/475
+    const sx=width/525,sy=datum?.sy??height/475
+    const top=datum?.top??g.position.y+height
+    const level=y=>y>=475?0:top-g.position.y-y*sy
     const batches=new Map(),trim=[]
-    function patch(l,t,r,b,z,L=l,T=t,R=r,B=b,from=source,shade=1){
+    function patch(l,t,r,b,z,L=l,T=t,R=r,B=b,from=source,shade=1,skew=0){
       if(!batches.has(from))batches.set(from,{xyz:[],uv:[],colors:[]})
       const {xyz,uv,colors}=batches.get(from)
-      for(const [x,y,u,v] of [[l,t,L,T],[l,b,L,B],[r,t,R,T],[r,t,R,T],[l,b,L,B],[r,b,R,B]]){
+      for(const [x,y,u,v] of [[l,t,L,T],[l,b,L,B],[r,t,R,T+skew],[r,t,R,T+skew],[l,b,L,B],[r,b,R,B+skew]]){
         // Only the threshold follows the paving. The lintel stays level.
         const grade=y>=475?x*sx*g.userData.grade:0
-        xyz.push(x*sx,height-y*sy+grade,z)
+        xyz.push(x*sx,level(y)+grade,z)
         colors.push(...(typeof shade==='number'?[shade,shade,shade]:shade(y)))
         uv.push(.002+.996*u/525,.002+.996*v/475)
       }
     }
-    const bar=(x,y,z,w,h,d,color,angle=0)=>trim.push([x*sx,height-y*sy,z,w*sx,h*sy,d,color,angle])
-    draw(patch,bar,sx,sy)
+    const bar=(x,y,z,w,h,d,color,angle=0)=>trim.push([x*sx,level(y),z,w*sx,h*sy,d,color,angle])
+    draw(patch,bar,sx,sy,g)
     for(const [from,{xyz,uv,colors}] of batches){
       const geo=new T.BufferGeometry()
       geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
@@ -48,8 +50,15 @@ export function landmarks(town){
       parts.setColorAt(i,new T.Color(c))
     })
     g.add(parts)
+    return {top,sy}
   }
 
+  town.add(today)
+  return {today,wall,build}
+}
+
+export function landmarks(town){
+  const {today,wall,build}=frontageTools(town,'High Street landmarks')
   // One six-light elevation across the two halves. The right-hand market
   // awning hides the underside, so repeat the visible left canopy panels.
   const left='40-356000205-3',right='39-356000205-3'
@@ -197,6 +206,5 @@ export function landmarks(town){
     for(const y of [122,247])bar(465,y,.243,89,4,.16,0xbeb3a1)
     bar(406,237,.19,10,474,.22,0x8f7561)
   })
-  town.add(today)
   return today
 }

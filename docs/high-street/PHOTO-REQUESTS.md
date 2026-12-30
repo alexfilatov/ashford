@@ -27,7 +27,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 21 High Street | Kevin & Pink’s Nail Bar | Updated, check on site | Check bay dimensions and roof angle |
 | 22 High Street | The Glass House | Partial model, photo needed | Obtain a leaf-off view of both upper floors, bar entrance and separate right doorway. |
 | 23 High Street | The Fountain | Updated, check on site | Check bay dimensions and roof angle |
-| 24–28 High Street | Sports Direct | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 24–28 High Street | Sports Direct | Partial model, photo needed | Obtain a leaf-off full elevation to verify bay count, balcony, signage and both side doors. |
 | 25 High Street | Valerie’s Wine Bar | Updated, check on site | Survey passage depth and access |
 | 25A High Street | Cornerstone | Updated, check on site | Survey passage depth and access |
 | 27 High Street |  | Updated, check on site | Confirm current tenant and rear roof |
@@ -53,7 +53,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 52 High Street | Tops Pizza | Updated, check on site | Measure dormers and confirm dividing pier |
 | 53 High Street | Yuma Hair & Beauty Salon | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 55 High Street |  | Partial model, photo needed | Verify occupancy and obtain a full front view. Letting particulars alone are insufficient. |
-| 56 High Street | Boots | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 56 High Street | Boots | Partial model, photo needed | Capture both streets together, canopy depth, dormers and the angled entrance with doors open. |
 | 57 High Street |  | Updated, check on site | Verify current use behind the letting sign. |
 | 58 High Street | Vision Express | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 59 High Street | Welfare Massage Centre | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
@@ -62,9 +62,9 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 61A High Street |  | Entrance unconfirmed | Find the separate entrance, if any. Do not duplicate the tattoo shop. |
 | 62 High Street | Ladbrokes | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 63 High Street |  | Updated, check on site | Confirm current use and measure the timber gable and projection. |
-| 64 High Street | Iceland | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 64 High Street | Iceland | Partial model, photo needed | Measure the setback and confirm the current shop sign from inside the passage. |
 | 65 High Street |  | Updated, check on site | Verify tenant and replace foreshortened image with a straight view. |
-| 66 High Street | Barclays | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 66 High Street | Barclays | Partial model, photo needed | Check the lobby opening and ATM beside the Iceland passage. |
 | 67 High Street | First Call Contract Services | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 68 High Street | The George Hotel | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 69 High Street | Martins Estates | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
@@ -77,9 +77,9 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 75 High Street | Ability Plus | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 77 High Street | Connells | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 78 High Street | Ashford Fresh and Frozen Quality Fish | Partial model, photo needed | Check the fish shop against the previous Shoe Zone sign. |
-| 80 High Street | Tesco Express | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 80 High Street | Tesco Express | Partial model, photo needed | Check upper window slope, left entry and ATM from beside the bandstand. |
 | 81 High Street | Lloyds Bank | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 82–86 High Street | B&M | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 82–86 High Street | B&M | Partial model, photo needed | Get a straight view of the fascia centre, both door sets and current grille without the lamp. |
 | 83 High Street | Kokoro | Updated, check on site | Check corner cutback and side base dimensions |
 | 85 High Street | Pickwick | Updated, check on site | Verify roof depth and entrance recess before sign-off |
 | 87 High Street | Holland & Barrett | Updated, check on site | Verify roof depth and entrance recess before sign-off |

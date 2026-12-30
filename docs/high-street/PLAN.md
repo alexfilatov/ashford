@@ -168,3 +168,14 @@ Walked the three arrival views and compared the six wall sections with Possible 
 - [Former Odeon](review/Former-Odeon.jpg) · Aligned six windows and a projecting canopy across two panels. Estimated the obscured wing, canopy panels and parts of the mural from visible sections. The [council proposal](https://www.ashford.gov.uk/odeon) belongs in Possible future.
 - [County Square, Nationwide and Metro Bank](review/County-Square.jpg) · The entrance is on panel 11 with Nationwide. Corrected the register, framed the full glazed atrium, modelled the angled return and joined the Metro fascia. Check door positions, sign projection and the obscured ATM.
 - [The Glass House](review/The-Glass-House.jpg) · Preserved the separate right doorway. The window spacing, adjacent sash and reflection are estimates where foliage covers the upper floors. [Love Ashford](https://www.loveashford.com/business-directory/the-glasshouse/) identifies the venue at 22 High Street.
+
+### 30 December 2026 · Retail frontages and the Bank Street corner
+
+Compared [seven Today panels](review/retail-today.jpg) with [the same panels in Possible future](review/retail-future.jpg). The first row shows B&M, Tesco, Barclays with Iceland and Boots beauty. The second shows the Boots corner, Boots pharmacy and Sports Direct. See [photography credits](../../public/sources.html). These are separate design and survey views.
+
+- 82–86 and 80 · Reconstructed two sets of B&M doors, estimated the logo hidden by a pole and straightened the Tesco fascia and upper window. The older upper brickwork reference remains in use.
+- 66 and 64 · Preserved the Barclays lobby and cash machine beside the recessed Iceland entrance. The passage depth still needs measurement.
+- 56 · Aligned the canopy across two panels. Used Bank Street photo 4 only for the lower entrance to avoid overlapping Boots signs. Check the roof, projecting fins and doors in daylight.
+- 24–28 · Estimated the obscured upper bays from one visible sash and the central balcony. The Sports Direct lettering is illustrative. Retained the left passage and GAME shutter. A winter photograph is needed to verify the layout.
+
+Current store directories support [B&M](https://www.bmstores.co.uk/stores/ashford-park-mall-85), [Tesco](https://www.tesco.com/store-locator/ashford/tesco-express-aa6d6abd-fe95-4002-8ec7-70180d5bd7a6), [Barclays](https://www.barclays.co.uk/branch-finder/branch/ashford), [Boots](https://www.boots.com/stores/928-ashford-high-street-kent-tn24-8tb) and [Sports Direct](https://www.sportsdirect.com/stores/ashford-high-st-store-325). Iceland has a [directory lead](https://www.yell.com/biz/iceland-ashford-878070/). No new photographs met the current survey criteria. All six entries remain partial.
