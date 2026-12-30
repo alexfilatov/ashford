@@ -1026,25 +1026,6 @@
    "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
   },
   {
-   "id": "fadez",
-   "fronts": [
-    [
-     -122.38,
-     59.52,
-     -121.06,
-     56.68
-    ]
-   ],
-   "point": [
-    -121.7,
-    58.1
-   ],
-   "name": "4 Fadez Barber",
-   "kind": "Barber",
-   "about": "Barber shop.",
-   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
-  },
-  {
    "id": "n323996839",
    "name": "Starbucks",
    "point": [
@@ -1070,6 +1051,25 @@
     "instagram": "https://www.instagram.com/starbucksuk"
    },
    "chain": true
+  },
+  {
+   "id": "fadez",
+   "fronts": [
+    [
+     -122.38,
+     59.52,
+     -121.06,
+     56.68
+    ]
+   ],
+   "point": [
+    -121.7,
+    58.1
+   ],
+   "name": "4 Fadez Barber",
+   "kind": "Barber",
+   "about": "Barber shop.",
+   "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
   },
   {
    "id": "n323980809",
@@ -1215,6 +1215,39 @@
    "source": "Name read from a street photo taken in August 2024. We could not confirm it since, so it may have changed."
   },
   {
+   "id": "n323996837",
+   "name": "Holland & Barrett",
+   "point": [
+    -110.1,
+    -16.0
+   ],
+   "mapped": "2026-10",
+   "address": "87 High Street",
+   "osm": "node/323996837",
+   "fronts": [
+    [
+     -108.5,
+     -15.22,
+     -111.75,
+     -16.78
+    ],
+    [
+     -104.54,
+     -13.33,
+     -108.5,
+     -15.22
+    ]
+   ],
+   "kind": "Health food shop",
+   "about": "Vitamins, supplements, health foods and natural beauty products.",
+   "social": {
+    "facebook": "https://www.facebook.com/hollandandbarrett",
+    "instagram": "https://www.instagram.com/hollandandbarrett"
+   },
+   "website": "https://www.hollandandbarrett.com/stores/ashford-3017/",
+   "chain": true
+  },
+  {
    "id": "n10965912938",
    "name": "CeX",
    "point": [
@@ -1267,39 +1300,6 @@
    }
   },
   {
-   "id": "n323996837",
-   "name": "Holland & Barrett",
-   "point": [
-    -110.1,
-    -16.0
-   ],
-   "mapped": "2026-10",
-   "address": "87 High Street",
-   "osm": "node/323996837",
-   "fronts": [
-    [
-     -108.5,
-     -15.22,
-     -111.75,
-     -16.78
-    ],
-    [
-     -104.54,
-     -13.33,
-     -108.5,
-     -15.22
-    ]
-   ],
-   "kind": "Health food shop",
-   "about": "Vitamins, supplements, health foods and natural beauty products.",
-   "social": {
-    "facebook": "https://www.facebook.com/hollandandbarrett",
-    "instagram": "https://www.instagram.com/hollandandbarrett"
-   },
-   "website": "https://www.hollandandbarrett.com/stores/ashford-3017/",
-   "chain": true
-  },
-  {
    "id": "bucksford",
    "fronts": [
     [
@@ -1323,27 +1323,6 @@
    "social": {
     "facebook": "https://www.facebook.com/Bucksford-Law-434507577356775/"
    }
-  },
-  {
-   "id": "n13652484446",
-   "name": "Utea",
-   "point": [
-    -101.2,
-    45.6
-   ],
-   "mapped": "2026-07",
-   "address": "5 Bank Street",
-   "osm": "node/13652484446",
-   "fronts": [
-    [
-     -100.06,
-     43.01,
-     -102.42,
-     48.27
-    ]
-   ],
-   "kind": "Bubble tea café",
-   "about": "Bubble tea and other iced and hot teas."
   },
   {
    "id": "n323996835",
@@ -1371,6 +1350,27 @@
    "address": "85 High Street",
    "website": "https://www.mypickwick.co.uk/",
    "chain": true
+  },
+  {
+   "id": "n13652484446",
+   "name": "Utea",
+   "point": [
+    -101.2,
+    45.6
+   ],
+   "mapped": "2026-07",
+   "address": "5 Bank Street",
+   "osm": "node/13652484446",
+   "fronts": [
+    [
+     -100.06,
+     43.01,
+     -102.42,
+     48.27
+    ]
+   ],
+   "kind": "Bubble tea café",
+   "about": "Bubble tea and other iced and hot teas."
   },
   {
    "id": "n11030548522",
@@ -1817,6 +1817,27 @@
    "address": "2 Kings Parade"
   },
   {
+   "id": "ability-plus",
+   "name": "Ability Plus",
+   "kind": "Mobility shop",
+   "about": "Mobility aids, wheelchairs and scooters.",
+   "fronts": [
+    [
+     -50.24,
+     9.18,
+     -54.77,
+     7.86
+    ]
+   ],
+   "address": "75 High Street",
+   "website": "https://www.ability-plus.co.uk/pages/find-a-store",
+   "markerDepth": 0.31,
+   "point": [
+    -52.5,
+    8.5
+   ]
+  },
+  {
    "id": "n324010918",
    "name": "The George Hotel",
    "point": [
@@ -1835,7 +1856,8 @@
     ]
    ],
    "kind": "Pub",
-   "about": "Old coaching inn, now a pub, in a Grade II listed building."
+   "about": "Old coaching inn, now a pub, in a Grade II listed building.",
+   "markerDepth": 0.43
   },
   {
    "id": "n10564484638",
@@ -1865,6 +1887,26 @@
    "kind": "Barber",
    "about": "Barber shop on Kings Parade.",
    "address": "2A Kings Parade"
+  },
+  {
+   "id": "your-move",
+   "name": "Your Move",
+   "kind": "Estate agent",
+   "about": "Residential sales and lettings.",
+   "fronts": [
+    [
+     -44.67,
+     10.8,
+     -50.24,
+     9.18
+    ]
+   ],
+   "address": "73 High Street",
+   "website": "https://www.your-move.co.uk/estate-agent/ashford-kent/contact-us",
+   "point": [
+    -47.5,
+    10.0
+   ]
   },
   {
    "id": "n10607908345",
@@ -1926,6 +1968,26 @@
    "address": "66 High Street"
   },
   {
+   "id": "craving-house",
+   "name": "Craving House",
+   "kind": "Pizza restaurant",
+   "about": "Italian food and pizza.",
+   "fronts": [
+    [
+     -38.63,
+     12.55,
+     -44.67,
+     10.8
+    ]
+   ],
+   "address": "73A High Street",
+   "website": "https://cravinghousepizzaashford.co.uk/contact.html",
+   "point": [
+    -41.7,
+    11.7
+   ]
+  },
+  {
    "id": "n324010922",
    "name": "Iceland",
    "point": [
@@ -1951,6 +2013,27 @@
     "instagram": "https://www.instagram.com/icelandfoods"
    },
    "chain": true
+  },
+  {
+   "id": "cheri",
+   "name": "Cheri Nail Bar",
+   "kind": "Nail salon",
+   "about": "Manicures and nail treatments.",
+   "fronts": [
+    [
+     -33.06,
+     14.17,
+     -38.63,
+     12.55
+    ]
+   ],
+   "address": "71 High Street",
+   "website": "https://www.fresha.com/lvp/cheri-nail-bar-high-street-8JQrK5",
+   "markerDepth": 0.31,
+   "point": [
+    -35.8,
+    13.4
+   ]
   },
   {
    "id": "n10607908344",
@@ -2062,6 +2145,27 @@
    "address": "60 High Street"
   },
   {
+   "id": "first-call",
+   "name": "First Call Contract Services",
+   "kind": "Recruitment agency",
+   "about": "Recruitment and temporary work.",
+   "fronts": [
+    [
+     -21.46,
+     17.54,
+     -26.91,
+     15.95
+    ]
+   ],
+   "address": "67 High Street",
+   "website": "https://www.firstcallcontractservices.co.uk/contact/",
+   "markerDepth": 0.31,
+   "point": [
+    -24.2,
+    16.7
+   ]
+  },
+  {
    "id": "n324010930",
    "name": "Vision Express",
    "point": [
@@ -2090,6 +2194,46 @@
    "phone": "+44 1233 636030",
    "chain": true,
    "hoursFrom": "their website"
+  },
+  {
+   "id": "rosewells",
+   "name": "Rosewell’s Tattoo Studio",
+   "kind": "Tattoo studio",
+   "about": "Tattoo studio opposite Middle Row.",
+   "fronts": [
+    [
+     -8.59,
+     20.39,
+     -13.66,
+     19.27
+    ]
+   ],
+   "address": "61 High Street",
+   "website": "https://towncentre.app/ashford-kent/rosewells-tattoo-studio-ltd",
+   "point": [
+    -11.1,
+    19.8
+   ]
+  },
+  {
+   "id": "welfare-massage",
+   "name": "Welfare Massage Centre",
+   "kind": "Massage",
+   "about": "Massage and reflexology near the churchyard.",
+   "fronts": [
+    [
+     -5.88,
+     20.99,
+     -8.59,
+     20.39
+    ]
+   ],
+   "address": "59 High Street",
+   "website": "https://www.welfaremc.co.uk/",
+   "point": [
+    -7.2,
+    20.7
+   ]
   },
   {
    "id": "n323975521",
@@ -2169,13 +2313,22 @@
    "id": "n13652795038",
    "name": "MA Beauty",
    "point": [
-    7.3,
-    16.8
+    5.4,
+    16.2
    ],
    "mapped": "2026-03",
    "osm": "node/13652795038",
    "kind": "Beauty salon",
-   "about": "Beauty salon."
+   "about": "Beauty salon.",
+   "website": "https://mabeautyacademy.com/",
+   "fronts": [
+    [
+     5.78,
+     13.96,
+     5.0,
+     18.5
+    ]
+   ]
   },
   {
    "id": "n10607926884",
@@ -2202,14 +2355,15 @@
    ],
    "kind": "Estate agent",
    "about": "Estate agent on Middle Row.",
-   "address": "1 Middle Row"
+   "address": "1 Middle Row",
+   "markerDepth": 0.4
   },
   {
    "id": "n11768587006",
    "name": "EspressBros",
    "point": [
-    8.0,
-    12.4
+    6.1,
+    12.2
    ],
    "mapped": "2026-12",
    "address": "10–12 Middle Row",
@@ -2221,7 +2375,16 @@
     "facebook": "https://www.facebook.com/EspressBrosCoffee",
     "instagram": "https://www.instagram.com/EspressBros.Coffee"
    },
-   "email": "coffee@espressbros.co.uk"
+   "email": "coffee@espressbros.co.uk",
+   "website": "https://espressbros.co.uk/visit.html",
+   "fronts": [
+    [
+     6.4,
+     10.4,
+     5.78,
+     13.96
+    ]
+   ]
   },
   {
    "id": "wardrobe",
@@ -2633,6 +2796,22 @@
    "about": "Hair salon."
   },
   {
+   "id": "w1584485919",
+   "name": "The Consulting Gamer",
+   "point": [
+    35.8,
+    -49.0
+   ],
+   "mapped": "2026-11",
+   "address": "2 Chapel Mews",
+   "phone": "+44 1233 621710",
+   "website": "https://consultinggamer.com/",
+   "hours": "Mo-Fr 11:00-22:00; Sa-Su 10:00-17:00",
+   "osm": "way/1584485919",
+   "kind": "Games shop",
+   "about": "Board games, card games and tabletop gaming, just off North Street."
+  },
+  {
    "id": "n6049419434",
    "name": "Chocolate Box",
    "point": [
@@ -2658,22 +2837,6 @@
    ],
    "kind": "Newsagent and sweet shop",
    "about": "Newspapers, sweets, snacks and drinks."
-  },
-  {
-   "id": "w1584485919",
-   "name": "The Consulting Gamer",
-   "point": [
-    35.8,
-    -49.0
-   ],
-   "mapped": "2026-11",
-   "address": "2 Chapel Mews",
-   "phone": "+44 1233 621710",
-   "website": "https://consultinggamer.com/",
-   "hours": "Mo-Fr 11:00-22:00; Sa-Su 10:00-17:00",
-   "osm": "way/1584485919",
-   "kind": "Games shop",
-   "about": "Board games, card games and tabletop gaming, just off North Street."
   },
   {
    "id": "n324015317",
@@ -2848,6 +3011,33 @@
    "about": "Food, drink and groceries from Asia, with an off-licence."
   },
   {
+   "id": "euro-express",
+   "name": "Euro Express",
+   "kind": "Food shop",
+   "about": "Groceries and European foods.",
+   "fronts": [
+    [
+     75.55,
+     -1.23,
+     79.9,
+     -0.7
+    ],
+    [
+     74.68,
+     -1.33,
+     75.55,
+     -1.23
+    ]
+   ],
+   "address": "32 High Street",
+   "website": "https://ratings.food.gov.uk/business/1773594",
+   "point": [
+    77.7,
+    -1.0
+   ],
+   "markerDepth": 0.23
+  },
+  {
    "id": "n7052854666",
    "name": "Bobinski Tattoo",
    "point": [
@@ -2896,6 +3086,26 @@
    ],
    "kind": "Café",
    "about": "Café with all-day breakfasts and tables outside."
+  },
+  {
+   "id": "luxury-nail",
+   "name": "Luxury Nails",
+   "kind": "Nail salon",
+   "about": "Nail treatments beside Euro Express.",
+   "fronts": [
+    [
+     79.9,
+     -0.7,
+     86.45,
+     0.09
+    ]
+   ],
+   "address": "30 High Street",
+   "website": "https://independentsonly.com/b/luxury-nail-ashford",
+   "point": [
+    83.2,
+    -0.3
+   ]
   },
   {
    "id": "n3566305126",
@@ -3220,7 +3430,8 @@
     ]
    ],
    "kind": "Chinese restaurant",
-   "about": "Chinese restaurant open in the evenings."
+   "about": "Chinese restaurant open in the evenings.",
+   "markerDepth": 0.32
   },
   {
    "id": "n7052854670",

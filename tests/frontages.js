@@ -432,3 +432,37 @@ test('46–52 has three dormers, shares two photos and stops before the next uni
     assert.ok(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrix).max.x<6.901)
   }
 })
+
+import {churchRow} from '../public/church-row.js'
+test('High Street and Middle Row survey loads each local photo once and stays in Today',t=>{
+  const town=new T.Group(),urls=[]
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    urls.push(url)
+    return new T.Texture()
+  })
+  const data=gunzipSync(readFileSync('public/ashford.glbz'))
+  const doc=JSON.parse(data.subarray(20,20+data.readUInt32LE(12)))
+  for(const {name} of doc.nodes){
+    if(!name?.startsWith('Photo')&&!['Walls','Roofs'].includes(name))continue
+    const wall=new T.Mesh(new T.PlaneGeometry(10,8))
+    wall.name=name
+    town.add(wall)
+  }
+  const today=churchRow(town,()=>{})
+  assert.equal(new Set(urls).size,urls.length)
+  for(const folder of ['parade','church-row']){
+    const assets=readdirSync('public/'+folder).filter(f=>f.endsWith('.jpg'))
+    assert.deepEqual(urls.filter(u=>u.startsWith('/'+folder+'/')).sort(),assets.map(f=>'/'+folder+'/'+f).sort())
+  }
+  for(const url of urls)assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+  assert.ok(today.getObjectByName('57–65 High Street'))
+  assert.ok(today.getObjectByName('10–12 Middle Row'))
+  today.traverse(o=>{
+    if(!o.geometry)return
+    const {position,uv}=o.geometry.attributes
+    assert.ok(position.array.every(Number.isFinite))
+    if(o.material.map)assert.ok(uv.array.every(v=>v>=0&&v<=1))
+  })
+  today.visible=false
+  assert.equal(town.children.filter(o=>o.isGroup&&o.visible).length,0)
+})

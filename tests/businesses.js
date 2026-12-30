@@ -91,3 +91,12 @@ test('46–52 High Street follows shop divisions across panorama seams',()=>{
     [35.3,-6.52,'Chocolate Box'],[38.5,-6.17,'Chocolate Box'],[40,-5.97,'McDonald’s']
   ])assert.equal(at(businesses,x,z)?.name,name)
 })
+
+test('churchyard passage and the two shops on Middle Row have distinct markers',()=>{
+  for(const [x,z,name] of [
+    [-7.3,20.7,'Welfare Massage Centre'],[-11,19.86,'Rosewell’s Tattoo Studio'],
+    [6.1,12,'EspressBros'],[5.4,16.6,'MA Beauty'],
+    [77.5,-1,'Euro Express'],[82.45,-.4,'Luxury Nails'],
+    [-42.8,11.3,'Craving House'],[-47,10.1,'Your Move'],[-52,8.7,'Ability Plus']
+  ])assert.equal(at(businesses,x,z)?.name,name)
+})

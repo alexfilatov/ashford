@@ -34,7 +34,7 @@ const groups={
   'Health and opticians':{
     Opticians:['Optician'],
     Pharmacies:['Pharmacy'],
-    'Health shops':['Health food shop','Chinese medicine']
+    'Health shops':['Health food shop','Chinese medicine','Mobility shop']
   },
   'Everything else':{
     'Betting shops':['Betting shop'],

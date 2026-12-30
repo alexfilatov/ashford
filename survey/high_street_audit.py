@@ -1,4 +1,4 @@
-"""Run from the repo with python3 survey/high_street_audit.py [--sync]."""
+"""Run from the repo with python3 survey/high_street_audit.py [--sync] [--field-list]."""
 import csv
 import json
 import sys
@@ -26,6 +26,7 @@ def candidates():
     for row in directory:
         key, address = row['id'], row.get('address', '')
         fronts = [f for f, *_ in details[key].get('fronts', []) if f in walls]
+        fronts.extend(f for f, *_ in details[key].get('fronts', []) if f.startswith(('middle-', 'middlerow')))
         if 'high street' in address.lower():
             scope = 'High Street'
         elif fronts or not details[key].get('fronts'):
@@ -34,10 +35,60 @@ def candidates():
             continue
         used.update(fronts)
         if scope == 'High Street':
-            fronts.extend(f for f, *_ in details[key].get('fronts', []) if f.startswith('side-'))
+            fronts.extend(f for f, *_ in details[key].get('fronts', []) if f.startswith(('side-', 'church-')))
         yield key, scope, address, row['name'], '|'.join(fronts)
     for wall in sorted(walls - used):
         yield 'wall-' + wall, 'Unmatched wall', '', '', wall
+
+
+def check_sources(rows):
+    ids = set()
+    with register.with_name('sources.csv').open(newline='', encoding='utf-8-sig') as file:
+        for source in csv.DictReader(file):
+            key = source['source_id']
+            if not key or key in ids:
+                raise ValueError(f'Duplicate or empty source ID {key}')
+            ids.add(key)
+            path = source['url_or_file']
+            if path.startswith('public/') and not (root / path).is_file():
+                raise ValueError(f'{key} missing file {path}')
+    for key, row in rows.items():
+        evidence = row.get('evidence')
+        if not evidence:
+            continue
+        if row['scope'] == 'Linked panel':
+            missing = set(evidence.removeprefix('See ').split(' and ')) - rows.keys()
+        else:
+            missing = set(evidence.split('|')) - ids
+        if missing:
+            raise ValueError(f'{key} missing references {missing}')
+
+
+def field_list(rows):
+    import re
+
+    def order(row):
+        number = re.match(r'\d+', row['address_hint'])
+        return (int(number[0]) if number else 999, row['address_hint'], row['id'])
+
+    lines = ['# High Street field checklist', '',
+             'Generated from [the register](register.csv) with `python3 survey/high_street_audit.py --field-list`.', '',
+             'Address and business names are search hints. Check signs and door numbers on site. '
+             'For each stop photograph the whole shop straight on, the building from paving to roof with both neighbours, '
+             'then each approach. Include side doors and returns. Record the capture date, photographer, address and '
+             'permission to adapt and publish. Avoid identifiable passers-by. One block view can cover several records.', '']
+    for heading, scopes in [('High Street', ('High Street',)), ('Boundary and adjoining streets', ('Check boundary',)),
+                            ('Unassigned panels', ('Unmatched wall',))]:
+        lines.extend(['## ' + heading, '', '| Address or panel | Business hint | Today | Check |',
+                      '| --- | --- | --- | --- |'])
+        for row in sorted(rows.values(), key=order):
+            if row['scope'] not in scopes or row['today_review'] in ('na', 'done'):
+                continue
+            state = 'Updated, check on site' if row['today'] == 'done' else 'Awaiting evidence'
+            label = row['address_hint'] or row['wall_ids'].replace('|', ', ') or row['id']
+            lines.append(f"| {label} | {row['business_hint']} | {state} | {row['next_step']} |")
+        lines.append('')
+    register.with_name('PHOTO-REQUESTS.md').write_text('\n'.join(lines), encoding='utf-8')
 
 
 def main(sync):
@@ -63,7 +114,8 @@ def main(sync):
     for key, scope, address, name, walls in candidates():
         if key in rows:
             old = rows[key]
-            if (old['address_hint'], old['business_hint'], old['wall_ids']) != (address, name, walls):
+            if old['wall_ids'] != walls or (not key.startswith('wall-') and
+                    (old['address_hint'], old['business_hint']) != (address, name)):
                 print('Review changed directory entry:', key, address, name, walls)
             continue
         missing.append(key)
@@ -73,6 +125,9 @@ def main(sync):
                              'Check boundary': 'Confirm street and entrance',
                              'Unmatched wall': 'Identify premises or link to a return wall'
                          }[scope])
+    check_sources(rows)
+    if '--field-list' in sys.argv:
+        field_list(rows)
     if missing and not sync:
         sys.exit(f'{len(missing)} new records. Run with --sync to append.')
     if missing:

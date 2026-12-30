@@ -44,6 +44,10 @@ def walls():
     def edge(u):return tuple(a+(b-a)*u for a,b in zip(left,right))
     for photo,start,end in [(18,0,.44),(15,.44,.83),(14,.83,1)]:
         found[f'{photo}-849785171-1']=edge(end),edge(start)
+    # The narrow stretch facing Middle Row has a single unphotographed
+    # OSM edge underneath the new street-level survey.
+    found['church-1496411217-0']=((-21.459,17.536),(1.9,22.72))
+    found['middle-399511376-0']=((5.,18.5),(6.4,10.4))
     # Bank Street and North Street have their own survey, which runs from left to right.
     for i,(_,x,z,X,Z,*_) in json.loads((ROOT/'public/side-streets/walls.json').read_text()).items():
         found['side-'+i]=(X,Z),(x,z)

@@ -1,6 +1,6 @@
 # Ashford High Street reconstruction log
 
-[Reusable prompt](PROMPT.md) · [Work register](register.csv) · [Photo evidence](sources.csv)
+[Reusable prompt](PROMPT.md) · [Work register](register.csv) · [Photo evidence](sources.csv) · [Field checklist](PHOTO-REQUESTS.md) · [Original panels](panels.csv)
 
 ## Baseline · 29 December 2026
 
@@ -114,3 +114,27 @@ Model views include textures adapted from Tilman2007’s May 2026 photographs, [
 | 48–52 | [Before](review/48-before.jpg) | [Front](review/48-today.jpg) | [Angle](review/48-angle.jpg) · [Mobile](review/50-mobile.jpg) |
 
 [Existing future proposal](review/46-future-existing.jpg) · Model views include adapted photographs by Tilman2007, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Full credits](../../public/sources.html).
+
+## 30 December 2026 · Both sides and adjoining passages
+
+Reviewed all 97 original High Street panels in the running model and checked 18 additional views around junctions and side streets. [Camera positions and record links](panels.csv) refer to the original panels. Trees and adjacent walls obscure some doors. The old survey dates from August 2024 except for panel 53 from May 2025. None of those dates establishes the current shopfront.
+
+The expanded [register](register.csv) covers 122 records. Of 88 High Street entries, 35 have Today changes and 53 still need evidence. There are also 20 boundary checks, nine unmatched walls and five linked panels. Across these groups 48 records have Today changes and 67 await evidence. Two off-street leads and five linked panels are excluded from those totals. Shared walls, returns and upstairs units mean these totals cannot be read as building counts.
+
+Reviewed the remaining 21 photo leads and 33 additional ones. Of 70 [candidates](photo-leads.csv), 38 are used. This pass applies 23 additional photos and two existing hotel views to 30 more records. Business and listing links in [sources.csv](sources.csv) are leads only unless explicitly accepted. Some image searches returned HTTP 429. Keep those searches open. Neither an old façade nor a letting board establishes current occupancy.
+
+- At 57–65 the model previously showed generic brick. Added the photographed elevations, timber gable and roof details. Verify the occupants of 57, 63 and 65 and the entrance to 61A. The view of 65 is oblique.
+- At 67–75 corrected frontage proportions and business markers. Verify the passage at 67A and the depth of the bays at 73. Recheck the angled Your Move frontage.
+- Updated 10, 16–20, 30–32 and 68, including the dormers and projecting hotel bays. A partial view of 30 leaves parts of the frontage uncertain. Retained older textures where a return was hidden or too blurred to replace.
+- Checked Kings Parade and Middle Row alongside the High Street. Confirm the use of 10–12 Middle Row on site. Check split entrances at 83A and 96 and reconcile the conflicting records at 7–9 before making changes.
+
+| Location | Previous model | Today |
+| --- | --- | --- |
+| 59–61 | [Before](review/centre-61-before.jpg) | [Street](review/centre-61.jpg) · [Roof](review/centre-roof.jpg) |
+| 67–69 | [Before](review/centre-69-before.jpg) | [Street](review/centre-69.jpg) · [Mobile](review/centre-mobile69.jpg) |
+| 73–75 | [Before](review/centre-75-before.jpg) | [Street](review/centre-75.jpg) |
+| Hotels | | [County](review/centre-county.jpg) · [George](review/centre-george.jpg) |
+
+Checked the switch to the [existing proposal](review/centre-future69.jpg) and business selection in Chrome. The build and all 52 tests passed. Model views include adapted photographs by Tilman2007, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Full credits](../../public/sources.html).
+
+**Outstanding work** · No final geometry or Today approvals yet. Depths, hidden roofs and joins need corroboration. Obtain permission to use recent straight-on and oblique photographs at the stops in the [field checklist](PHOTO-REQUESTS.md). Regenerate it with `python3 survey/high_street_audit.py --field-list`. Recheck occupancy and dimensions before signing off Today and starting the revised future elevations. The existing Possible future remains available.

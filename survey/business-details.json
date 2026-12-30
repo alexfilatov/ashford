@@ -512,7 +512,8 @@
      1
     ]
    ],
-   "website": null
+   "website": null,
+   "markerDepth": 0.43
   },
   "n10607908346": {
    "name": "iFix 4 You",
@@ -758,7 +759,15 @@
   "n13652795038": {
    "name": "MA Beauty",
    "kind": "Beauty salon",
-   "about": "Beauty salon."
+   "about": "Beauty salon.",
+   "website": "https://mabeautyacademy.com/",
+   "fronts": [
+    [
+     "middle-399511376-0",
+     0.44,
+     1
+    ]
+   ]
   },
   "n11768587006": {
    "name": "EspressBros",
@@ -770,7 +779,14 @@
    },
    "address": "10–12 Middle Row",
    "email": "coffee@espressbros.co.uk",
-   "website": null
+   "website": "https://espressbros.co.uk/visit.html",
+   "fronts": [
+    [
+     "middle-399511376-0",
+     0,
+     0.44
+    ]
+   ]
   },
   "n324024110": {
    "name": "Cargills Optometrists",
@@ -831,7 +847,8 @@
      1
     ]
    ],
-   "address": "1 Middle Row"
+   "address": "1 Middle Row",
+   "markerDepth": 0.4
   },
   "w1489510709": {
    "name": "Yuma Hair & Beauty Salon",
@@ -1300,7 +1317,8 @@
     ]
    ],
    "website": null,
-   "hours": null
+   "hours": null,
+   "markerDepth": 0.32
   },
   "n13391457051": {
    "name": "Cake Box",
@@ -2289,6 +2307,141 @@
    "hours": null,
    "website": null,
    "chain": true
+  },
+  "euro-express": {
+   "name": "Euro Express",
+   "kind": "Food shop",
+   "about": "Groceries and European foods.",
+   "fronts": [
+    [
+     "42-546433833-0",
+     0,
+     0.399
+    ],
+    [
+     "40-546433833-0",
+     0.92,
+     1
+    ]
+   ],
+   "address": "32 High Street",
+   "website": "https://ratings.food.gov.uk/business/1773594",
+   "markerDepth": 0.23
+  },
+  "welfare-massage": {
+   "name": "Welfare Massage Centre",
+   "kind": "Massage",
+   "about": "Massage and reflexology near the churchyard.",
+   "fronts": [
+    [
+     "church-1496411217-0",
+     0.333,
+     0.449
+    ]
+   ],
+   "address": "59 High Street",
+   "website": "https://www.welfaremc.co.uk/"
+  },
+  "rosewells": {
+   "name": "Rosewell’s Tattoo Studio",
+   "kind": "Tattoo studio",
+   "about": "Tattoo studio opposite Middle Row.",
+   "fronts": [
+    [
+     "church-1496411217-0",
+     0.449,
+     0.666
+    ]
+   ],
+   "address": "61 High Street",
+   "website": "https://towncentre.app/ashford-kent/rosewells-tattoo-studio-ltd"
+  },
+  "first-call": {
+   "name": "First Call Contract Services",
+   "kind": "Recruitment agency",
+   "about": "Recruitment and temporary work.",
+   "fronts": [
+    [
+     "30-1496411217-15",
+     0,
+     0.47
+    ]
+   ],
+   "address": "67 High Street",
+   "website": "https://www.firstcallcontractservices.co.uk/contact/",
+   "markerDepth": 0.31
+  },
+  "cheri": {
+   "name": "Cheri Nail Bar",
+   "kind": "Nail salon",
+   "about": "Manicures and nail treatments.",
+   "fronts": [
+    [
+     "28-1496411217-15",
+     0,
+     0.48
+    ]
+   ],
+   "address": "71 High Street",
+   "website": "https://www.fresha.com/lvp/cheri-nail-bar-high-street-8JQrK5",
+   "markerDepth": 0.31
+  },
+  "craving-house": {
+   "name": "Craving House",
+   "kind": "Pizza restaurant",
+   "about": "Italian food and pizza.",
+   "fronts": [
+    [
+     "28-1496411217-15",
+     0.48,
+     1
+    ]
+   ],
+   "address": "73A High Street",
+   "website": "https://cravinghousepizzaashford.co.uk/contact.html"
+  },
+  "your-move": {
+   "name": "Your Move",
+   "kind": "Estate agent",
+   "about": "Residential sales and lettings.",
+   "fronts": [
+    [
+     "26-1496411217-15",
+     0,
+     0.48
+    ]
+   ],
+   "address": "73 High Street",
+   "website": "https://www.your-move.co.uk/estate-agent/ashford-kent/contact-us"
+  },
+  "ability-plus": {
+   "name": "Ability Plus",
+   "kind": "Mobility shop",
+   "about": "Mobility aids, wheelchairs and scooters.",
+   "fronts": [
+    [
+     "26-1496411217-15",
+     0.48,
+     0.87
+    ]
+   ],
+   "address": "75 High Street",
+   "website": "https://www.ability-plus.co.uk/pages/find-a-store",
+   "markerDepth": 0.31
+  },
+  "luxury-nail": {
+   "name": "Luxury Nails",
+   "kind": "Nail salon",
+   "about": "Nail treatments beside Euro Express.",
+   "fronts": [
+    [
+     "42-546433833-0",
+     0.399,
+     1
+    ]
+   ],
+   "address": "30 High Street",
+   "website": "https://independentsonly.com/b/luxury-nail-ashford"
   }
  }
 }
