@@ -1,3 +1,4 @@
+import {highStreet89} from './row89.js'
 import {churchRow} from './church-row.js'
 import {marketRow} from './row46.js'
 import {northFronts} from './row98.js'
@@ -625,7 +626,7 @@ load().then(model=>{
   })
   if(!legacy){
     oilAll(town)
-    currentFronts.push(...[surveyedRow(town,render),northFronts(town,render),lowerStreet(town,render),marketRow(town,render),churchRow(town,render)].filter(Boolean))
+    currentFronts.push(...[surveyedRow(town,render),highStreet89(town,render),northFronts(town,render),lowerStreet(town,render),marketRow(town,render),churchRow(town,render)].filter(Boolean))
     for(const row of currentFronts)row.visible=!future
   }
   scene.add(town)
@@ -672,7 +673,7 @@ const views={
   'McDonald’s':[42,6,44,-6],
   'The Glass House':[104,10,107,3],
   'Brit Vape':[-111,-25,-114,-18],
-  'Starbucks':[-117,-29,-120,-20],
+  'Starbucks':[-120,-26,-122,-21.4,-.09],
   'The George':[-55,-15,-53,-26],
   'Middle Row':[-25,2,-8,6],
   'St Mary’s':[-26,39,-9,60],

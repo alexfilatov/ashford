@@ -466,3 +466,36 @@ test('High Street and Middle Row survey loads each local photo once and stays in
   today.visible=false
   assert.equal(town.children.filter(o=>o.isGroup&&o.visible).length,0)
 })
+
+import {highStreet89} from '../public/row89.js'
+import {coffeeStart} from '../public/high-street-bays.js'
+
+test('Today keeps the two Starbucks bays clear of Brit Vape and the separate entrance',t=>{
+  const town=new T.Group()
+  const wall=new T.Mesh(new T.PlaneGeometry(16,10))
+  wall.name=sharedWall
+  town.add(wall)
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    const map=new T.Texture()
+    map.name=url
+    return map
+  })
+  const today=highStreet89(town,()=>{})
+  const signs=[],bays=[]
+  today.traverse(o=>{
+    if(!o.material?.map)return
+    const {position,uv}=o.geometry.attributes
+    assert.ok(position.array.every(Number.isFinite))
+    assert.ok(uv.array.every(v=>v>=0&&v<=1))
+    const src=o.material.map.name
+    if(src.startsWith('data:'))signs.push(o.position.x)
+    else if(src==='/photos/highst91.jpg')bays.push(...Array.from(position.array).filter((_,i)=>i%3===0))
+    else assert.equal(src,'/row83/870001.jpg')
+  })
+  assert.equal(signs.length,2)
+  assert.ok(signs[0]>16*coffeeStart&&signs[0]<16*.646&&signs[1]>16*.765)
+  assert.ok(bays.length>0&&bays.every(x=>x>=16*coffeeStart-1e-5&&x<=16))
+  assert.ok(bays.every(x=>x<=16*.646+1e-5||x>=16*.765-1e-5))
+  today.visible=false
+  assert.ok(wall.visible)
+})

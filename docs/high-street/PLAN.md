@@ -138,3 +138,13 @@ Reviewed the remaining 21 photo leads and 33 additional ones. Of 70 [candidates]
 Checked the switch to the [existing proposal](review/centre-future69.jpg) and business selection in Chrome. The build and all 52 tests passed. Model views include adapted photographs by Tilman2007, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Full credits](../../public/sources.html).
 
 **Outstanding work** · No final geometry or Today approvals yet. Depths, hidden roofs and joins need corroboration. Obtain permission to use recent straight-on and oblique photographs at the stops in the [field checklist](PHOTO-REQUESTS.md). Regenerate it with `python3 survey/high_street_audit.py --field-list`. Recheck occupancy and dimensions before signing off Today and starting the revised future elevations. The existing Possible future remains available.
+
+## 30 December · Starbucks and Brit Vape, 89–91
+
+The old panorama placed a tree, passers-by and a map board on the wall. The new Today model follows [the listed arrangement](https://historicengland.org.uk/listing/the-list/list-entry/1184508) within the existing OSM footprint. It keeps the left shop, the intervening doorway, and the two café displays flanking the second door separate. The arrival point now faces the café and offers the Starbucks information panel.
+
+The supplied Street View panorama returned no imagery. Brit Vape and the repeated upper sash use [Tilman2007’s May 2026 view](https://commons.wikimedia.org/wiki/File:1071090_II_87,_HIGH_STREET_Ashford_20260523_0001.jpg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The café uses adapted glazing from [Tim Sheerman-Chase’s 2023 photo](https://commons.wikimedia.org/wiki/File:85-91_High_Street,_Ashford.jpg) under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Door details, bay projection and lettering are approximations. Verify these, the roof and the exact split with a current unobstructed view. Possible future remains separate.
+
+[Before](review/89-before.jpg) · [Today](review/89-today.jpg) · [Go to Starbucks](review/89-arrival.jpg)
+
+50 records now have Today changes, including 36 High Street entries. The updated field list keeps the photographic gaps open.

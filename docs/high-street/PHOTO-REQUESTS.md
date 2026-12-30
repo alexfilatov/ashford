@@ -84,7 +84,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 85 High Street | Pickwick | Updated, check on site | Verify roof depth and entrance recess before sign-off |
 | 87 High Street | Holland & Barrett | Updated, check on site | Verify roof depth and entrance recess before sign-off |
 | 88–90 High Street | CeX | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 89–91 High Street | Starbucks | Awaiting evidence | Obtain current full frontage showing both doorways and upper floors. |
+| 89–91 High Street | Starbucks | Updated, check on site | Obtain current full frontage showing both doorways and upper floors. |
 | 92 High Street | Kamsons Pharmacy | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 93 High Street | Nationwide | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 94 High Street | Greggs | Awaiting evidence | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
@@ -115,7 +115,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 67A High Street |  | Awaiting evidence | Check the historic suffix and entrances before assigning a shop. |
 | 83A High Street |  | Awaiting evidence | Check the historic suffix and entrances before assigning a shop. |
 | 96 High Street |  | Awaiting evidence | Check the historic suffix and entrances before assigning a shop. |
-| 13-849785170-2 | Brit Vape | Awaiting evidence | Check 89 unit suffix and full entrance beside Starbucks. Partial photo only. |
+| 13-849785170-2 | Brit Vape | Updated, check on site | Check 89 unit suffix and full entrance beside Starbucks. Partial photo only. |
 | middle-399511376-0 | MA Beauty | Updated, check on site | Measure the split with the coffee shop. |
 | middlerow1 | Delilah’s Nails | Updated, check on site | Check upper gable depth and exact numbering. |
 | 46-1342069047-0 | Charisma | Awaiting evidence | Identify the return or frontage and obtain a dated wide view. |
