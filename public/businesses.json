@@ -2765,8 +2765,8 @@
    ],
    "kind": "Estate agent",
    "about": "Homes for sale and to let.",
-   "address": "45–49 High Street",
-   "website": "https://www.manncountrywide.co.uk/estate-agents/ashford"
+   "address": "45–47 High Street",
+   "website": "https://www.manncountrywide.co.uk/branches/ashford"
   },
   {
    "id": "n324012811",
@@ -2944,8 +2944,8 @@
    "id": "n324012834",
    "name": "Nepal Jewellers UK",
    "point": [
-    67.3,
-    -2.2
+    66.5,
+    -2.3
    ],
    "mapped": "2026-03",
    "osm": "node/324012834",
@@ -2953,13 +2953,33 @@
     [
      64.65,
      -2.54,
-     69.88,
-     -1.91
+     68.42,
+     -2.08
     ]
    ],
    "kind": "Jeweller",
    "about": "Jewellery shop.",
    "address": "38 High Street"
+  },
+  {
+   "id": "unit-36",
+   "fronts": [
+    [
+     68.42,
+     -2.08,
+     69.25,
+     -1.98
+    ]
+   ],
+   "point": [
+    68.8,
+    -2.0
+   ],
+   "name": "The Break Room",
+   "kind": "Pool hall and bar",
+   "about": "Pool tables and darts upstairs. The entrance is in the recess next to Nepal Jewellers.",
+   "address": "36 High Street",
+   "website": "https://thebreakroomashford.co.uk/"
   },
   {
    "id": "n7052854665",

@@ -47,7 +47,17 @@ export function churchRow(town,render){
     photo(g,57,0,7.97,2.56,4.79,[129,110,252,253,241,305],.17)
     photo(g,61,7.97,10.75,.03,2.72,[106,279,467,206,294,424],.18)
     photo(g,61,7.97,10.75,2.72,5.06,[106,130,279,206,201,294],.18)
-    photo(g,61,10.75,15.95,.11,3.11,[207,281,424,273,290,397],.2)
+    // Historic England 1362832 groups 61 and 61A. Keep the recessed
+    // right door and bow the glazing only, with a shared fascia above.
+    const bow=photo(g,61,10.75,15.95,.11,3.11,[207,281,424,273,290,397],.2,12)
+    const points=bow.geometry.attributes.position
+    for(let i=0;i<points.count;i++){
+      const u=(points.getX(i)-10.75)/3.8
+      if(u>0&&u<1&&points.getY(i)<2.52)points.setZ(i,.2+.39*Math.sin(Math.PI*u))
+    }
+    bow.geometry.computeVertexNormals()
+    box(g,dark,12.65,2.55,.34,3.86,.105,.66)
+    box(g,plaster,14.6,1.35,.18,.12,2.47,.34)
     photo(g,61,10.75,15.95,3.11,8.83,[198,27,281,266,112,290],.2)
     box(g,plaster,13.35,8.88,.08,5.22,.12,.36)
     // Projecting timber upper floor, with the gable cut to its silhouette.

@@ -13,7 +13,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 2–8 High Street | The Ashford Club | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 3A High Street | Variety Cash & Carry | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 5 High Street | Nail Forever | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 7–9 High Street | Former KFC or current branch to verify | Partial model, photo needed | Resolve disused OSM node 3183092661 against the chain listing and photograph 7–9. |
+| 7–9 High Street | Former KFC or current branch to verify | Partial model, photo needed | Confirm if KFC still trades here and photograph the entrance. |
 | 10 High Street | The County Hotel | Updated, check on site | Check the obstructed left windows in the older rectification. |
 | 11 High Street | Momo Kingdom | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 12 High Street | Indian Diner | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
@@ -38,14 +38,14 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 32 High Street | Euro Express | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 33–37 High Street | Former Odeon | Partial model, photo needed | Check canopy depth, six windows and complete mural without market stalls. |
 | 34 High Street | Global Mart | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 36 High Street | The Break Room | Entrance unconfirmed | Find The Break Room entrance and check for shared access. |
+| 36 High Street | The Break Room | Partial model, photo needed | Check the door sign and measure the shared recess beside Nepal Jewellers. |
 | 38 High Street | Nepal Jewellers UK | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 39–41 High Street | HSBC UK | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 40 High Street | Soundcraft Hi-Fi | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 42 High Street | Sweeney’s | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 43 High Street |  | Partial model, photo needed | Confirm the entrance and occupier between HSBC and Mann. |
-| 44 High Street | Bella Vida Hair sign | Partial model, photo needed | Resolve the Bella Vida directory entry against the May letting board. |
-| 45–49 High Street | Mann | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 43 High Street |  | Partial model, photo needed | Locate the door between HSBC and Mann and confirm whether 43 has independent access. |
+| 44 High Street | Bella Vida Hair sign | Partial model, photo needed | Check the sign alongside McDonald’s after the March letting notice. |
+| 45–47 High Street | Mann | Partial model, photo needed | Check number 49 separately and photograph the area behind foliage. |
 | 46 High Street | McDonald’s | Updated, check on site | Check entrance without pedestrian and confirm cornice height |
 | 48 High Street | Chocolate Box | Updated, check on site | Check window join and railing against front-on view |
 | 50 High Street | Camis | Updated, check on site | Confirm salon name with clear current sign photo |
@@ -76,7 +76,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 74–76 High Street | Caffè M | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 75 High Street | Ability Plus | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 77 High Street | Connells | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 78 High Street | Ashford Fresh and Frozen Quality Fish | Partial model, photo needed | Check the fish shop against the previous Shoe Zone sign. |
+| 78 High Street | Ashford Fresh and Frozen Quality Fish | Partial model, photo needed | Photograph the fishmonger fascia and glazing and review the Shoe Zone proposal in Future. |
 | 80 High Street | Tesco Express | Partial model, photo needed | Check upper window slope, left entry and ATM from beside the bandstand. |
 | 81 High Street | Lloyds Bank | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 82–86 High Street | B&M | Partial model, photo needed | Get a straight view of the fascia centre, both door sets and current grille without the lamp. |
@@ -94,7 +94,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 102 High Street | Mobile Street | Updated, check on site | Check eaves and projecting bay depths. Verify open-door view. |
 | 104 High Street | AJE1 | Updated, check on site | Check eaves and projecting bay depths. Verify open-door view. |
 | 106 High Street | Poppins | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
-| 108–110 High Street | VapeStore | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 108–110 High Street | VapeStore | Partial model, photo needed | Check the sign and corner division of Wonder Coffee and the vape business. |
 | High Street entrance | County Square | Partial model, photo needed | Photograph the atrium head, portal and turn towards Metro Bank together. |
 
 ## Boundary and adjoining streets

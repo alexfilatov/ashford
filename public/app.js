@@ -1,3 +1,4 @@
+import {streetDetails} from './street-details.js'
 import {retailFronts} from './retail-fronts.js'
 import {landmarks} from './landmarks.js'
 import {upperDetails} from './upper-details.js'
@@ -634,7 +635,7 @@ load().then(model=>{
   if(!legacy){
     oilAll(town)
     const builders=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,
-      churchRow,cornerFronts,upperDetails,landmarks,retailFronts]
+      churchRow,cornerFronts,upperDetails,landmarks,retailFronts,streetDetails]
     currentFronts.push(...builders.map(build=>build(town,render)).filter(Boolean))
     // Hidden Today geometry must not intercept clicks on future shops.
     for(const row of currentFronts)row.raycast=()=>row.visible

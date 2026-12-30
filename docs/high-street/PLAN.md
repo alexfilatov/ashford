@@ -185,3 +185,14 @@ Current store directories support [B&M](https://www.bmstores.co.uk/stores/ashfor
 Deployed the landmark and retail changes in 430a355 and cbf9b32. The 97-panel desktop route found a walkable viewpoint at every stop and restored Today geometry after switching modes. The busiest sampled frame rose from 648 calls and 1,230,569 triangles to 681 calls and 1,234,633 triangles. Camera clearance and measured model accuracy still need individual checks.
 
 The mobile review showed prompts from shops behind the walker. Restricted the nearby shop prompt to forward-facing frontages and adjusted the Boots arrival. Rechecked Boots, County Square, The Glass House and switching views at the Odeon in a 390 × 844 browser. Build and 57 automated tests passed.
+
+### 30 December 2026 · Remaining 41 High Street records
+
+Reviewed the remaining 41 records. All 88 now have a first geometry pass, including shared buildings. The Today column has 36 initial reconstructions awaiting field checks, 51 partial records and one blocked record. None has final sign-off. The 34 linked, unmatched and boundary records are tracked separately.
+
+Compare the [earlier model](review/pre41.jpg), [revised Today](review/last41.jpg) and [existing Possible future](review/future41.jpg) with the [37-panel address index](review/remaining.csv). These square renders stretch each panel for inspection. Several addresses share a panel and some buildings turn corners. See [imagery credits](../../public/sources.html). The shared bow at 61 and the extra curved return at 108–110 are outside these sheets.
+
+- Reworked the corner fascia, Lloyds entrances, timber bays, bank piers, Northdown House glazing and the DEBRA frontage. Trim depth, hidden panes and replacement lettering are estimates. Some trees, pedestrians and older shop signs remain in the source photographs.
+- Added separate search and picking for the upstairs entrance at 36. Check the recess width in person. At 61/61A the listed building has a shared bow. A dedicated 61A entrance is still unconfirmed.
+- At 78 the food inspection supports the fishmonger. Its sign needs a current photograph. Possible future retains the earlier Shoe Zone design pending review. Check the KFC letting conflict, the boundary at 108–110 and the doors at 43–49.
+- Build and 59 tests passed. Inspected the two views separately. No new field photography qualified for sign-off. Future redesign remains pending verified Today elevations.

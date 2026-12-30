@@ -942,8 +942,8 @@
      1
     ]
    ],
-   "address": "45–49 High Street",
-   "website": "https://www.manncountrywide.co.uk/estate-agents/ashford"
+   "address": "45–47 High Street",
+   "website": "https://www.manncountrywide.co.uk/branches/ashford"
   },
   "n324012811": {
    "name": "Camis",
@@ -1056,7 +1056,7 @@
     [
      "40-546433833-0",
      0,
-     0.48
+     0.346
     ]
    ],
    "address": "38 High Street"
@@ -2442,6 +2442,20 @@
    ],
    "address": "30 High Street",
    "website": "https://independentsonly.com/b/luxury-nail-ashford"
+  },
+  "unit-36": {
+   "name": "The Break Room",
+   "kind": "Pool hall and bar",
+   "about": "Pool tables and darts upstairs. The entrance is in the recess next to Nepal Jewellers.",
+   "address": "36 High Street",
+   "website": "https://thebreakroomashford.co.uk/",
+   "fronts": [
+    [
+     "40-546433833-0",
+     0.346,
+     0.422
+    ]
+   ]
   }
  }
 }

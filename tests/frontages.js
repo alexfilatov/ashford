@@ -502,6 +502,7 @@ test('Today keeps the two Starbucks bays clear of Brit Vape and the separate ent
 
 import {cornerFronts} from '../public/corner-fronts.js'
 import {retailFronts} from '../public/retail-fronts.js'
+import {streetDetails} from '../public/street-details.js'
 import {landmarks} from '../public/landmarks.js'
 import {upperDetails} from '../public/upper-details.js'
 import {profiles} from '../public/elevation-profiles.js'
@@ -542,7 +543,7 @@ test('all High Street panels have a Today treatment and switching leaves future 
   const walls=town.children.filter(m=>m.name.startsWith('Photostreet-'))
   assert.equal(walls.length,97)
   const before=walls.map(m=>m.geometry)
-  const rows=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,churchRow,cornerFronts,upperDetails,landmarks,retailFronts].map(build=>build(town,()=>{}))
+  const rows=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,churchRow,cornerFronts,upperDetails,landmarks,retailFronts,streetDetails].map(build=>build(town,()=>{}))
   const update=elevationDepth(town,rows)
   update(true)
   const joined=new Set([sharedWall,'Photostreet-41-1496414462-1','Photostreet-42-1496414462-1',
@@ -617,4 +618,19 @@ test('Boots uses a single canopy level and only the lower Bank Street entrance',
     assert.fail('Missing Boots canopy')
   })
   assert.ok(Math.abs(heights[0]-heights[1])<.01)
+})
+
+test('remaining shop details fit the model and have finite texture coordinates',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const details=streetDetails(surveyModel(),()=>{})
+  assert.equal(details.children.length,38)
+  for(const front of details.children){
+    const bounds=new T.Box3().setFromObject(front).getSize(new T.Vector3())
+    assert.ok(bounds.length()>1&&bounds.length()<35,front.name)
+    front.traverse(m=>{
+      if(m.isInstancedMesh)assert.ok(m.instanceMatrix.array.every(Number.isFinite),front.name)
+      const uv=m.geometry?.attributes.uv
+      if(uv)assert.ok(uv.array.every(v=>v>=0&&v<=1),front.name)
+    })
+  }
 })

@@ -7,7 +7,7 @@ import {frame} from './survey-panels.js'
 export function frontageTools(town,name){
   const today=new T.Group()
   today.name=name
-  const wall=id=>town.getObjectByName('Photostreet-'+id)
+  const wall=id=>town.getObjectByName((id.startsWith('highst')?'Photo':'Photostreet-')+id)
   function build(id,draw,datum){
     const source=wall(id)
     if(!source)return

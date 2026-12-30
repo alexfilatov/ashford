@@ -5,7 +5,7 @@ const groups={
     'Cafés and desserts':['Café','Café and restaurant','Café and takeaway','Salad bar and café','Bubble tea café','Dessert parlour'],
     'Takeaways and fast food':['Takeaway','Pizza takeaway','Fast food','Grilled chicken','Sandwich shop','Sushi and hot food']
   },
-  'Pubs and bars':{'Pubs and bars':['Pub','Wine bar','Café and bar','Bar and live music','Nightclub and bar']},
+  'Pubs and bars':{'Pubs and bars':['Pub','Wine bar','Café and bar','Bar and live music','Nightclub and bar','Pool hall and bar']},
   'Hair, beauty and tattoos':{
     Barbers:['Barber'],
     'Nail salons':['Nail salon','Nail and beauty salon'],

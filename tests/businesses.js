@@ -106,3 +106,9 @@ test('walking prompts respect the direction of the Boots and County Square views
   assert.equal(near(businesses,-6,-10.4,7,Math.PI)[0][1].name,'Mobile Cottage')
   assert.equal(near(businesses,-134,-35,7,Math.atan2(2,-8)).length,0)
 })
+
+test('the upstairs entrance at 36 is distinct from both shops',()=>{
+  assert.equal(at(businesses,66.5,-2.3)?.id,'n324012834')
+  assert.equal(at(businesses,68.8,-2.03)?.id,'unit-36')
+  assert.equal(at(businesses,71,-1.7)?.id,'n13652390291')
+})
