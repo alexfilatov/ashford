@@ -10,6 +10,7 @@ export function churchRow(town,render){
   const sizes={}
   for(const id of [16,18,32,33,57,61,63,69,71,75,76])
     sizes[id]=[69,75,76].includes(id)?[480,320]:[320,480]
+  const repairs=surveyPanels('/repairs/',{diner:[1,1],wallis:[320,480],nails:[1024,1536]},render)
   const photo=surveyPanels('/church-row/',sizes,render)
   const plaster=new T.MeshStandardMaterial({color:0xe0dcd1})
   const dark=new T.MeshStandardMaterial({color:0x423934})
@@ -143,7 +144,7 @@ export function churchRow(town,render){
   })
   wall('45-474390623-2',(g,w,h)=>{
     photo(g,18,0,w,-.04,3.73,[36,231,459,317,250,459],.09)
-    photo(g,18,0,w,3.73,h,[47,82,231,290,108,250],.09)
+    photo(g,18,0,w,3.73,h,[47,82,231,275,105,250],.09)
     box(g,plaster,w/2,h,.02,w,.13,.24)
     slope(town,g,w,h+.06,h+1.54,0,2.35)
     for(const [u,x] of [[.22,108],[.5,167],[.78,225]]){
@@ -157,16 +158,25 @@ export function churchRow(town,render){
     const end=.29*w
     // A shallow projecting display leaves the doorway at the left clear.
     bay(photo(g,16,0,end,-.06,3.82,[51,262,442,245,290,418],.1),end*.29,end-.24,.28)
-    photo(g,16,0,end,3.82,h,[51,27,262,245,98,290],.1)
+    // View 16 shows two rows with blind central openings at Imperial
+    // China. Continue the photographed recess through the hidden area.
+    repairs(g,'diner',0,end*.325,3.82,h,[.003,0,.49,.095,0,.49],.12)
+    for(let i=0;i<2;i++){
+      const step=(h-3.82)/2
+      photo(g,16,end*.325,end*.665,3.82+i*step,3.82+(i+1)*step,[101,190,267,145,200,276],.12)
+    }
+    repairs(g,'diner',end*.665,end,3.82,h,[.102,0,.49,.188,0,.49],.12)
+    repairs(g,'diner',end,w,3.82,h,[.305,0,.49,.99,0,.48],.12)
   })
   wall('42-546433833-0',(g,w,h)=>{
     const start=-.08*w,end=.399*w
     const shop=photo(g,32,start,end,-.05,3.54,[42,277,391,214,278,393],.1)
     bay(shop,start,end,.18)
-    photo(g,33,start,end,3.54,h,[93,58,293,210,135,310],.1)
+    repairs(g,'nails',start,end,3.54,h,[298,221,939,655,477,978],.1)
     // The oblique shot of 32 includes the full pink shop next door.
-    // Keep the existing upper storey where foliage hides the parapet.
-    photo(g,33,end,w,-.05,4.45,[211,266,404,276,282,386],.1)
+    // Match the reconstructed brickwork to the lintel above the sign.
+    photo(g,33,end,w,-.05,3.55,[211,299,404,276,311,386],.16)
+    repairs(g,'nails',end,w,3.55,h,[655,290,950,872,495,996],.16)
   })
   // Rectified May 2026 textures already licensed and bundled with the
   // original survey. The panorama had taken precedence on both walls.
@@ -261,6 +271,9 @@ export function churchRow(town,render){
   })
   wall('30-399511383-0',(g,w,h)=>{
     parade(g,26,0,w,-.04,h,[115,87,366,268,148,362],.11)
+    // Keep the survey's letting notice and door, clear the tree and bins.
+    repairs(g,'wallis',0,w,h*.288,h,[115,87,286,268,148,299],.127)
+    repairs(g,'wallis',w*.68,w,-.04,h*.24,[235,313,365,268,314,362],.2)
   })
   wall('34-399511386-3',(g,w,h)=>{
     // View 20 is too oblique to resolve the lane. The two windows

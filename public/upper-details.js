@@ -72,7 +72,12 @@ export function upperDetails(town,render){
   // This is the brick return, separate from the white ATM frontage.
   wall('45-474390621-1',(g,w,h)=>{
     dormer(g,.445*w,h+.78,1.55,.64)
-    photo(g,'natwest',0,w,0,h,[37,1,632,670,10,632,1,634],.085)
+    photo(g,'natwest',0,w,0,h*.64,[24,228,632,657,234,632,1,634],.085)
+    // Repeat the clear sash pair on the same storey behind the canopy.
+    for(const x of [0,.48]){
+      photo(g,'natwest',x*w,(x+.48)*w,h*.64,h,[44,17,228,348,23,231,34,338],.085)
+    }
+    photo(g,'natwest',w*.96,w,h*.64,h,[322,22,230,346,23,231],.085)
     for(const x of [.16,.38,.605,.82]){
       block(g,chalk,w*x,h*.184,.132,w*.153,.10,.22)
     }

@@ -7,6 +7,8 @@ export function marketRow(town,render){
   const today=new T.Group()
   today.name='46–52 High Street'
   town.add(today)
+  const repaired=surveyPanels('/repairs/',{market:[900,600]},render)
+  const salon=surveyPanels('/photos/',{highst48:[973,467]},render)
   const panel=surveyPanels('/row46/',{46:[900,600],52:[900,600]},render)
   const renderWall=new T.MeshStandardMaterial({color:0xe5dfd1})
   const lead=new T.MeshStandardMaterial({color:0x57514b})
@@ -58,12 +60,19 @@ export function marketRow(town,render){
     const eaves=7.68-g.position.y
     // Follow the pavement at the threshold and level the roof across
     // all three meshes. Match the sign edges at each photographic join.
-    const strip=(photo,l,r,coords)=>panel(g,photo,w*l,w*r,-.05,eaves,coords,.085)
+    const strip=(photo,l,r,coords)=>(photo==='market'?repaired:panel)(g,photo,w*l,w*r,-.05,eaves,coords,.085)
     if(id.startsWith('36')){
-      strip(52,0,.82,[128,196,534,416,204,535])
+      strip(52,0,.70,[128,196,534,374,203,535])
+      strip('market',.70,.75,[374,203,535,391,203,535])
+      strip(52,.75,.82,[391,203,535,416,204,535])
       strip(52,.82,1,[416,204,535,478,206,536])
     }else if(id.startsWith('37-399511389')){
-      strip(52,0,.73,[478,206,536,614,213,538])
+      strip(52,0,.35,[478,206,536,543,209,537])
+      strip('market',.35,.73,[543,209,537,614,213,538])
+      // The lettering behind the road sign is legible from another angle.
+      salon(g,'highst48',0,w*.73,eaves*.342,eaves*.513,[504,215,296,680,215,296],.155)
+      // Use photographed glazing in place of an invented door notice.
+      salon(g,'highst48',w*.505,w*.68,eaves*.059,eaves*.328,[595,302,427,656,302,427],.156)
       strip(52,.73,1,[614,213,538,664,215,538])
     }else{
       // The second angle sees behind the lamp and flag at Chocolate Box.

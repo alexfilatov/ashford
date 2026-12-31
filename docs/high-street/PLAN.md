@@ -208,3 +208,10 @@ Each camera faces one original wall perpendicularly. A metre has the same scale 
 - 89 High Street records now include 37 initial reconstructions, 51 partial and one blocked. Alignment checks do not verify occupancy, survey dimensions or photographic freshness. Glass reflections, foliage and street signs still obscure details including the market row at tile 65. Tile 95 shows a vehicle at the edge of a brick wall. Neither is evidence that the building leans.
 
 For each of the 100 main tiles we measured near-horizontal line segments in the true-aspect render using OpenCV’s line segment detector. We ignored the outer six pixels and segments shorter than 21 pixels or steeper than a 1 in 4 gradient. The mean absolute angle of the length-weighted median line per tile fell from 0.76° to 0.25° (no detected lines counted as zero). This measures visible image alignment, not survey accuracy.
+
+## 31 December 2026 · Obstruction removal and shop checks
+
+- Applied [ten photographic repairs](REPAIRS.md) in Today. Checked the joins in straight-on views, including the doorway at 50, the upper windows at 30 and the boundary between the bank and Mann. Used neighbouring sash windows on the same NatWest wall for an obscured pair. Removed a repeated Momo Kingdom logo and moved trim off the KFC sign.
+- The older photograph at 50 reads Camise Hair Salon. The May 2026 view matches the orange design but the sign is partly hidden. Confirm current trading name before changing the directory.
+- Searched for newer front views of 7–9, 11, 70–72, 74–76 and 78. No dated, reusable replacement found for these units. At 7–9 the branch listing conflicts with marketing evidence. The model keeps the photographed KFC sign pending a site check. Existing signs at 70–72, 74–76 and 78 are illustrations.
+- Priority field shots are the full front, fascia and adjacent entrances at those addresses. Save the capture date and permission to use each image. AI repairs do not count towards current-photo sign-off.

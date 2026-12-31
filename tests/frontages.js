@@ -403,7 +403,7 @@ test('lower High Street shares photos across bays and keeps the crest in both ve
 })
 
 import {marketRow} from '../public/row46.js'
-test('46–52 has three dormers, shares two photos and stops before the next unit',t=>{
+test('46–52 has three dormers, shares survey and repaired photos and stops before the next unit',t=>{
   const town=new T.Group(),urls=[]
   t.mock.method(T.TextureLoader.prototype,'load',url=>{
     urls.push(url)
@@ -420,7 +420,8 @@ test('46–52 has three dormers, shares two photos and stops before the next uni
   town.add(roof)
   const today=marketRow(town,()=>{})
   assert.equal(today.children.length,4)
-  assert.equal(urls.length,2)
+  assert.equal(urls.length,4)
+  assert.ok(urls.includes('/repairs/market.jpg'))
   for(const url of urls)assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
   for(const wall of today.children.slice(0,3)){
     const windows=wall.children.filter(m=>m.material.map&&m.geometry.attributes.position.getZ(0)<0)
@@ -621,9 +622,17 @@ test('Boots uses a single canopy level and only the lower Bank Street entrance',
 })
 
 test('remaining shop details fit the model and have finite texture coordinates',t=>{
-  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const repairs=[]
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    if(url.startsWith('/repairs/')){
+      repairs.push(url)
+      assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+    }
+    return new T.Texture()
+  })
   const details=streetDetails(surveyModel(),()=>{})
-  assert.equal(details.children.length,37)
+  assert.deepEqual(repairs.sort(),['barber','cex','kamsons','kaspa','mann','truck'].map(id=>'/repairs/'+id+'.jpg'))
+  assert.equal(details.children.length,38)
   for(const front of details.children){
     const bounds=new T.Box3().setFromObject(front).getSize(new T.Vector3())
     assert.ok(bounds.length()>1&&bounds.length()<35,front.name)

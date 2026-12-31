@@ -7,6 +7,8 @@ import {surveyPanels} from './survey-panels.js'
 export function streetDetails(town,render){
   const {today,build,wall}=frontageTools(town,'High Street shop details')
   const stone=0xd2ccbe,white=0xe6e4dc,steel=0xa6a7a2,lead=0x454548,iron=0x232526,wood=0x46362e
+  // Reconstructed pixels are documented in docs/high-street/REPAIRS.md.
+  const repairs=surveyPanels('/repairs/',{kamsons:[1,1],kaspa:[1,1],cex:[1,1],barber:[1,1],truck:[1,1],mann:[1904,826]},render)
   const pictures=surveyPanels('/photos/',{
     highst51:[1,1],highst53:[1,1],highst55:[1,1],cakebox:[1,1]
   },render)
@@ -49,30 +51,25 @@ export function streetDetails(town,render){
   })
   // Matching canted bays flank the Park Mall arch.
   for(const [id,l,r] of [['10-1496409904-0',166,397],['12-1496409904-4',134,365]]){
-    build(id,(p,bar)=>{
+    build(id,(p,bar,sx,sy,g)=>{
+      if(id==='12-1496409904-4'){
+        // Stop before the generated health posters. Use the survey below.
+        repairs(g,'kamsons',0,525*sx,138*sy,475*sy,[0,0,.7,1,0,.7],.095)
+        p(410,337,525,475,.18,46,343,127,470)
+        bar(262,336,.16,524,4,.24,lead)
+        return
+      }
       bar((l+r)/2,154,.29,r-l,6,.39,stone)
       bar((l+r)/2,202,.29,r-l,7,.44,lead)
       for(const x of [l+32,r-71])bar(x,77,.38,6,151,.12,white)
       bar(262,234,.185,520,5,.31,lead)
-      if(l===166){
-        p(331,404,520,475,.174,319,321,415,390)
-        for(const x of [62,166,251,383,472])bar(x,388,.139,7,170,.158,iron)
-      }else{
-        p(421,341,525,475,.179,46,343,127,470)
-        for(const x of [45,146,222,369,468])bar(x,401,.15,8,143,.16,white)
-      }
+      p(331,404,520,475,.174,319,321,415,390)
+      for(const x of [62,166,251,383,472])bar(x,388,.139,7,170,.158,iron)
     })
   }
   build('14-857781599-0',(p,bar,sx,sy,g)=>{
-    // Keep the white house over the door distinct from the brick bay.
-    p(38,347,148,475,.167,172,351,237,467)
-    p(31,265,148,346,.25,151,271,207,339)
-    p(28,134,135,262,.215,122,155,139,261)
-    p(342,132,519,265,.217,365,136,515,262)
-    sign(g,sx,sy,37,270,324,338,.36,'CeX   •   EXCHANGE','#921d24','white',74)
-    bar(338,344,.203,8,251,.16,0x902325)
-    bar(182,240,.32,133,5,.36,white)
-    for(const x of [69,161,239,324,398,486])bar(x,402,.195,6,142,.18,0x902325)
+    repairs(g,'cex',0,sx*525,0,sy*475,[0,0,1,1,0,1],.08)
+    bar(148,246,.23,123,4,.29,white)
   })
 
   // Lloyds. The chamfered entrance, two street elevations and the ATM
@@ -182,7 +179,7 @@ export function streetDetails(town,render){
   build('37-1496414461-0',(p,bar,sx,sy,g)=>{
     // Rounded end lights and fluted centre from Iain Crump's architectural
     // reference (Geograph 1194393). Do not import historic signage.
-    bar(147,145,.132,293,290,.24,0xe1dfd6)
+    bar(147,115,.132,293,230,.24,0xe1dfd6)
     for(const y of [70,182]){
       for(const x of [47,107,177,244]){
         const bay=x===47||x===244
@@ -196,20 +193,10 @@ export function streetDetails(town,render){
       }
     }
     for(let i=0;i<7;i++)bar(129+i*4,114,.25,1.8,214,.058,stone)
-    bar(146,258,.226,292,58,.232,white)
-    sign(g,sx,sy,32,231,264,285,.348,'HSBC','#f3f1e9','#202631',106)
-    p(0,289,290,475,.154,2,294,186,471)
-    p(177,290,246,475,.176,106,293,175,469)
-    p(245,290,283,475,.18,257,294,281,423)
-    for(const x of [13,63,112,160,210,256,290])bar(x,376,.185,10,191,.326,white)
-    bar(148,289,.19,293,9,.324,white)
-    bar(298,357,.176,5,233,.242,stone)
-    bar(410,297,.225,225,32,.134,0x17284c)
-    p(301,282,523,314,.301,296,281,512,313)
-    p(378,169,393,475,.175,350,168,365,471)
-    bar(410,282,.192,224,5,.195,lead)
-    for(const x of [306,348,391,433,476,518])bar(x,377,.132,2,128,.125,steel)
-    bar(412,443,.14,219,7,.224,lead)
+    // Keep the architectural survey above the bank. The inferred windows
+    // in the repair do not match the fluted centre or rounded bays.
+    repairs(g,'mann',0,sx*293,0,sy*246,[29,367,814,1042,367,814],.16)
+    repairs(g,'mann',sx*293,sx*525,0,sy*475,[1045,0,812,1902,0,812],.14)
   })
   // May 2026 includes the narrow white shop next to McDonald's. Finish
   // at its right pier so the market row's roof stays on its own parcel.
@@ -224,20 +211,11 @@ export function streetDetails(town,render){
     for(const x of [367,479,520])bar(x,385,.195,4,175,.19,white)
     bar(443,12,.16,164,8,.29,stone)
   })
-  // Sweeney's is largely hidden by a delivery van. Reconstruct only the
-  // observed opening and repeat the dark glazing at the edge of no. 40.
   build('39-546433833-0',(p,bar,sx,sy,g)=>{
-    p(0,0,204,245,.217,319,0,517,245)
-    p(223,115,354,238,.185,352,122,488,238)
-    bar(108,274,.212,216,55,.25,wood)
-    sign(g,sx,sy,3,251,210,298,.342,'SWEENEY’S BARBERS','#543c30','#f3e4c8',82)
-    for(const [l,r] of [[0,79],[79,137],[137,234]])p(l,301,r,475,.15,235,307,291,466)
-    bar(108,388,.173,56,164,.095,iron)
-    p(86,318,131,408,.227,241,312,284,393)
-    bar(125,407,.249,2,17,.048,stone)
-    for(const x of [4,79,137,211,320,408,513])bar(x,390,.18,5,172,.184,iron)
-    for(const x of [56,158,267,419])bar(x,244,.144,74,5,.232,stone)
-    bar(365,307,.185,304,5,.282,lead)
+    // Retain the original Soundcraft lettering beyond the van.
+    repairs(g,'barber',0,525*sx,237.5*sy,475*sy,[0,0,.5,1,0,.5],.086)
+    repairs(g,'barber',0,225*sx,0,237.5*sy,[0,.5,1,225/525,.5,1],.086)
+    bar(225,354,.19,6,240,.25,iron)
   })
   build('40-546433833-0',(p,bar)=>{
     // 36 has a dedicated entrance under the right side of the jeweller's
@@ -296,6 +274,8 @@ export function streetDetails(town,render){
     for(const x of [77,237,419])bar(x,184,.123,61,5,.19,white)
   })
   build('47-1342069044-0',(p,bar)=>{
+    // The full Momo logo is already visible on the neighbouring wall.
+    p(0,190,100,281,.27,79,140,92,200)
     bar(218,193,.276,350,7,.538,lead)
     for(const x of [110,213,316])bar(x,96,.363,7,106,.102,lead)
     for(const x of [48,212,331,454])bar(x,391,.129,8,161,.16,iron)
@@ -303,9 +283,13 @@ export function streetDetails(town,render){
   })
   build('48-1342069043-0',(p,bar)=>{
     for(const x of [166,369])bar(x,112,.136,x===166?184:79,6,.202,stone)
-    bar(384,297,.148,7,353,.232,lead)
+    bar(410,363,.148,5,221,.232,lead)
     for(const x of [42,131,215,269,339,473])bar(x,397,.133,4,150,.111,iron)
     bar(192,260,.176,359,7,.266,iron)
+  })
+  build('53-354283637-0',(p,bar,sx,sy,g)=>{
+    repairs(g,'truck',0,sx*525,0,sy*475,[0,0,1,1,0,1],.09)
+    bar(262,352,.11,524,2,.13,lead)
   })
   build('48-474390622-2',(p,bar)=>{
     // The first 29 percent are already surveyed separately.
@@ -340,10 +324,16 @@ export function streetDetails(town,render){
     for(const x of [4,139,266,395,518])bar(x,417,.133,5,108,.121,iron)
     bar(519,163,.176,12,310,.256,steel)
   },start)
-  build('52-380788641-2',(p,bar)=>{
-    bar(341,309,.167,366,7,.253,lead)
-    for(const x of [153,222,338,483])bar(x,393,.169,8,160,.196,iron)
-    for(const y of [103,164,226])bar(338,y,.13,374,4,.15,steel)
+  build('52-380788641-2',(p,bar,sx,sy,g)=>{
+    // Exclude the invented wayfinding board. Continue the striped fascia
+    // and seating from the unobstructed right-hand display.
+    const patch=(l,r,b,t,u,v,U,V)=>repairs(g,'kaspa',l*sx,r*sx,b*sy,t*sy,[u,v,V,U,v,V],.092)
+    patch(0,525,159,475,0,0,1,.666)
+    patch(0,157,0,159,0,.666,.3,1)
+    patch(157,344,131,159,.387,.666,.652,.714)
+    patch(157,344,0,131,.663,.714,.99,1)
+    patch(344,525,0,159,.655,.666,1,1)
+    for(const x of [157,344,518])bar(x,395,.169,7,159,.196,iron)
   })
   const charity=wall('51-380788640-0')
   build('51-380788640-0',(p,bar,sx,sy,g)=>{
