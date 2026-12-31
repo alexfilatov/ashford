@@ -713,3 +713,38 @@ test('the market row keeps every sample between the fascia and eaves',t=>{
     for(let i=stride;i<position.count;i++)assert.ok(position.getY(i)<position.getY(i-stride),id)
   }
 })
+
+import {modelBytes,download,streamFronts} from '../public/model-loader.js'
+
+test('a partial High Street download retries and accepts an already decoded model',async t=>{
+  const zipped=readFileSync('public/ashford.glbz')
+  const glb=await modelBytes(new Uint8Array(zipped).buffer)
+  const requests=[]
+  t.mock.method(console,'warn',()=>{})
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    requests.push(options.cache)
+    return new Response(requests.length===1?glb.slice(0,24):glb)
+  })
+  const result=await download('/ashford.glbz',async r=>modelBytes(await r.arrayBuffer()))
+  assert.deepEqual(requests,['default','reload'])
+  assert.deepEqual(Buffer.from(result),gunzipSync(zipped))
+})
+
+test('High Street geometry can load while a shop photo is still pending',t=>{
+  const manager=new T.LoadingManager()
+  let finish,texture,frames=0
+  t.mock.method(T.ImageLoader.prototype,'load',(url,done)=>{finish=done})
+  const pixel={getContext:()=>({fillRect(){}})}
+  globalThis.document={createElement:()=>pixel}
+  try{streamFronts(manager,()=>frames++)}finally{delete globalThis.document}
+  assert.equal(manager.getHandler('blob:embedded'),null)
+  manager.getHandler('street/shop.jpg').load('/street/shop.jpg',value=>{texture=value})
+  assert.equal(texture.image,pixel)
+  const photo={width:400,height:300}
+  let released=false
+  texture.addEventListener('dispose',()=>{released=true})
+  finish(photo)
+  assert.equal(released,true)
+  assert.equal(texture.image,photo)
+  assert.equal(frames,1)
+})

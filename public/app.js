@@ -1,3 +1,4 @@
+import {download,modelBytes,streamFronts} from './model-loader.js'
 import {streetDetails} from './street-details.js'
 import {retailFronts} from './retail-fronts.js'
 import {landmarks} from './landmarks.js'
@@ -39,11 +40,20 @@ const legacy=new URLSearchParams(location.search).has('legacy')
 $("#versions").hidden=legacy
 let updateStreets,area,focusPoint,photos,crowd,marks
 const limits=legacy?[100,56]:[212,108]
-const dataset=legacy?null:await fetch('/places.json').then(r=>r.json())
-// The street still works without the business details.
-const trade=legacy?{businesses:[]}:await fetch('/businesses.json').then(r=>r.json()).catch(e=>{console.error('Business details did not load',e);return {businesses:[]}})
+// Neither directory should block the 3D scene.
+const dataset={places:[]}
+const trade={businesses:[]}
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
-renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+const compact=matchMedia('(pointer:coarse)').matches||navigator.deviceMemory<=4
+renderer.setPixelRatio(Math.min(devicePixelRatio,compact?1.5:2))
+canvas.addEventListener('webglcontextlost',()=>{
+  hint.textContent='Restoring the 3D view…'
+})
+canvas.addEventListener('webglcontextrestored',()=>{
+  renderer.shadowMap.needsUpdate=true
+  if(town){tips();redraw()}
+  else hint.textContent='Loading High Street…'
+})
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.08,1200)
@@ -52,7 +62,7 @@ sun.position.set(-135,280,165)
 sun.castShadow=true
 Object.assign(sun.shadow.camera,{left:-245,right:245,top:215,bottom:-215,near:1,far:720})
 sun.shadow.camera.updateProjectionMatrix()
-sun.shadow.mapSize.set(3072,3072)
+sun.shadow.mapSize.setScalar(compact?1536:3072)
 sun.shadow.normalBias=.085
 sun.shadow.bias=-.00025
 const ambient=new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85)
@@ -575,13 +585,23 @@ function tick(now){
 }
 resize()
 // The High Street is stored compressed, which halves the download.
+let pendingRender=false
+function redraw(){
+  if(pendingRender)return
+  pendingRender=true
+  requestAnimationFrame(()=>{
+    pendingRender=false
+    render()
+  })
+}
 const load=async()=>{
-  const r=await fetch(legacy?'/legacy.glb':'/ashford.glbz')
-  if(!r.ok)throw Error()
-  const file=legacy?r:new Response(r.body.pipeThrough(new DecompressionStream('gzip')))
-  // Only Commons photos have painted twins. Street panoramas load directly.
-  const manager=new T.LoadingManager().setURLModifier(url=>legacy?url:url.replace('/photos/','/oil/'))
-  return new GLTFLoader(manager).parseAsync(await file.arrayBuffer(),'/')
+  const file=await download(legacy?'/legacy.glb':'/ashford.glbz',async r=>modelBytes(await r.arrayBuffer()))
+  const manager=new T.LoadingManager()
+  if(!legacy){
+    manager.setURLModifier(url=>url.replace('/photos/','/oil/'))
+    streamFronts(manager,redraw)
+  }
+  return new GLTFLoader(manager).parseAsync(file,'/')
 }
 load().then(model=>{
   town=model.scene
@@ -636,7 +656,7 @@ load().then(model=>{
     oilAll(town)
     const builders=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,
       churchRow,cornerFronts,upperDetails,landmarks,retailFronts,streetDetails]
-    currentFronts.push(...builders.map(build=>build(town,render)).filter(Boolean))
+    currentFronts.push(...builders.map(build=>build(town,redraw)).filter(Boolean))
     // Hidden Today geometry must not intercept clicks on future shops.
     for(const row of currentFronts)row.raycast=()=>row.visible
     showDepth=elevationDepth(town,currentFronts)
@@ -659,7 +679,7 @@ load().then(model=>{
     setupSearch()
     checkWalk()
     if(!sharedIdea&&new URLSearchParams(location.search).has('design')&&!selected)design()
-    marks=shopMarks(scene,trade.businesses,floor,free,town)
+    if(trade.businesses.length)marks=shopMarks(scene,trade.businesses,floor,free,town)
     if(new URLSearchParams(location.search).has('propose'))hint.textContent='Tap a building or the street to place your idea'
     const review=new URLSearchParams(location.search).get('review')
     if(review&&sessionStorage.owner)photos.review(review)
@@ -669,13 +689,29 @@ load().then(model=>{
     $('#search').placeholder='Wider map unavailable'
     hint.textContent='High Street only · Reload to retry the wider map'
   })
-}).catch(()=>hint.textContent='Model unavailable. Reload to try again.')
+}).catch(error=>{
+  console.error('High Street failed to start',error)
+  $('#load-error').showModal()
+})
+if(!legacy)download('/places.json',r=>r.json()).then(data=>{
+  Object.assign(dataset,data)
+  $('#street').hidden=false
+  refreshSearch?.()
+}).catch(error=>console.warn('Place names did not load',error))
+if(!legacy)download('/businesses.json',r=>r.json()).then(data=>{
+  Object.assign(trade,data)
+  if(area){
+    refreshSearch?.()
+    marks=shopMarks(scene,trade.businesses,floor,free,town)
+    redraw()
+  }
+}).catch(error=>console.warn('Business details did not load',error))
 
 function locationText([x,_,z]){
   const shop=shopAt(trade.businesses,x,z)
   if(shop)return 'At '+shop.name
   const near=dataset.places.map(p=>[Math.hypot(x-p.point[0],z-p.point[1]),p]).sort((a,b)=>a[0]-b[0])[0]
-  return near[0]<15?'Near '+near[1].name:'Grid E '+Math.round(601030+x)+' N '+Math.round(142805-z)
+  return near?.[0]<15?'Near '+near[1].name:'Grid E '+Math.round(601030+x)+' N '+Math.round(142805-z)
 }
 const views={
   'County Square':[-134,-35,-136,-27,-.16],
@@ -711,6 +747,7 @@ if(legacy){
     arrive(x,z,X,Z,select.value==='St Mary’s'?-.3:select.value==='Fountain'?.26:views[select.value][4]??0)
     select.value=''
   }
+  $('#street').hidden=true
   $('#street').onclick=()=>{
     const [a,b,c]=dataset.ref
     const {x,z}=walking?eye:target
@@ -719,6 +756,7 @@ if(legacy){
     $('#street').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+lat+','+lon+'&heading='+heading+'&pitch='+(walking?-pitch*180/Math.PI:0)
   }
 }
+let refreshSearch
 function setupSearch(){
   const input=$('#search'),matches=$('#matches')
   const names=new Map(Object.entries(area.names))
@@ -728,16 +766,21 @@ function setupSearch(){
     const [p,q]=[normal(place.name),normal(shop.name)]
     return p&&Math.hypot(place.point[0]-shop.point[0],place.point[1]-shop.point[1])<20&&(p.includes(q)||q.includes(p))
   }
-  for(const p of dataset.places){
-    const label=[p.name,p.address].filter(Boolean).join(' · ')
-    if(!names.has(label))names.set(label,p.point)
+  let entries
+  refreshSearch=()=>{
+    for(const p of dataset.places){
+      const label=[p.name,p.address].filter(Boolean).join(' · ')
+      if(!names.has(label))names.set(label,p.point)
+    }
+    entries=Array.from(names,([label,point])=>({label,point,key:normal(label)}))
+      .filter(e=>!trade.businesses.some(s=>doubles({name:e.label.split(' · ')[0],point:e.point},s)))
+    for(const shop of trade.businesses){
+      const label=[shop.name,shop.address].filter(Boolean).join(' · ')
+      entries.push({label,point:shop.point,key:normal(label),shop})
+    }
+    if(document.activeElement===input&&input.value)input.oninput?.()
   }
-  const entries=Array.from(names,([label,point])=>({label,point,key:normal(label)}))
-    .filter(e=>!trade.businesses.some(s=>doubles({name:e.label.split(' · ')[0],point:e.point},s)))
-  for(const shop of trade.businesses){
-    const label=[shop.name,shop.address].filter(Boolean).join(' · ')
-    entries.push({label,point:shop.point,key:normal(label),shop})
-  }
+  refreshSearch()
   function visit({label,point:[x,z],shop}){
     closePanel()
     reset()
@@ -866,7 +909,11 @@ $('#near').onclick=$('#far').onclick=e=>{
   atlas()
 }
 window.addEventListener('resize',()=>{if($('#atlas').open)atlas()})
-const visitor=localStorage.visitor ||= crypto.randomUUID()
+function visitorId(){
+  try{return localStorage.visitor ||= crypto.randomUUID()}
+  catch{return crypto.randomUUID()}
+}
+const visitor=visitorId()
 let mode='',busy=false,revision=0,online=false
 function notify(message){
   $('#status').hidden=!message

@@ -1,5 +1,5 @@
 import {mkdirSync,copyFileSync} from 'node:fs'
-for(const path of ['build/three.module.js','build/three.core.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/utils/BufferGeometryUtils.js','LICENSE']){
+for(const path of ['build/three.module.js','build/three.core.js','examples/jsm/libs/fflate.module.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/utils/BufferGeometryUtils.js','LICENSE']){
   const dest='public/vendor/'+path
   mkdirSync(dest.slice(0,dest.lastIndexOf('/')),{recursive:true})
   copyFileSync('node_modules/three/'+path,dest)

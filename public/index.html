@@ -43,9 +43,11 @@
 </dialog>
 <script>
 // Runs before the model loads, so that there is something to read meanwhile.
-if(!localStorage.welcomed&&!location.search){
+let welcomed=false
+try{welcomed=localStorage.welcomed}catch{}
+if(!welcomed&&!location.search){
   const welcome=document.querySelector('#welcome')
-  welcome.addEventListener('close',()=>localStorage.welcomed='1')
+  welcome.addEventListener('close',()=>{try{localStorage.welcomed='1'}catch{}})
   welcome.showModal()
 }
 </script>
@@ -62,5 +64,18 @@ if(!localStorage.welcomed&&!location.search){
 <canvas aria-label="Tap the map to jump there"></canvas><div id="stops"></div>
 </dialog>
 <div id="status" role="status" hidden></div>
-<script type="module" src="/app.js"></script>
+<dialog id="load-error" aria-labelledby="load-title">
+<h2 id="load-title">High Street couldn’t load</h2>
+<p>Check your connection and try again.</p>
+<button class="cta" type="button">Reload High Street</button>
+</dialog>
+<script type="module">
+const failure=document.querySelector('#load-error')
+failure.querySelector('button').onclick=()=>location.reload()
+import('/app.js').catch(error=>{
+  console.error('Failed to start the 3D view',error)
+  if(/webgl/i.test(error.message))failure.querySelector('p').textContent='The 3D view needs WebGL 2. Try enabling hardware acceleration or opening the site in another browser.'
+  failure.showModal()
+})
+</script>
 </body></html>
