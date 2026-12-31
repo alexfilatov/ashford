@@ -56,7 +56,7 @@ export function upperDetails(town,render){
   // window heads and the two narrow lights at either end of the row.
   wall('22-857781600-1',(g,w,h)=>{
     photo(g,'madeleine',0,w,h*.364,h,[33,3,284,568,4,281],.082)
-    block(g,chalk,w/2,h*.55,.135,w,.105,.29).rotation.z=g.userData.grade
+    block(g,chalk,w/2,h*.55,.135,w,.105,.29)
     for(const x of [.195,.397,.598,.801]){
       block(g,chalk,w*x,h*.708,.118,.10,h*.40,.21)
     }
@@ -66,15 +66,15 @@ export function upperDetails(town,render){
   wall('16-380936907-6',(g,w,h)=>{
     photo(g,'woolworths',0,w,h*.381,h,[3,2,469,1020,1,467],.078)
     for(const x of [.19,.805])block(g,chalk,w*x,h*.676,.11,.14,h*.45,.20)
-    block(g,lead,w*.499,h*.452,.105,w*.624,.096,.23).rotation.z=g.userData.grade
+    block(g,lead,w*.499,h*.452,.105,w*.624,.096,.23)
   })
   // 18–20. The four tall bank windows are visible in the 2025 view.
   // This is the brick return, separate from the white ATM frontage.
   wall('45-474390621-1',(g,w,h)=>{
     dormer(g,.445*w,h+.78,1.55,.64)
-    photo(g,'natwest',0,w,0,h,[1,1,632,670,10,632],.085)
+    photo(g,'natwest',0,w,0,h,[37,1,632,670,10,632,1,634],.085)
     for(const x of [.16,.38,.605,.82]){
-      block(g,chalk,w*x,h*.184+w*x*g.userData.grade,.132,w*.153,.10,.22)
+      block(g,chalk,w*x,h*.184,.132,w*.153,.10,.22)
     }
   })
   // The Cake Box dormer is visible in the July 2025 street photograph.
@@ -108,9 +108,8 @@ export function upperDetails(town,render){
     map.anisotropy=8
     const sign=new T.Mesh(new T.PlaneGeometry(w*.564,h*.16),new T.MeshBasicMaterial({map}))
     sign.position.set(w*.282,h*.562,.235)
-    sign.rotation.z=g.userData.grade
     g.add(sign)
-    block(g,lead,w*.282,h*.562,.11,w*.564,h*.16,.236).rotation.z=g.userData.grade
+    block(g,lead,w*.282,h*.562,.11,w*.564,h*.16,.236)
   })
   town.add(today)
   return today

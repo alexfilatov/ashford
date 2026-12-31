@@ -190,9 +190,21 @@ The mobile review showed prompts from shops behind the walker. Restricted the ne
 
 Reviewed the remaining 41 records. All 88 now have a first geometry pass, including shared buildings. The Today column has 36 initial reconstructions awaiting field checks, 51 partial records and one blocked record. None has final sign-off. The 34 linked, unmatched and boundary records are tracked separately.
 
-Compare the [earlier model](review/pre41.jpg), [revised Today](review/last41.jpg) and [existing Possible future](review/future41.jpg) with the [37-panel address index](review/remaining.csv). These square renders stretch each panel for inspection. Several addresses share a panel and some buildings turn corners. See [imagery credits](../../public/sources.html). The shared bow at 61 and the extra curved return at 108–110 are outside these sheets.
-
+The original 37-panel square sheets have been superseded by the 31 December review. See [imagery credits](../../public/sources.html).
 - Reworked the corner fascia, Lloyds entrances, timber bays, bank piers, Northdown House glazing and the DEBRA frontage. Trim depth, hidden panes and replacement lettering are estimates. Some trees, pedestrians and older shop signs remain in the source photographs.
 - Added separate search and picking for the upstairs entrance at 36. Check the recess width in person. At 61/61A the listed building has a shared bow. A dedicated 61A entrance is still unconfirmed.
 - At 78 the food inspection supports the fishmonger. Its sign needs a current photograph. Possible future retains the earlier Shoe Zone design pending review. Check the KFC letting conflict, the boundary at 108–110 and the doors at 43–49.
 - Build and 59 tests passed. Inspected the two views separately. No new field photography qualified for sign-off. Future redesign remains pending verified Today elevations.
+
+### 31 December 2026 · Photographic alignment
+
+[Before](review/pre41.jpg) · [Revised Today](review/last41.jpg) · [Future comparison](review/future41.jpg) · [Additional returns](review/returns.jpg) · [Index and model dimensions](review/remaining.csv)
+
+Each camera faces one original wall perpendicularly. A metre has the same scale horizontally and vertically within each tile. Grey margins preserve proportions. The 100 main tiles cover 97 street panels and three timber shop walls. The extra sheet covers 15 further photo meshes. Compare tile numbers using the index, especially for the timber shops. The cameras crop at original wall boundaries, so dormers, shared upper floors and roofs can extend beyond the frame. Trees were hidden for the elevation review.
+
+- Corrected perspective weighting, aligned the photographed jambs and confined the paving slope to the plinth. Kept the upper floors, fascias and dormers level. Checked both modes, including returns. Also screened all 163 side-street source images for tilted lines. Only selected images needed individual adjustments.
+- Fixed overlapping North Street textures on the Lloyds return. Reprojected the paired bays at Connells and the ATM from Tilman2007’s May 2026 views of number 75. The lane at 2 Middle Row previously repeated the High Street windows. Its brick return is estimated.
+- [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1071085) groups 19 and 19A. Added the missing address and a hipped roof using the existing footprint. The ridge height and access to 19A require a field check.
+- 89 High Street records now include 37 initial reconstructions, 51 partial and one blocked. Alignment checks do not verify occupancy, survey dimensions or photographic freshness. Glass reflections, foliage and street signs still obscure details including the market row at tile 65. Tile 95 shows a vehicle at the edge of a brick wall. Neither is evidence that the building leans.
+
+For each of the 100 main tiles we measured near-horizontal line segments in the true-aspect render using OpenCV’s line segment detector. We ignored the outer six pixels and segments shorter than 21 pixels or steeper than a 1 in 4 gradient. The mean absolute angle of the length-weighted median line per tile fell from 0.76° to 0.25° (no detected lines counted as zero). This measures visible image alignment, not survey accuracy.

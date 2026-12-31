@@ -106,13 +106,48 @@ export function churchRow(town,render){
     photo(g,75,split,w,3.55,7.17,[145,112,213,342,164,227],.1)
     photo(g,75,split,w,7.17,h,[145,60,112,342,162,164],.1)
   })
+  // At 77 the two first-floor bays and the display below project
+  // independently. Use the close view only for the agent's doorway.
+  wall('26-1496411217-14',(g,w,h)=>{
+    const mid=w/2,head=h*.40,glass=h*.32
+    photo(g,75,0,w,head,h,[346,70,200,459,116,211],.12)
+    photo(g,76,0,mid,0,glass,[321,108,278,477,118,263],.14)
+    photo(g,75,0,mid,glass,head,[351,199,218,411,206,223],.19)
+    photo(g,75,mid,w,glass,head,[414,206,224,462,211,229],.19)
+    photo(g,75,mid,w,0,glass,[412,223,280,460,229,275],.14)
+    box(g,plaster,mid,glass/2,.19,.16,glass,.32)
+    for(const f of [.25,.75]){
+      box(g,plaster,w*f,head,.31,w*.33,.11,.65)
+      box(g,plaster,w*f,h*.68,.31,w*.33,.10,.65)
+    }
+    box(g,dark,mid,h,.12,w,.13,.32)
+  })
+  // No. 19/19A, Historic England 1071085. The GLB ends in a flat
+  // slab. Use the surveyed rear corners and an estimated ridge height.
+  wall('45-1342069048-0',(g,w,h)=>{
+    const e=h+.11,r=e+1.84
+    const a=[0,e,0],b=[w,e,0],c=[w+.32,e,-7.43],d=[.09,e,-7.74]
+    const l=[3.2,r,-3.79],u=[w-3.04,r,-3.79]
+    const points=[a,b,u,a,u,l,b,c,u,c,d,l,c,l,u,d,a,l]
+    const roof=new T.BufferGeometry()
+    roof.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3))
+    roof.setAttribute('uv',new T.Float32BufferAttribute(points.flatMap(([x,y,z],i)=>
+      (i>=6&&i<9)||i>=15?[z,1000+x]:[x,1000-z]),2))
+    roof.setAttribute('color',new T.Float32BufferAttribute(points.flatMap(()=>[.17,.106,.071]),3))
+    roof.computeVertexNormals()
+    const hip=new T.Mesh(roof,town.getObjectByName('Roofs').material)
+    hip.name='19 and 19A hipped roof'
+    g.add(hip)
+    box(g,plaster,w/2,h,.09,w,.22,.31)
+    box(g,dark,w/2,e,.16,w,.08,.19)
+  })
   wall('45-474390623-2',(g,w,h)=>{
     photo(g,18,0,w,-.04,3.73,[36,231,459,317,250,459],.09)
     photo(g,18,0,w,3.73,h,[47,82,231,290,108,250],.09)
     box(g,plaster,w/2,h,.02,w,.13,.24)
     slope(town,g,w,h+.06,h+1.54,0,2.35)
     for(const [u,x] of [[.22,108],[.5,167],[.78,225]]){
-      const at=w*u,base=h+.27-at*g.userData.grade
+      const at=w*u,base=h+.27
       box(g,plaster,at,h+.72,-1.1,1.08,1.06,1.63)
       box(g,dark,at,h+1.27,-1.1,1.16,.08,1.8)
       photo(g,18,at-.52,at+.52,base,base+.92,[x,53+u*23,78+u*23,x+33,56+u*23,81+u*23],-.27)
@@ -156,7 +191,7 @@ export function churchRow(town,render){
   })
   wall('49-444573122-1',(g,w,h)=>{
     hotel(g,'county',0,w,-.05,h,[0,0,627,1075,0,627],.09)
-    box(g,plaster,w/2,.94*h,.1,w,.1,.13).rotation.z=g.userData.grade
+    box(g,plaster,w/2,.94*h,.1,w,.1,.13)
   })
   const parade=surveyPanels('/parade/',{
     1:[480,320],3:[320,480],16:[480,320],20:[480,320],26:[320,480],4:[480,320],6:[480,320],8:[480,320],
@@ -168,13 +203,13 @@ export function churchRow(town,render){
     // Retain the existing reverse views where the distant shops
     // occupy fewer than 50 pixels in these reference previews.
     ['30-4533731-11',8,[189,71,300],[316,134,289]],
-    ['29-4533731-7',6,[90,140,260],[175,108,275]],
+    ['29-4533731-7',6,[90,141,261],[175,106,273]],
     ['27-4533731-7',6,[175,108,275],[392,14,313]],
     ['25-4533731-7',4,[151,129,293],[359,58,310]],
-    ['32-4533731-9',8,[66,111,284],[115,79,295]]
+    ['32-4533731-9',8,[68,111,284],[117,79,295,64,113]]
   ])wall(id,(g,w,h)=>{
     parade(g,p,0,w,-.06,h,[...left,...right],.08)
-    box(g,plaster,w/2,h,.04,w,.12,.27).rotation.z=g.userData.grade
+    box(g,plaster,w/2,h,.04,w,.12,.27)
   })
   wall('35-399511380-1',(g,w,h)=>{
     parade(g,1,0,w,-.05,2.81,[61,225,272,374,228,296],.12)
@@ -195,7 +230,7 @@ export function churchRow(town,render){
   wall('35-399511380-0',(g,w,h)=>{
     // The tile-hung wall above the passage faces the lane. The original
     // pale shop image belonged around the corner on the other side.
-    passage(g,1,0,w*.77,.39*h,h,[353,130,284,440,121,282],.09)
+    passage(g,1,0,w*.77,.39*h,h,[351,128,282,438,124,285,356,443],.09)
     parade(g,19,w*.77,w,.39*h,h,[159,138,284,216,161,299],.09)
     passage(g,1,0,w,0,.39*h,[331,298,371,425,294,345],.075)
     box(g,dark,w/2,.39*h,.11,w,.12,.22)
@@ -208,7 +243,7 @@ export function churchRow(town,render){
   wall('34-399511386-2',(g,w,h)=>{
     parade(g,21,0,w,-.05,h,[249,92,307,401,95,305],.1)
     for(const x of [.33,.72]){
-      const at=w*x,base=h+.24-at*g.userData.grade
+      const at=w*x,base=h+.24
       box(g,plaster,at,h+.72,-.8,1.1,1.12,1.96)
       const px=x<.5?294:350
       parade(g,21,at-.51,at+.51,base,base+.93,[px,69,86,px+20,69,86],.2)
@@ -221,17 +256,30 @@ export function churchRow(town,render){
   }
   wall('32-399511385-0',(g,w,h)=>{
     parade(g,16,0,.37*w,-.04,h,[91,93,278,170,81,284],.12)
-    parade(g,16,.37*w,w,-.04,h,[170,122,284,304,111,291],.12)
+    parade(g,16,.37*w,w,-.04,h,[170,124,286,304,110,290],.12)
     box(g,dark,w*.685,h*.49,.3,w*.63,.14,.6)
   })
   wall('30-399511383-0',(g,w,h)=>{
-    parade(g,26,0,w,-.04,h,[115,100,379,268,137,351],.11)
+    parade(g,26,0,w,-.04,h,[115,87,366,268,148,362],.11)
   })
   wall('34-399511386-3',(g,w,h)=>{
-    parade(g,20,0,w,-.04,h,[161,149,271,206,91,278],.09)
+    // View 20 is too oblique to resolve the lane. The two windows
+    // face High Street, so continue the visible brick up to the corner.
+    const surface=new T.PlaneGeometry(w*.79,h+.04)
+    const {position,uv}=surface.attributes
+    for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w*.79,uv.getY(i)*h)
+    const color=new T.Color(0x89513d)
+    surface.setAttribute('color',new T.Float32BufferAttribute(Array.from({length:position.count},()=>color.toArray()).flat(),3))
+    const brick=new T.Mesh(surface,town.getObjectByName('Walls').material)
+    brick.position.set(w*.395,h/2-.02,.09)
+    g.add(brick)
+    parade(g,21,w*.79,w,-.04,h,[244,103,304,265,96,305],.09)
   })
   wall('34-399511390-2',(g,w,h)=>{
-    parade(g,23,0,w,-.05,h,[64,119,282,244,46,303],.1)
+    // Photo 20 shows the full green shopfront. Separate its sloping
+    // head from the upstairs view so the sign stays level.
+    parade(g,20,0,w,-.05,h*.42,[205,215,281,426,179,307],.1)
+    parade(g,23,0,w,h*.42,h,[67,119,210,246,46,188,64,243],.1)
   })
   if(town.getObjectByName('Walls')){
     const coffee=new T.Group()

@@ -29,7 +29,7 @@ export function highStreet89(town,render){
   const cream=0xfffaf0,stone=0xbfb7aa,black=0x242225,glass=0x211e1e
   const blocks=[]
   function trim(color,x,y,z,width,height,depth,angle=0,yaw=0){
-    blocks.push([color,x,y+g.userData.grade*x,z,width,height,depth,angle,yaw])
+    blocks.push([color,x,y,z,width,height,depth,angle,yaw])
   }
   // Repeat one clear sash pair vertically across the eight positions.
   // Use plain render between storeys so the diagonal wire is not repeated.
@@ -82,7 +82,7 @@ export function highStreet89(town,render){
     }
     // Raised individual letters on the render, above the cornice.
     const sign=new T.Mesh(new T.PlaneGeometry(3.04,.355),letters)
-    sign.position.set(mid,base-.215+g.userData.grade*mid,.085)
+    sign.position.set(mid,base-.215,.085)
     g.add(sign)
     trim(black,mid,.205,.245,r-l-.11,.41,.46)
     trim(cream,mid,.435,.26,r-l-.09,.09,.48)

@@ -23,7 +23,8 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 16 High Street | Imperial China | Updated, check on site | Confirm parapet hidden by foliage. |
 | 17 High Street | The Best Connection | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 18–20 High Street | NatWest | Updated, check on site | Cash machines only. Check the bank entrance and height of the roof. |
-| 19 High Street | The Gorge | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 19 High Street | The Gorge | Partial model, photo needed | Check the estimated ridge height, two side doors and upper windows in a current full elevation. |
+| 19A High Street |  | Partial model, photo needed | Confirm which flanking doorway serves 19A. Photograph fanlights and the shared roof. |
 | 21 High Street | Kevin & Pink’s Nail Bar | Updated, check on site | Check bay dimensions and roof angle |
 | 22 High Street | The Glass House | Partial model, photo needed | Obtain a leaf-off view of both upper floors, bar entrance and separate right doorway. |
 | 23 High Street | The Fountain | Updated, check on site | Check bay dimensions and roof angle |
@@ -44,7 +45,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 40 High Street | Soundcraft Hi-Fi | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 42 High Street | Sweeney’s | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 43 High Street |  | Partial model, photo needed | Locate the door between HSBC and Mann and confirm whether 43 has independent access. |
-| 44 High Street | Bella Vida Hair sign | Partial model, photo needed | Check the sign alongside McDonald’s after the March letting notice. |
+| 44 High Street | Bella Vida Hair sign | Partial model, photo needed | May shows a letting board beneath the Bella Vida fascia. Check for a new tenant and take a straight view. |
 | 45–47 High Street | Mann | Partial model, photo needed | Check number 49 separately and photograph the area behind foliage. |
 | 46 High Street | McDonald’s | Updated, check on site | Check entrance without pedestrian and confirm cornice height |
 | 48 High Street | Chocolate Box | Updated, check on site | Check window join and railing against front-on view |
@@ -59,7 +60,7 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 59 High Street | Welfare Massage Centre | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 60 High Street | Santander | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 61 High Street | Rosewell’s Tattoo Studio | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 61A High Street |  | Entrance unconfirmed | Find the separate entrance, if any. Do not duplicate the tattoo shop. |
+| 61A High Street |  | Entrance unconfirmed | Check both sides of 61 for access. The shared bow does not establish a separate entrance. |
 | 62 High Street | Ladbrokes | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 63 High Street |  | Updated, check on site | Confirm current use and measure the timber gable and projection. |
 | 64 High Street | Iceland | Partial model, photo needed | Measure the setback and confirm the current shop sign from inside the passage. |
@@ -75,10 +76,10 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 73A High Street | Craving House | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
 | 74–76 High Street | Caffè M | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
 | 75 High Street | Ability Plus | Updated, check on site | Check depth, eaves, adjoining edges and the reverse view on site. |
-| 77 High Street | Connells | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 77 High Street | Connells | Updated, check on site | Check bay projection and fascia angle from across the street. |
 | 78 High Street | Ashford Fresh and Frozen Quality Fish | Partial model, photo needed | Photograph the fishmonger fascia and glazing and review the Shoe Zone proposal in Future. |
 | 80 High Street | Tesco Express | Partial model, photo needed | Check upper window slope, left entry and ATM from beside the bandstand. |
-| 81 High Street | Lloyds Bank | Partial model, photo needed | Obtain a dated full elevation and readable shop sign with neighbouring doors. |
+| 81 High Street | Lloyds Bank | Partial model, photo needed | Photograph the North Street entrance and upper storeys. May photograph covers the ATM only. |
 | 82–86 High Street | B&M | Partial model, photo needed | Get a straight view of the fascia centre, both door sets and current grille without the lamp. |
 | 83 High Street | Kokoro | Updated, check on site | Check corner cutback and side base dimensions |
 | 85 High Street | Pickwick | Updated, check on site | Verify roof depth and entrance recess before sign-off |
@@ -130,6 +131,6 @@ Address and business names are search hints. Check signs and door numbers on sit
 | 03-1278881115-8 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
 | 04-r13378414-15 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
 | 10-1496409904-6 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
-| 34-399511386-3 |  | Updated, check on site | Verify the partial view of the narrow return beside 2 Middle Row from inside the lane. |
+| 34-399511386-3 |  | Partial model, photo needed | Photograph the lane wall independently of the two-window street front. Brickwork is estimated. |
 | 42-444769363-1 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |
 | 53-354283637-0 |  | Partial model, photo needed | Identify the return or frontage and obtain a dated wide view. |

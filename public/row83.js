@@ -72,7 +72,7 @@ export function surveyedRow(town,render){
   // Fascia caps cover the shallow reveals where the glazing steps back.
   const aqua=new T.MeshStandardMaterial({color:0x47898d})
   for(const y of [4.21,5.10]){
-    block(today,aqua,k/2,y+.03,.064,k,.065,.101).rotation.z=Math.atan(.14/width)
+    block(today,aqua,k/2,y+.03,.064,k,.065,.101)
   }
   block(today,cream,2,2.81,.065,.09,2.83,.11)
   block(today,cream,7.25,2.81,.065,.075,2.83,.1)

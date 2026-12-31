@@ -623,7 +623,7 @@ test('Boots uses a single canopy level and only the lower Bank Street entrance',
 test('remaining shop details fit the model and have finite texture coordinates',t=>{
   t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
   const details=streetDetails(surveyModel(),()=>{})
-  assert.equal(details.children.length,38)
+  assert.equal(details.children.length,37)
   for(const front of details.children){
     const bounds=new T.Box3().setFromObject(front).getSize(new T.Vector3())
     assert.ok(bounds.length()>1&&bounds.length()<35,front.name)
@@ -632,5 +632,75 @@ test('remaining shop details fit the model and have finite texture coordinates',
       const uv=m.geometry?.attributes.uv
       if(uv)assert.ok(uv.array.every(v=>v>=0&&v<=1),front.name)
     })
+  }
+})
+
+import {surveyPanels} from '../public/survey-panels.js'
+import {sideStreets} from '../public/side-streets.js'
+
+test('oblique photos allocate more pixels to the near half and keep lintels level',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const group=new T.Group()
+  group.userData.grade=.05
+  const panel=surveyPanels('/',{1:[300,200]},()=>{})
+  for(const [crop,mid] of [
+    [[0,0,200,300,50,150],2/3],
+    [[0,50,150,300,0,200],1/3]
+  ]){
+    const mesh=panel(group,1,0,8,0,5,crop)
+    const {position,uv}=mesh.geometry.attributes
+    assert.ok(Math.abs(uv.getX(16)-mid)<1e-6)
+    assert.equal(position.getY(0),position.getY(32))
+    assert.ok(Math.abs(position.getY(position.count-1)-.4)<1e-6)
+    for(let i=0;i<position.count;i++){
+      if(position.getY(i)>1.3)assert.equal(position.getY(i),position.getY(i-i%33))
+    }
+  }
+})
+
+test('North Street photos start beyond the Lloyds return and keep windows upright on slopes',async t=>{
+  const town=surveyModel()
+  const data=JSON.parse(readFileSync('public/side-streets/walls.json'))
+  t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>data}))
+  await sideStreets(town,(x,z)=>.01*x+.01*z,()=>{})
+  assert.equal(town.getObjectByName('Survey-61-171'),undefined)
+  const next=town.getObjectByName('Survey-60-172')
+  const width=next.children[0].geometry.parameters.width
+  assert.ok(Math.abs(width-6.2)<.03)
+  for(const g of town.children.filter(m=>m.isGroup)){
+    const geom=g.children[0].geometry
+    const {position,uv}=geom.attributes
+    assert.ok(uv.array.every(v=>v>=0&&v<=1))
+    const n=geom.parameters.widthSegments
+    assert.equal(position.getY(0),position.getY(n))
+    assert.equal(position.getY(n+1),position.getY(2*n+1))
+  }
+})
+
+test('Connells and Lloyds share a level fascia with separate bays',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const town=surveyModel(),row=churchRow(town,()=>{})
+  elevationDepth(town,[row])(true)
+  const wall=row.getObjectByName('Survey-Photostreet-26-1496411217-14')
+  const upper=wall.children[0].geometry.attributes.position
+  for(const half of [0,1]){
+    let projection=0
+    for(let i=0;i<upper.count;i++)if(Math.floor(upper.getX(i)/6.17)===half)
+      projection=Math.max(projection,upper.getZ(i))
+    assert.ok(projection>.45)
+  }
+  const roof=row.getObjectByName('19 and 19A hipped roof')
+  assert.ok(roof.geometry.attributes.normal.array.every(Number.isFinite))
+})
+
+test('the market row keeps every sample between the fascia and eaves',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const row=marketRow(surveyModel(),()=>{})
+  for(const id of ['36-399511381-3','37-399511389-0','37-399511379-0']){
+    const group=row.getObjectByName('Survey-Photostreet-'+id)
+    const panel=group.children[0].geometry
+    const {position}=panel.attributes
+    const stride=panel.parameters.widthSegments+1
+    for(let i=stride;i<position.count;i++)assert.ok(position.getY(i)<position.getY(i-stride),id)
   }
 })

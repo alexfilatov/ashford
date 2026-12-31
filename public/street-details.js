@@ -78,11 +78,10 @@ export function streetDetails(town,render){
   // Lloyds. The chamfered entrance, two street elevations and the ATM
   // next to Connells have different orientations.
   build('18-849785172-5',(p,bar,sx,sy,g)=>{
-    p(0,410,362,475,.181,369,421,520,466)
-    p(105,15,169,251,.202,244,14,302,246)
-    p(176,0,209,411,.207,295,0,325,412)
+    p(0,413,365,475,.181,363,433,519,474)
+    p(104,0,174,253,.202,242,0,312,253)
+    p(105,303,174,410,.169,244,303,313,410)
     sign(g,sx,sy,1,262,184,298,.29,'LLOYDS BANK','#dad7ca','#135740',97)
-    p(104,303,173,420,.169,453,309,521,416)
     for(const x of [44,145,276,382,485])bar(x,239,.151,52,5,.196,stone)
     bar(262,269,.171,525,7,.21,stone)
     bar(262,304,.168,525,5,.225,stone)
@@ -103,15 +102,6 @@ export function streetDetails(town,render){
     bar(243,105,.211,130,10,.31,stone)
     bar(262,293,.184,525,6,.32,stone)
   })
-  build('26-1496411217-14',(p,bar)=>{
-    bar(350,269,.26,145,7,.38,white)
-    bar(350,126,.27,145,8,.41,white)
-    for(const x of [254,287,391,467])bar(x,401,.151,7,138,.17,white)
-    bar(338,431,.173,92,60,.244,iron)
-    p(295,403,382,458,.304,287,406,377,458)
-    bar(121,284,.204,219,6,.255,0x98291c)
-  })
-
   // The October 2026 food inspection identifies the fishmonger at 78.
   // Keep the original door, recess and cash-desk glazing. Cover shoe ads.
   build('20-857781600-1',(p,bar,sx,sy,g)=>{
@@ -166,7 +156,9 @@ export function streetDetails(town,render){
   // The timber-framed shops use the original project photos rather than
   // the small painted copies. Keep each shop below its existing eaves.
   for(const [id,rail] of [['highst55',194],['highst53',213],['highst51',202]])build(id,(p,bar,sx,sy,g)=>{
-    const front=pictures(g,id,0,sx*525,0,sy*475,[0,0,1,1,0,1],.246,8)
+    const crop=id==='highst53'?[.061,0,1,1,0,1,0,.969]:
+      id==='highst55'?[0,0,1,.969,0,1,.003,1]:[0,0,.961,1,.038,1]
+    const front=pictures(g,id,0,sx*525,0,sy*475,crop,.246,8)
     delete front.userData.surveyPanel
     const pos=front.geometry.attributes.position
     for(let i=0;i<pos.count;i++){

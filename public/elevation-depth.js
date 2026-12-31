@@ -63,13 +63,27 @@ function cuts(start,end,divisions,features){
   return [...values].sort((a,b)=>a-b).filter((f,i,a)=>!i||f-a[i-1]>.00001||f===1)
 }
 
-// A survey patch has regular rows but its UVs are perspective-corrected.
-// Interpolate between those samples, never across the neighbouring shop.
+// Measured rise/run of cornices and jambs in the original panoramas.
+// Resample inside the wall texture so adjoining shops never bleed across.
+const alignment={
+  '02-1153855991-3':[-.052,0],
+  '02-r13378414-14':[.034,0],
+  '04-r13378414-15':[.01,-.026],
+  '09-r13378414-18':[.048,0],
+  '17-857781600-1':[-.088,0],
+  '18-849785172-5':[.019,0],
+  '19-849785172-6':[-.026,-.012],
+  '20-857781600-1':[-.045,0],
+  '42-444769364-0':[-.019,0]
+}
+// Interpolate only within each perspective-corrected survey patch.
 function shape(mesh,field,bounds,world){
   const {position:p,uv}=mesh.geometry.attributes
   const {left,right,top,bottom}=bounds
   const cols=world?1:mesh.geometry.parameters.widthSegments
   const rows=world?1:mesh.geometry.parameters.heightSegments
+  const [rise,lean]=world&&alignment[mesh.name.slice(12)]||[0,0]
+  const dx=lean*(bottom-top)/(right-left),dy=rise*(right-left)/(bottom-top)
   const samples=[]
   if(world){
     for(let i=0;i<uv.count;i++){
@@ -77,7 +91,8 @@ function shape(mesh,field,bounds,world){
     }
     samples.sort((a,b)=>a[0]-b[0])
   }
-  const xx=cuts(left,right,Math.max(cols,samples.length-1),field.xs),yy=cuts(top,bottom,rows,field.ys)
+  const xx=cuts(left,right,Math.max(cols,samples.length-1),field.xs)
+  const yy=cuts(top,bottom,rows,world?[...field.ys,world.height-1.2]:field.ys)
   const g=new T.PlaneGeometry(1,1,xx.length-1,yy.length-1)
   const pos=g.attributes.position,tex=g.attributes.uv
   const color=new T.BufferAttribute(new Float32Array(pos.count*3),3)
@@ -91,8 +106,10 @@ function shape(mesh,field,bounds,world){
       const base=group.position
       const f=u*(samples.length-1),j=Math.floor(f)
       const pavement=samples.length?mix(samples[j][1],samples[Math.ceil(f)][1],f-j):base.y+group.userData.grade*x
-      pos.setXYZ(i,base.x+x*cs+d*sn,mix(base.y+height,pavement,v),base.z-x*sn+d*cs)
-      tex.setXY(i,.002+.996*u,v)
+      pos.setXYZ(i,base.x+x*cs+d*sn,base.y+height-y+(pavement-base.y)*clamp(1-(height-y)/1.2),base.z-x*sn+d*cs)
+      const s=u*(1-Math.abs(dx))+Math.abs(dx)/2+dx*(v-.5)
+      const t=v*(1-Math.abs(dy))+Math.abs(dy)/2+dy*(u-.5)
+      tex.setXY(i,.002+.996*s,t)
     }else{
       const a=Math.min(cols-1,Math.floor(u*cols)),b=Math.min(rows-1,Math.floor(v*rows))
       const j=b*(cols+1)+a,k=j+cols+1,du=u*cols-a,dv=v*rows-b

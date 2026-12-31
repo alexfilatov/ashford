@@ -58,12 +58,7 @@ export function marketRow(town,render){
     const eaves=7.68-g.position.y
     // Follow the pavement at the threshold and level the roof across
     // all three meshes. Match the sign edges at each photographic join.
-    const strip=(photo,l,r,coords)=>{
-      const mesh=panel(g,photo,w*l,w*r,-.05,eaves,coords,.085)
-      const p=mesh.geometry.attributes.position
-      for(let i=0;i<p.count;i++)if(p.getY(i)>eaves/2)p.setY(i,eaves)
-      mesh.geometry.computeVertexNormals()
-    }
+    const strip=(photo,l,r,coords)=>panel(g,photo,w*l,w*r,-.05,eaves,coords,.085)
     if(id.startsWith('36')){
       strip(52,0,.82,[128,196,534,416,204,535])
       strip(52,.82,1,[416,204,535,478,206,536])
@@ -87,7 +82,7 @@ export function marketRow(town,render){
     const height=span>1.5?1.72:1.22
     box(g,renderWall,x,eaves+.46+height/2,-1.39,span,height,1.93)
     box(g,lead,x,eaves+.46+height,-1.39,span+.16,.09,2.12)
-    const base=eaves+.56-x*g.userData.grade
+    const base=eaves+.56
     panel(g,52,x-span/2,x+span/2,base,base+height-.12,window,-.41)
   }
   const restaurant=frame(town,'Photostreet-38-399511377-0',today)

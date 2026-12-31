@@ -16,17 +16,27 @@ export function surveyPanels(folder,size,render){
     }
     return maps.get(id)
   }
-  return function panel(parent,id,l,r,base,top,[x,y,Y,X,t,Tb],depth=.045,rows=1){
+  return function panel(parent,id,l,r,base,top,[x,y,Y,X,t,Tb,bottomX=x,bottomRight=X],depth=.045,rows=1){
     const [w,h]=size[id]
-    const g=new T.PlaneGeometry(1,1,32,rows)
+    // The nearer edge occupies more pixels per metre. The projected
+    // midpoint must therefore lie closer to the shorter (far) edge.
+    const leftHeight=Y-y,rightHeight=Tb-t
+    const grade=base<.5 ? parent.userData.grade||0 : 0
+    const oblique=leftHeight!==rightHeight||x!==bottomX||X!==bottomRight
+    const g=new T.PlaneGeometry(1,1,32,Math.max(rows,grade||oblique?8:1))
     const {position,uv}=g.attributes
     for(let i=0;i<uv.count;i++){
       const u=uv.getX(i),v=uv.getY(i)
-      const f=u*(Tb-t)/((1-u)*(Y-y)+u*(Tb-t))
+      const f=u*leftHeight/((1-u)*rightHeight+u*leftHeight)
       const left=Y+(y-Y)*v,right=Tb+(t-Tb)*v
-      uv.setXY(i,(x+(X-x)*f)/w,1-(left+(right-left)*f)/h)
+      // Optional bottom x coordinates follow the jambs in tilted shots.
+      const lx=bottomX+(x-bottomX)*v,rx=bottomRight+(X-bottomRight)*v
+      uv.setXY(i,(lx+(rx-lx)*f)/w,1-(left+(right-left)*f)/h)
       const at=l+(r-l)*u
-      position.setXYZ(i,at,(base+v*(top-base))+(parent.userData.grade||0)*at,depth)
+      // Fit only the plinth to the pavement. Carrying the street
+      // gradient through the upper floors tilts every lintel and sill.
+      const height=base+v*(top-base)
+      position.setXYZ(i,at,height+grade*at*Math.max(0,1-(height-base)/1.2),depth)
     }
     const mesh=new T.Mesh(g,material(id))
     mesh.userData.surveyPanel=true

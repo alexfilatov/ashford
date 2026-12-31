@@ -53,7 +53,7 @@ export function lowerStreet(town,render){
       const m=panel(g,id,l,r,sign,eave,corners,.06,48)
       const p=m.geometry.attributes.position
       for(let i=0;i<p.count;i++){
-        const x=p.getX(i),y=p.getY(i)-x*g.userData.grade
+        const x=p.getX(i),y=p.getY(i)
         const inset=Math.min(x-l-bay[0],r-x-bay[1],(y-sign-.09)*3,(6.08-y)*3)
         p.setZ(i,.06+T.MathUtils.clamp(inset,0,.39))
       }
@@ -63,10 +63,10 @@ export function lowerStreet(town,render){
     upper(23,w*.35,w,[20,181,451,252,37,405],[2.51,.58])
     // The older survey cut the two upper storeys off at the neighbouring
     // cornice. Return the taller elevation into the measured ridge.
-    const top=eave+(w/2)*g.userData.grade
+    const top=eave
     box(g,lime,w/2,top-.96,-.11,w,1.92,.295)
     for(const [y,d,t,mat] of [[0,.32,.18,lime],[.12,.37,.075,slate]]){
-      box(g,mat,w/2,top+y,.02,w+.09,t,d).rotation.z=g.userData.grade
+      box(g,mat,w/2,top+y,.02,w+.09,t,d)
     }
     const ridge=12.12,run=2.43
     // Overlap the scan slightly on both sides of its uneven ridge.
@@ -113,7 +113,7 @@ export function lowerStreet(town,render){
     const upper=panel(g,31,0,w,sign,h,[58,203,365,662,186,355],.075,32)
     const p=upper.geometry.attributes.position
     for(let i=0;i<p.count;i++){
-      const x=p.getX(i),y=p.getY(i)-x*g.userData.grade
+      const x=p.getX(i),y=p.getY(i)
       for(const [l,r] of [[.1,.285],[.704,.905]]){
         if(x>l*w&&x<r*w){
           p.setZ(i,.075+Math.min(.43,x-l*w,r*w-x,(y-sign)*2,(h-y)*2))
@@ -121,14 +121,14 @@ export function lowerStreet(town,render){
       }
     }
     upper.geometry.computeVertexNormals()
-    const top=h+w*g.userData.grade/2
-    box(g,slate,w/2,top,.05,w,.11,.32).rotation.z=g.userData.grade
+    const top=h
+    box(g,slate,w/2,top,.05,w,.11,.32)
     slope(town,g,w,top+.06,top+1.58,-.08,3.54)
     for(const [u,window] of [[.239,[182,158,194,234,157,194]],[.53,[350,155,191,400,154,190]],[.811,[516,148,181,575,146,180]]]){
       const x=u*w
       box(g,lime,x,top+.81,-1.5,1.29,1.03,2.1)
       box(g,slate,x,top+1.35,-1.5,1.44,.09,2.29)
-      const y=top+.37-x*g.userData.grade
+      const y=top+.37
       panel(g,31,x-.62,x+.62,y,y+.945,window,-.44)
     }
   }
