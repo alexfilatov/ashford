@@ -719,7 +719,7 @@ function locationText([x,_,z]){
 }
 const views={
   'County Square':[-134,-35,-136,-27,-.16],
-  'Tank Memorial':[-183.4,-110.3,-176.2,innerWidth<750?-112.47:-115.22,-.09],
+  'Tank Memorial':[-183.4,-110.3,-176.2,innerWidth<750?-113.3:-115.22,-.09],
   'Jay’s Soul Food':[-183,-105.5,innerWidth<750?-187.24:-185,-114,-.115],
   'Bandstand':[-101,-23,-85.25,-17.96],
   'Kings Parade':[-73,-21,-52,-12],
