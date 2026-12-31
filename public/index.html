@@ -66,13 +66,20 @@ if(!welcomed&&!location.search){
 <div id="status" role="status" hidden></div>
 <dialog id="load-error" aria-labelledby="load-title">
 <h2 id="load-title">High Street couldn’t load</h2>
-<p>Check your connection and try again.</p>
+<p>The viewer couldn’t start. Please reload the page.</p>
+<details><summary>Error details</summary><samp style="overflow-wrap:anywhere"></samp></details>
 <button class="cta" type="button">Reload High Street</button>
 </dialog>
 <script type="module">
 const failure=document.querySelector('#load-error')
 failure.querySelector('button').onclick=()=>location.reload()
-import('/app.js').catch(error=>{
+import('/vendor/viewer.js').catch(error=>{
+  // Only retry transport failures. Re-running a partially initialised app
+  // would attach a second renderer and duplicate event listeners.
+  if(!/dynamically imported|importing a module|module script|loading module|load failed/i.test(error.message))throw error
+  return import('/app.js')
+}).catch(error=>{
+  failure.querySelector('samp').textContent='viewer · '+error.name+' · '+error.message
   console.error('Failed to start the 3D view',error)
   if(/webgl/i.test(error.message))failure.querySelector('p').textContent='The 3D view needs WebGL 2. Try enabling hardware acceleration or opening the site in another browser.'
   failure.showModal()

@@ -21,13 +21,13 @@ export async function modelBytes(buffer){
   return buffer
 }
 
-export async function download(url,decode){
+export async function download(url,decode,retryUrl=url){
   for(let attempt=0;attempt<2;attempt++){
     const controller=new AbortController()
     const timer=setTimeout(()=>controller.abort(),attempt?60000:30000)
     try{
-      const response=await fetch(url,{signal:controller.signal,cache:attempt?'reload':'default'})
-      if(!response.ok)throw Error(url+' returned '+response.status)
+      const response=await fetch(attempt?retryUrl:url,{signal:controller.signal,cache:attempt?'reload':'default'})
+      if(!response.ok)throw Error((attempt?retryUrl:url)+' returned '+response.status)
       return await decode(response)
     }catch(error){
       if(attempt)throw error

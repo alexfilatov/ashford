@@ -9,3 +9,15 @@ for(const path of ['build/three.module.js','build/three.core.js','examples/jsm/l
 import {writeFileSync} from 'node:fs'
 const name=process.env.CONTEXT==='production'?'ashford-ideas':'ashford-preview'
 writeFileSync('store-name.js', "export const storeName = '"+name+"'\n")
+
+// Keep local edits live. On Netlify one self-contained module avoids mixed
+// versions and failed imports across the viewer's many static dependencies.
+import {build} from 'esbuild'
+import {readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+if(process.env.CONTEXT){
+  await build({entryPoints:['public/app.js'],bundle:true,format:'esm',target:'es2020',
+    minifySyntax:true,minifyWhitespace:true,outfile:'public/vendor/viewer.js'})
+}else writeFileSync('public/vendor/viewer.js',"import '../app.js'\n")
+// An independent URL and encoding for clients that can't load the gzip file.
+writeFileSync('public/vendor/ashford.glb',gunzipSync(readFileSync('public/ashford.glbz')))

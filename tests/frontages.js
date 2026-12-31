@@ -722,11 +722,11 @@ test('a partial High Street download retries and accepts an already decoded mode
   const requests=[]
   t.mock.method(console,'warn',()=>{})
   t.mock.method(globalThis,'fetch',async(url,options)=>{
-    requests.push(options.cache)
+    requests.push([url,options.cache])
     return new Response(requests.length===1?glb.slice(0,24):glb)
   })
-  const result=await download('/ashford.glbz',async r=>modelBytes(await r.arrayBuffer()))
-  assert.deepEqual(requests,['default','reload'])
+  const result=await download('/ashford.glbz',async r=>modelBytes(await r.arrayBuffer()),'/vendor/ashford.glb')
+  assert.deepEqual(requests,[['/ashford.glbz','default'],['/vendor/ashford.glb','reload']])
   assert.deepEqual(Buffer.from(result),gunzipSync(zipped))
 })
 

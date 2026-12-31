@@ -594,8 +594,11 @@ function redraw(){
     render()
   })
 }
+let loadingStep='download'
 const load=async()=>{
-  const file=await download(legacy?'/legacy.glb':'/ashford.glbz',async r=>modelBytes(await r.arrayBuffer()))
+  const file=await download(legacy?'/legacy.glb':'/ashford.glbz',async r=>modelBytes(await r.arrayBuffer()),
+    legacy?'/legacy.glb':'/vendor/ashford.glb')
+  loadingStep='decode'
   const manager=new T.LoadingManager()
   if(!legacy){
     manager.setURLModifier(url=>url.replace('/photos/','/oil/'))
@@ -604,6 +607,7 @@ const load=async()=>{
   return new GLTFLoader(manager).parseAsync(file,'/')
 }
 load().then(model=>{
+  loadingStep='render'
   town=model.scene
   town.updateMatrixWorld(true)
   if(!legacy){
@@ -695,7 +699,14 @@ load().then(model=>{
   })
 }).catch(error=>{
   console.error('High Street failed to start',error)
-  $('#load-error').showModal()
+  const failure=$('#load-error')
+  failure.querySelector('p').textContent={
+    download:'The model download failed twice. Check your connection and retry.',
+    decode:'The browser couldn’t read the 3D model. Please reload the page.',
+    render:'The model downloaded, but the 3D scene couldn’t start. Try another browser.'
+  }[loadingStep]
+  failure.querySelector('samp').textContent=loadingStep+' · '+error.name+' · '+error.message
+  failure.showModal()
 })
 if(!legacy)download('/places.json',r=>r.json()).then(data=>{
   Object.assign(dataset,data)
