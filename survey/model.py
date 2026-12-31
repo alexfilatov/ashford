@@ -202,6 +202,8 @@ for i,(id,c) in enumerate(buildings):
 fronts=defaultdict(list)
 places=[]
 for name,p,street,num in data['shops']:
+ if name=='Totally Wicked' and hypot(p[0]+181.87,p[1]+92.77)<1:
+  name,street,num='Bronzone','New Street','1'
  point=Point(p)
  near=[i for i,(_,c) in enumerate(buildings) if Polygon(c).distance(point)<.2]
  candidates=[e for e in edges if e[0] in near] or edges

@@ -764,3 +764,37 @@ test('New Street has two dedicated buildings and an open tank shelter across the
     assert.equal(readFileSync('public/new-street/'+id+'.jpg').readUInt16BE(0),0xffd8)
   }
 })
+
+import {castleRow} from '../public/castle.js'
+
+test('Castle Street panels wrap the five corner facets with valid survey coordinates',t=>{
+  const root=new T.Group(),sources=[]
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    sources.push(url)
+    assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+    return new T.Texture()
+  })
+  const group=(parent,x,y,z,angle)=>{
+    const g=new T.Group()
+    parent.add(g)
+    g.position.set(x,y,z)
+    g.rotation.y=angle
+    return g
+  }
+  const noop=()=>{}
+  castleRow(root,(x,z)=>3+z*.002,noop,{group,box:noop,face:noop,beam:noop},new T.Texture())
+  assert.equal(new Set(sources).size,6)
+  const corner=root.children.filter(g=>g.children.length===2)
+  assert.equal(corner.length,5)
+  root.traverse(mesh=>{
+    if(!mesh.userData.surveyPanel)return
+    const {position,uv}=mesh.geometry.attributes
+    assert.ok(position.array.every(Number.isFinite))
+    assert.ok(uv.array.every(v=>v>=0&&v<=1))
+  })
+  const {places}=JSON.parse(readFileSync('public/places.json'))
+  assert.equal(places.find(p=>p.name==='Bronzone').address,'1 New Street')
+  const {names}=JSON.parse(readFileSync('public/tiles/district.json'))
+  assert.ok(names['Bronzone · 1 New Street'])
+  assert.ok(!names['Totally Wicked'])
+})

@@ -303,6 +303,8 @@ export async function district(town,original,render){
   }
   const root=new T.Group(),tiles=new Map(),cells=new Map(),material=wallMaterial()
   newStreet(root,floor,render)
+  data.names["Super Pizza · 3–5 New Street"]=[-189.45,-98.08]
+  data.names["Durbar · 7 New Street"]=[-194.74,-101.08]
   data.names["Jay’s Soul Food · 12 New Street"]=[-187.05,-111.91]
   data.names["By the Tank Café · 8 New Street"]=[-175.72,-124.95]
   root.add(terrainMesh(data,floor))

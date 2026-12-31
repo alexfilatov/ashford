@@ -53,6 +53,7 @@ def index(t,p):
  address=' '.join(filter(None,[t.get('addr:housenumber'),street,t.get('addr:postcode')]))
  name=t.get('name','') if any(k in t for k in ['railway','building','amenity','leisure','tourism','highway','shop','office','historic','place','public_transport']) else ''
  label=' · '.join(filter(None,[name,address]))
+ if name=='Totally Wicked' and p.distance(Point(-181.87,-92.77))<1:label='Bronzone · 1 New Street'
  if label and len(label)<145:
   pos=[round(p.x,2),round(p.y,2)]
   if label not in names or p.distance(centre)<Point(names[label]).distance(centre):names[label]=pos

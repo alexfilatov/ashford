@@ -729,6 +729,7 @@ function locationText([x,_,z]){
   return near?.[0]<15?'Near '+near[1].name:'Grid E '+Math.round(601030+x)+' N '+Math.round(142805-z)
 }
 const views={
+  'Castle Street':[-168,-99,-179,-93,innerWidth<750?-.04:-.11],
   'County Square':[-134,-35,-136,-27,-.16],
   'Tank Memorial':[-183.4,-110.3,-176.2,innerWidth<750?-113.3:-115.22,-.09],
   'Jay’s Soul Food':[-183,-105.5,innerWidth<750?-187.24:-185,-114,-.115],
@@ -750,7 +751,7 @@ const views={
   'Valerie’s':[93,16.4,90.9,25.54,-.13],
   'Lower High Street':[176,22,130,24]
 }
-const landmarkLinks=new Map([['tank','Tank Memorial'],['jays','Jay’s Soul Food']])
+const landmarkLinks=new Map([['castle','Castle Street'],['tank','Tank Memorial'],['jays','Jay’s Soul Food']])
 let pendingLandmark=landmarkLinks.get(new URLSearchParams(location.search).get('place'))
 if(legacy){
   $('#lookup').hidden=$('#extent').hidden=$('#places').hidden=true

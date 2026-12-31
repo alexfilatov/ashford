@@ -1,3 +1,4 @@
+import {castleRow} from './castle.js'
 import * as T from 'three'
 import {mergeGeometries} from './vendor/examples/jsm/utils/BufferGeometryUtils.js'
 import {surveyPanels} from './survey-panels.js'
@@ -242,6 +243,8 @@ export function newStreet(town,floor,render){
   paving.computeVertexNormals()
   const street=new T.Mesh(paving,new T.MeshLambertMaterial({map}))
   street.receiveShadow=true;root.add(street)
+
+  castleRow(root,floor,render,{box,group,beam,face},map)
 
   // Merge repeated treads, rivets and roof courses into one static draw.
   root.updateMatrixWorld(true)
