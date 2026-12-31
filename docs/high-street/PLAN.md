@@ -215,3 +215,9 @@ For each of the 100 main tiles we measured near-horizontal line segments in the 
 - The older photograph at 50 reads Camise Hair Salon. The May 2026 view matches the orange design but the sign is partly hidden. Confirm current trading name before changing the directory.
 - Searched for newer front views of 7–9, 11, 70–72, 74–76 and 78. No dated, reusable replacement found for these units. At 7–9 the branch listing conflicts with marketing evidence. The model keeps the photographed KFC sign pending a site check. Existing signs at 70–72, 74–76 and 78 are illustrations.
 - Priority field shots are the full front, fascia and adjacent entrances at those addresses. Save the capture date and permission to use each image. AI repairs do not count towards current-photo sign-off.
+
+## St George’s Square · 31 December 2026
+
+- Removed the clipped brick house at the northern edge of the High Street model. OSM way 1153855997 is a shelter. Both exporters now omit its solid walls and collision footprint.
+- Added the First World War tank, a separate canopy, plinth, paving, seating and bollards. Projected May 2026 photographs onto Jay’s Soul Food at 12 New Street and By the Tank Café at number 8. Both views share this geometry. See [photography credits](../../public/sources.html#photography).
+- Use [Tank Memorial](https://ashfordtogether.co.uk/?place=tank) and [Jay’s Soul Food](https://ashfordtogether.co.uk/?place=jays) to review the square. Outstanding field checks include the café return, tank reverse, shelter heights, furniture positions and the boundary after the car park opened.

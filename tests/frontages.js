@@ -25,7 +25,7 @@ test('every surveyed panorama is used by a textured building mesh',()=>{
 
 test('25 and 27 High Street share a wall in the walking map',()=>{
   const {core}=JSON.parse(readFileSync('public/tiles/district.json'))
-  const buildings=JSON.parse(readFileSync('survey/features.json')).buildings.filter(([id])=>id!=='1138024704')
+  const buildings=JSON.parse(readFileSync('survey/features.json')).buildings.filter(([id])=>!['1138024704','1153855997'].includes(id))
   const ring=id=>core[buildings.findIndex(([osm])=>osm===id)]
   const a=ring('444769366'), b=ring('444769365')
   assert.deepEqual(a[1],b[4])
@@ -747,4 +747,20 @@ test('High Street geometry can load while a shop photo is still pending',t=>{
   assert.equal(released,true)
   assert.equal(texture.image,photo)
   assert.equal(frames,1)
+})
+
+import {squareBlocked,squareBuilding,tank} from '../public/new-street.js'
+
+test('New Street has two dedicated buildings and an open tank shelter across the survey seam',()=>{
+  const data=JSON.parse(readFileSync('public/tiles/district.json'))
+  assert.equal(data.buildings.filter(([,,rings])=>squareBuilding(rings[0])).length,2)
+  assert.ok(!data.core.some(ring=>ring.some(([x,z])=>Math.hypot(x+172.675,z+105.417)<.05)))
+  assert.ok(Math.hypot(...tank.map((v,i)=>v-data.names['The Tank'][i]))<.5)
+  assert.ok(squareBlocked(...tank))
+  assert.ok(!squareBlocked(-172,-111))
+  assert.ok(!squareBlocked(-183.4,-108.2))
+  assert.ok(!squareBlocked(-183,-105.5))
+  for(const id of ['cafe','r1','r2','t3','t6']){
+    assert.equal(readFileSync('public/new-street/'+id+'.jpg').readUInt16BE(0),0xffd8)
+  }
 })

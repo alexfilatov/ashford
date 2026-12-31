@@ -1,3 +1,4 @@
+import {newStreet,squareBlocked,squareBuilding} from './new-street.js'
 import * as T from 'three'
 import {plan} from './minimap.js'
 
@@ -301,9 +302,13 @@ export async function district(town,original,render){
     return ((1-b)*((1-a)*grid[i]+a*grid[i+1])+b*((1-a)*grid[i+253]+a*grid[i+254]))/100
   }
   const root=new T.Group(),tiles=new Map(),cells=new Map(),material=wallMaterial()
+  newStreet(root,floor,render)
+  data.names["Jay’s Soul Food · 12 New Street"]=[-187.05,-111.91]
+  data.names["By the Tank Café · 8 New Street"]=[-175.72,-124.95]
   root.add(terrainMesh(data,floor))
   const cell=(a,b)=>a*1000+b
   data.buildings.concat(data.core.map(r=>[null,0,[r]])).forEach(([id,,rings],i)=>{
+    if(id&&squareBuilding(rings[0]))id=null
     if(id&&!tiles.has(id))tiles.set(id,{ids:[]})
     if(id)tiles.get(id).ids.push(i)
     if(passage(rings[0]))return
@@ -315,6 +320,7 @@ export async function district(town,original,render){
     }
   })
   function inside(x,z){
+    if(squareBlocked(x,z))return true
     for(const rings of cells.get(cell(Math.floor(x/20),Math.floor(z/20)))||[]){
       let hit=false
       for(const r of rings)for(let i=0,j=r.length-1;i<r.length;j=i++){

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ashford Together · Five ways to walk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #edf2f6;
+      color: #142f37;
+      font: 16px system-ui;
+    }
+    main {
+      width: min(1300px, 94%);
+      margin: 5vh auto;
+    }
+    header,
+    footer,
+    nav,
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    small {
+      color: #21685e;
+      letter-spacing: 0.15em;
+      font-weight: 720;
+      font-size: 12px;
+    }
+    h1 {
+      font: normal clamp(34px, 4vw, 60px)/1.12 Georgia;
+      letter-spacing: -0.04em;
+      margin: 12px 0;
+    }
+    nav {
+      background: white;
+      border-radius: 30px;
+      padding: 4px;
+      gap: 0;
+    }
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+      border-radius: 28px;
+      font: 600 14px system-ui;
+      cursor: pointer;
+      padding: 10px 16px;
+    }
+    button[aria-pressed='true'] {
+      background: #104c43;
+      color: white;
+    }
+    button:hover {
+      box-shadow: 0 0 0 2px #56968e inset;
+    }
+    article {
+      margin: 25px 0;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 22px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      touch-action: auto;
+    }
+    aside {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      text-align: center;
+      padding: 0 0 30px;
+    }
+    b {
+      display: block;
+      font: normal clamp(21px, 2.1vw, 33px) Georgia;
+      letter-spacing: -0.03em;
+      margin: 9px 0;
+    }
+    span {
+      font-size: 14px;
+      color: #50636a;
+    }
+    footer {
+      font-size: 14px;
+      color: #425f63;
+    }
+    section {
+      gap: 10px;
+    }
+    @media (max-width: 780px) {
+      article {
+        overflow: auto;
+      }
+      #row {
+        min-width: 910px;
+      }
+      main {
+        margin: 24px auto;
+      }
+      button {
+        padding: 9px 12px;
+      }
+      article {
+        margin: 16px 0;
+      }
+      span {
+        font-size: 13px;
+      }
+      aside {
+        padding-bottom: 20px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>ASHFORD TOGETHER &nbsp; / &nbsp; CHARACTER STUDY</small>
+        <h1>Five ways to walk</h1>
+      </div>
+      <nav id="move">
+        <button>Stand</button><button>Walk</button><button aria-pressed="true">Run</button
+        ><button>Wave</button>
+      </nav>
+    </header>
+    <article>
+      <div id="row">
+        <canvas></canvas>
+        <aside>
+          <div><small>01</small><b>Pip</b><span>Springy little sprout</span></div>
+          <div><small>02</small><b>Sunny</b><span>Soft five-point star</span></div>
+          <div><small>03</small><b>Scout</b><span>Hood and satchel</span></div>
+          <div><small>04</small><b>Ripple</b><span>Floating jellyfish</span></div>
+          <div><small>05</small><b>Cairn</b><span>Skipping river stones</span></div>
+        </aside>
+      </div>
+    </article>
+    <footer>
+      <section>
+        <nav id="view">
+          <button aria-pressed="true">Front</button><button>Side</button><button>Behind</button>
+        </nav>
+        <button id="pause">Pause</button>
+      </section>
+      <label
+        >Size &nbsp; <input type="range" min="42" max="118" value="100" aria-label="Character size"
+      /></label>
+    </footer>
+  </main>
+  <script type="module" src="/avatars.js"></script>
+</html>

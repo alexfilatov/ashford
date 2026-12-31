@@ -677,6 +677,10 @@ load().then(model=>{
     crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,jacket:person.jacket,changed:()=>{if($('#atlas').open)chart()}})
     $('#gestures').hidden=!walking
     setupSearch()
+    if(pendingLandmark){
+      arrive(...views[pendingLandmark])
+      pendingLandmark=null
+    }
     checkWalk()
     if(!sharedIdea&&new URLSearchParams(location.search).has('design')&&!selected)design()
     if(trade.businesses.length)marks=shopMarks(scene,trade.businesses,floor,free,town)
@@ -715,6 +719,8 @@ function locationText([x,_,z]){
 }
 const views={
   'County Square':[-134,-35,-136,-27,-.16],
+  'Tank Memorial':[-183.4,-110.3,-176.2,innerWidth<750?-112.47:-115.22,-.09],
+  'Jay’s Soul Food':[-183,-105.5,innerWidth<750?-187.24:-185,-114,-.115],
   'Bandstand':[-101,-23,-85.25,-17.96],
   'Kings Parade':[-73,-21,-52,-12],
   'County Hotel':[157,25,159,13],
@@ -733,6 +739,8 @@ const views={
   'Valerie’s':[93,16.4,90.9,25.54,-.13],
   'Lower High Street':[176,22,130,24]
 }
+const landmarkLinks=new Map([['tank','Tank Memorial'],['jays','Jay’s Soul Food']])
+let pendingLandmark=landmarkLinks.get(new URLSearchParams(location.search).get('place'))
 if(legacy){
   $('#lookup').hidden=$('#extent').hidden=$('#places').hidden=true
   $('#version').textContent='Return to mapped High Street'
@@ -742,6 +750,13 @@ if(legacy){
   for(const label of Object.keys(views))select.add(new Option(label,label))
   select.onchange=()=>{
     if(!town||!select.value)return
+    pendingLandmark=null
+    if(!area&&Array.from(landmarkLinks.values()).includes(select.value)){
+      pendingLandmark=select.value
+      hint.textContent='Loading St George’s Square…'
+      select.value=''
+      return
+    }
     const [x,z,X,Z]=views[select.value]
     closePanel()
     arrive(x,z,X,Z,select.value==='St Mary’s'?-.3:select.value==='Fountain'?.26:views[select.value][4]??0)

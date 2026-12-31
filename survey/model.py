@@ -219,7 +219,7 @@ for name,p,street,num in data['shops']:
  places.append(dict(name=name,point=p,address=(num+' '+street).strip(),osm=buildings[i][0]))
 print('POIs',len(places))
 for i,(id,outline) in enumerate(buildings):
- if id=='1138024704':continue
+ if id in ('1138024704','1153855997'):continue  # Tank shelter is modelled separately
  church=id=='312734353'
  poly=Polygon(outline)
  xmin,zmin,xmax,zmax=poly.bounds
