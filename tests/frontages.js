@@ -644,8 +644,48 @@ test('remaining shop details fit the model and have finite texture coordinates',
   }
 })
 
-import {surveyPanels} from '../public/survey-panels.js'
+import {buildFrontages,surveyPanels} from '../public/survey-panels.js'
 import {sideStreets} from '../public/side-streets.js'
+
+test('photo projection needs no iterator on the crop or dimensions',t=>{
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())
+  const size=[400,200],crop=[0,0,200,400,0,200]
+  size[Symbol.iterator]=crop[Symbol.iterator]=undefined
+  const panel=surveyPanels('/test/',{one:size},()=>{})
+  const group=new T.Group()
+  const project=()=>panel(group,'one',0,4,0,2,crop).geometry.attributes.uv
+  const normal=project()
+  assert.equal(normal.getX(normal.count-33),0)
+  assert.equal(normal.getX(normal.count-1),1)
+  crop[6]=40
+  crop[7]=360
+  const angled=project()
+  assert.ok(Math.abs(angled.getX(angled.count-33)-.1)<1e-6)
+  assert.ok(Math.abs(angled.getX(angled.count-1)-.9)<1e-6)
+})
+
+test('an invalid survey row leaves the original walls and other overlays usable',t=>{
+  const warn=t.mock.method(console,'warn',()=>{})
+  const town=new T.Group(),wall=new T.Mesh(),first=new T.Group(),last=new T.Group()
+  town.add(wall)
+  const panel=surveyPanels('/test/',{one:[400,200]},()=>{})
+  for(const crop of [undefined,[],[0,0,0,400,0,200]]){
+    const rows=buildFrontages(town,()=>{},[
+      t=>{t.add(first);return first},
+      function faulty(t){
+        const partial=new T.Group()
+        t.add(partial,new T.Group())
+        panel(partial,'one',0,4,0,2,crop)
+      },
+      t=>{t.add(last);return last}
+    ])
+    assert.deepEqual(rows,[first,last])
+    assert.deepEqual(town.children,[wall,first,last])
+    town.remove(first,last)
+  }
+  assert.equal(warn.mock.callCount(),3)
+  assert.match(warn.mock.calls[0].arguments[1].message,/test\/one/)
+})
 
 test('oblique photos allocate more pixels to the near half and keep lintels level',t=>{
   t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture())

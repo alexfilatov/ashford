@@ -1,3 +1,4 @@
+import {buildFrontages} from './survey-panels.js'
 import {download,modelBytes,streamFronts} from './model-loader.js'
 import {streetDetails} from './street-details.js'
 import {retailFronts} from './retail-fronts.js'
@@ -660,7 +661,7 @@ load().then(model=>{
     oilAll(town)
     const builders=[surveyedRow,highStreet89,northFronts,lowerStreet,marketRow,
       churchRow,cornerFronts,upperDetails,landmarks,retailFronts,streetDetails]
-    currentFronts.push(...builders.map(build=>build(town,redraw)).filter(Boolean))
+    currentFronts.push(...buildFrontages(town,redraw,builders))
     // Hidden Today geometry must not intercept clicks on future shops.
     for(const row of currentFronts)row.raycast=()=>row.visible
     showDepth=elevationDepth(town,currentFronts)

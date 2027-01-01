@@ -16,8 +16,16 @@ export function surveyPanels(folder,size,render){
     }
     return maps.get(id)
   }
-  return function panel(parent,id,l,r,base,top,[x,y,Y,X,t,Tb,bottomX=x,bottomRight=X],depth=.045,rows=1){
-    const [w,h]=size[id]
+  return function panel(parent,id,l,r,base,top,crop,depth=.045,rows=1){
+    // Read by index. Some WebKit clients fail while unpacking a crop in
+    // the parameter list, before the function body can report which photo.
+    const dimensions=size[id]
+    if(!crop||!dimensions)throw new TypeError('Missing photo coordinates for '+folder+id)
+    const w=dimensions[0],h=dimensions[1]
+    const x=crop[0],y=crop[1],Y=crop[2],X=crop[3],t=crop[4],Tb=crop[5]
+    const bottomX=crop[6]??x,bottomRight=crop[7]??X
+    if(![w,h,x,y,Y,X,t,Tb,bottomX,bottomRight].every(Number.isFinite)||
+       w<=0||h<=0||Y<=y||Tb<=t)throw new RangeError('Invalid photo coordinates for '+folder+id)
     // The nearer edge occupies more pixels per metre. The projected
     // midpoint must therefore lie closer to the shorter (far) edge.
     const leftHeight=Y-y,rightHeight=Tb-t
@@ -90,4 +98,23 @@ export function slope(town,g,w,y0,y1,d0,d1){
   const mesh=new T.Mesh(surface,tiles)
   mesh.receiveShadow=true
   g.add(mesh)
+}
+
+// The GLB already contains the backing walls. A failed photo overlay
+// should leave them visible and allow the next row to load.
+export function buildFrontages(town,render,builders){
+  const rows=[]
+  for(const build of builders){
+    const start=town.children.length
+    try{
+      const row=build(town,render)
+      if(row)rows.push(row)
+    }catch(error){
+      // Builders append groups before filling them with strips and trims.
+      // Remove unfinished groups so neither viewing mode can pick them.
+      while(town.children.length>start)town.remove(town.children[town.children.length-1])
+      console.warn('Skipping frontage '+build.name,error)
+    }
+  }
+  return rows
 }
