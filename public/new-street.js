@@ -1,3 +1,4 @@
+import {gilbertRow,newStreetShops} from './gilbert.js'
 import {castleRow} from './castle.js'
 import * as T from 'three'
 import {mergeGeometries} from './vendor/examples/jsm/utils/BufferGeometryUtils.js'
@@ -40,7 +41,7 @@ export function squareBlocked(x,z){
   return t>.45&&t<2.6&&tables.some(a=>Math.abs(s-a)<1)
 }
 
-export function newStreet(town,floor,render){
+export function newStreet(town,floor,render,streetTrees=[]){
   const root=new T.Group()
   root.name="St George’s Square"
   const photo=surveyPanels('/new-street/',{r1:[960,640],r2:[960,640],cafe:[500,778],t6:[960,640],t3:[960,640]},render)
@@ -204,7 +205,7 @@ export function newStreet(town,floor,render){
     post(root,metal,x,y+.44,z,.068,.9)
     post(root,metal,x,y+.885,z,.1,.075)
   }
-  root.userData.trees=[[...tree,8.8,'plane']]
+  root.userData.trees=[[...tree,8.8,'plane'],...streetTrees]
   plantTrees(root,floor)
 
   // Stepped panel heights follow the change of level towards Edinburgh Road.
@@ -245,6 +246,8 @@ export function newStreet(town,floor,render){
   street.receiveShadow=true;root.add(street)
 
   castleRow(root,floor,render,{box,group,beam,face},map)
+  newStreetShops(root,floor,{group,box},render)
+  gilbertRow(root,floor,render,{box,group,beam},map)
 
   // Merge repeated treads, rivets and roof courses into one static draw.
   root.updateMatrixWorld(true)

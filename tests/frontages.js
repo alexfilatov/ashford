@@ -798,3 +798,40 @@ test('Castle Street panels wrap the five corner facets with valid survey coordin
   assert.ok(names['Bronzone · 1 New Street'])
   assert.ok(!names['Totally Wicked'])
 })
+
+import {gilbertRow,newStreetShops} from '../public/gilbert.js'
+
+test('Gilbert Road has upward-facing paving, a timbered gable and a glazed corner return',t=>{
+  const root=new T.Group(),sources=[]
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    sources.push(url)
+    assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+    return new T.Texture()
+  })
+  const group=(parent,x,y,z,angle)=>{
+    const g=new T.Group()
+    parent.add(g)
+    g.position.set(x,y,z)
+    g.rotation.y=angle
+    return g
+  }
+  const noop=()=>{},floor=x=>4-.02*(x+210),helpers={group,box:noop,beam:noop}
+  gilbertRow(root,floor,noop,helpers,new T.Texture())
+  const path=root.children.find(m=>m.isMesh)
+  const normals=path.geometry.attributes.normal
+  for(let i=0;i<normals.count;i++)assert.ok(normals.getY(i)>.99)
+  newStreetShops(root,floor,helpers,noop)
+  assert.equal(sources.length,5)
+  const [front,side,door]=root.children.slice(-3)
+  assert.ok(Math.sin(door.rotation.y-front.rotation.y)>0)
+  assert.ok(Math.sin(side.rotation.y-door.rotation.y)>0)
+  let gables=0
+  root.traverse(mesh=>{
+    if(!mesh.userData.surveyPanel)return
+    const {position,uv}=mesh.geometry.attributes
+    if(position.count===3)gables++
+    assert.ok(position.array.every(Number.isFinite))
+    assert.ok(uv.array.every(v=>v>=0&&v<=1))
+  })
+  assert.equal(gables,1)
+})

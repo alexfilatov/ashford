@@ -302,7 +302,9 @@ export async function district(town,original,render){
     return ((1-b)*((1-a)*grid[i]+a*grid[i+1])+b*((1-a)*grid[i+253]+a*grid[i+254]))/100
   }
   const root=new T.Group(),tiles=new Map(),cells=new Map(),material=wallMaterial()
-  newStreet(root,floor,render)
+  const streetTrees=data.trees.filter(([x,z])=>x<-205&&x>-245&&z<-120&&z>-134)
+  data.trees=data.trees.filter(tree=>!streetTrees.includes(tree))
+  newStreet(root,floor,render,streetTrees)
   data.names["Super Pizza · 3–5 New Street"]=[-189.45,-98.08]
   data.names["Durbar · 7 New Street"]=[-194.74,-101.08]
   data.names["Jay’s Soul Food · 12 New Street"]=[-187.05,-111.91]
