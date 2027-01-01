@@ -1,3 +1,4 @@
+import {queue} from './improve.js'
 import {londonTime,meetingState} from './town-hall.js'
 import {stages,stage} from './participation.js'
 const $=s=>document.querySelector(s)
@@ -49,6 +50,8 @@ async function show(){
   const note=node('p','',root,'problem')
   note.id='note'
   note.setAttribute('role','alert')
+  const requests=node('div','',root)
+  queue(requests,node).catch(error=>node('p',error.message,requests,'problem'))
   const waiting=photos.filter(p=>!p.approved).sort((a,b)=>a.created-b.created),live=photos.filter(p=>p.approved).sort((a,b)=>b.approved-a.approved)
   function list(title,rows,empty){
     node('h1',title+' ('+rows.length+')',root)

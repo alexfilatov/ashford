@@ -1,3 +1,4 @@
+import {handle as improve} from './netlify/functions/improve.mjs'
 import {broadcast} from './netlify/functions/broadcast.mjs'
 import {discussion} from './netlify/functions/discussion.mjs'
 import {createServer} from 'node:http'
@@ -11,7 +12,7 @@ const store=memory()
 createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost:8123')
-    const run=url.pathname.startsWith('/discussion/')?discussion:{'/.netlify/functions/broadcast':broadcast,'/.netlify/functions/ideas':handle,'/.netlify/functions/skins':skins}[url.pathname]
+    const run=url.pathname.startsWith('/discussion/')?discussion:{'/.netlify/functions/improve':improve,'/.netlify/functions/broadcast':broadcast,'/.netlify/functions/ideas':handle,'/.netlify/functions/skins':skins}[url.pathname]
     if(run){
       const body=[]
       for await(const chunk of req)body.push(chunk)
@@ -25,4 +26,4 @@ createServer(async(req,res)=>{
     res.setHeader('Content-Type',type)
     res.end(await readFile('public'+file))
   }catch{res.writeHead(404);res.end()}
-}).listen(8123,'127.0.0.1',()=>console.log('Local preview http://127.0.0.1:8123 • in-memory ideas'))
+}).listen(Number(process.env.PORT||8123),'127.0.0.1',()=>console.log('Local preview http://127.0.0.1:8123 • in-memory ideas'))

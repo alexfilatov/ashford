@@ -163,3 +163,7 @@ The preview is scoped to the selected thread. Positions and angles are saved in 
 Open /?tour=walk for a self-guided five-stop walk. Use /admin.html to publish an invitation with an agenda, date and duration. Enter the start in the device time zone and check the displayed Ashford time. Upcoming walks appear in Community. Share the meeting discussion link. Cancel from the admin page to retain the discussion while withdrawing the invitation.
 
 The timetable divides the duration equally between stops. During a live walk participants can catch up using Join group, which follows the timetable using their device clock. It does not track a host. Meeting chat uses public comments. The existing optional proximity voice service supports small groups, not a broadcast. Ending a tour closes navigation only. Use Leave in voice controls to end a call.
+
+## Admin map improvements
+
+See [selecting an object and running the private draft worker](docs/map-improvements.md).

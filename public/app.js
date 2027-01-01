@@ -1,3 +1,4 @@
+import {startImproving} from './improve.js'
 import {buildFrontages} from './survey-panels.js'
 import {download,modelBytes,streamFronts} from './model-loader.js'
 import {streetDetails} from './street-details.js'
@@ -261,7 +262,7 @@ function render(){
   const near=walking?.08:Math.max(.08,distance/1000)
   if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix()}
   crowd?.place(camera,canvas,walking)
-  marks?.place(camera,canvas.clientHeight,!editor&&!reviewing&&!future&&mode!=='photo')
+  marks?.place(camera,canvas.clientHeight,!adminMap&&!editor&&!reviewing&&!future&&mode!=='photo')
   renderer.render(scene,camera)
   const labels=$('#districtLabels')
   labels.hidden=walking||distance<1250||!area||!panel.hidden
@@ -318,8 +319,29 @@ function pins(){
   }
   render()
 }
+let improvePick
+const adminMap=!legacy&&new URLSearchParams(location.search).has('improve')
+if(adminMap){
+  startImproving({canvas,camera,node,openPanel,section,render,locationText}).then(pick=>{improvePick=pick})
+    .catch(()=>location.replace('/admin.html'))
+}
 function pick(e){
   if(!town||mode==='photo')return
+  if(adminMap&&!editor){
+    if(!improvePick)return
+    const bounds=canvas.getBoundingClientRect()
+    ray.setFromCamera({x:2*(e.clientX-bounds.left)/bounds.width-1,y:1-2*(e.clientY-bounds.top)/bounds.height},camera)
+    const targets=[town]
+    if(future&&evening)targets.push(evening.root)
+    const surface=ray.intersectObjects(targets,true).find(h=>{
+      const mat=h.object.material
+      if(!h.object.isMesh||!(Array.isArray(mat)?mat[h.face?.materialIndex]:mat)?.visible)return false
+      for(let m=h.object;m;m=m.parent)if(!m.visible)return false
+      return true
+    })
+    if(surface&&radius(surface.point.x,surface.point.z)<=1000)improvePick(e,surface,future)
+    return
+  }
   const shop=!editor&&marks?.at(e,camera,canvas,town)
   if(shop)return business(shop)
   const r=canvas.getBoundingClientRect()
@@ -1015,7 +1037,7 @@ function openPanel(next){
   panel.hidden=false
   section.replaceChildren()
   panel.scrollTop=0
-  $('#back').style.visibility=mode==='list'?'hidden':'visible'
+  $('#back').style.visibility=mode==='list'||mode==='improve'?'hidden':'visible'
 }
 function closePanel(){
   endLayout()

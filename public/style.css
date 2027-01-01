@@ -383,3 +383,5 @@ body:has(#guided:not([hidden])) :is(#hint,#nearby),body:has(aside:not([hidden]))
   body:has(#guided:not([hidden])) #guided{top:60px}
   body:has(#guided:not([hidden])).searching #guided{display:none}
 }
+.map-admin{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:2;padding:9px 15px;border-radius:24px;background:#ffda86;color:#112f30;font-weight:700;white-space:nowrap}
+body:has(aside:not([hidden])) .map-admin{display:none}
