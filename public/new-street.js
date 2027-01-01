@@ -1,3 +1,4 @@
+import {newRents} from './new-rents.js'
 import {gilbertRow,newStreetShops} from './gilbert.js'
 import {castleRow} from './castle.js'
 import * as T from 'three'
@@ -248,6 +249,7 @@ export function newStreet(town,floor,render,streetTrees=[]){
   castleRow(root,floor,render,{box,group,beam,face},map)
   newStreetShops(root,floor,{group,box},render)
   gilbertRow(root,floor,render,{box,group,beam},map)
+  root.userData.rentsEdges=newRents(root,floor,render,{group,box,beam,post,face},map)
 
   // Merge repeated treads, rivets and roof courses into one static draw.
   root.updateMatrixWorld(true)

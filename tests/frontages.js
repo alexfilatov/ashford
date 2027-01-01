@@ -835,3 +835,46 @@ test('Gilbert Road has upward-facing paving, a timbered gable and a glazed corne
   })
   assert.equal(gables,1)
 })
+
+import {newRents,nearFrontage,promenade,routes} from '../public/new-rents.js'
+
+test('New Rents paving reaches every mapped junction with no reversed faces',()=>{
+  for(const [i,route] of routes.entries()){
+    if(i)assert.ok(routes[0].some(([x,z])=>x===route[0][0]&&z===route[0][1]))
+    const geo=promenade(route,[13,10,12,3.6,4][i],()=>4,.05)
+    const pos=geo.attributes.position
+    assert.ok(pos.array.every(Number.isFinite))
+    for(let j=0;j<geo.index.count;j+=3){
+      const [a,b,c]=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(pos,geo.index.getX(j+k)))
+      assert.ok(b.sub(a).cross(c.sub(a)).y>0)
+    }
+  }
+})
+
+test('New Rents survey images resolve and walking routes clear the frontages',t=>{
+  const root=new T.Group(),urls=[]
+  t.mock.method(T.TextureLoader.prototype,'load',url=>{
+    assert.equal(readFileSync('public'+url).readUInt16BE(0),0xffd8)
+    urls.push(url)
+    return new T.Texture()
+  })
+  const noop=()=>{}
+  const group=(parent,x,y,z,angle)=>{
+    const g=new T.Group()
+    parent.add(g)
+    g.position.set(x,y,z)
+    g.rotation.y=angle
+    return g
+  }
+  globalThis.document={createElement:()=>({getContext:()=>({fillText:noop})})}
+  let edges
+  try{
+    edges=newRents(root,()=>4,noop,{group,box:noop,beam:noop,post:noop,face:noop},new T.Texture())
+  }finally{delete globalThis.document}
+  assert.equal(urls.length,6)
+  assert.ok(nearFrontage(edges,-223.9,-62.5))
+  for(const route of routes)for(const [x,z] of route)assert.ok(!nearFrontage(edges,x,z))
+  root.traverse(mesh=>{
+    if(mesh.userData.surveyPanel)assert.ok(mesh.geometry.attributes.uv.array.every(v=>v>=0&&v<=1))
+  })
+})

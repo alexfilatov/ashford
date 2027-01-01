@@ -43,7 +43,7 @@ export function oil(material,{own=false,strength=1}={}){
     shader.uniforms.strokes={value:strokes}
     shader.vertexShader='varying vec3 vOil;\n'+shader.vertexShader.replace('#include <project_vertex>',vertex(own))
     // Patterns drawn by the page lose their ruler-straight lines.
-    const drawn=/\bvUv\b/.test(shader.fragmentShader)
+    const drawn=!material.userData.straightBays&&/\bvUv\b/.test(shader.fragmentShader)
     if(drawn)shader.fragmentShader=shader.fragmentShader.replace(/\bvUv\b/g,'oilPattern')
     shader.fragmentShader='varying vec3 vOil;\nuniform sampler2D strokes;\n'+shader.fragmentShader
       .replace('#include <map_fragment>',before+(drawn?'vec2 oilPattern=vUv+oil.rb*(vUv.y>2999.?.02:.06);\n':'')+'#include <map_fragment>')
@@ -53,7 +53,7 @@ export function oil(material,{own=false,strength=1}={}){
   return material
 }
 export function oilAll(root){
-  root.traverse(m=>{if(m.material)oil(m.material,{strength:m.name==='Ground'?.1:m.name?.startsWith('Photo')?.22:1})})
+  root.traverse(m=>{if(m.material)oil(m.material,{strength:m.material.userData.straightBays?.18:m.name==='Ground'?.1:m.name?.startsWith('Photo')?.22:1})})
 }
 export function oilSky(done){
   const sky=new T.TextureLoader().load('/oil/sky.jpg',done)

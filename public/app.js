@@ -729,6 +729,9 @@ function locationText([x,_,z]){
   return near?.[0]<15?'Near '+near[1].name:'Grid E '+Math.round(601030+x)+' N '+Math.round(142805-z)
 }
 const views={
+  'New Rents':[-235,-65,-222,-64,-.12],
+  'Gilbert Road':[-234,-71,-222,-98,-.08],
+  'Drum Lane':[-238,-61,-245,-38,-.08],
   'New Street':[-215,-121,-225,-111,-.12],
   'Castle Street':[-168,-99,-179,-93,innerWidth<750?-.04:-.11],
   'County Square':[-134,-35,-136,-27,-.16],
@@ -752,7 +755,7 @@ const views={
   'Valerie’s':[93,16.4,90.9,25.54,-.13],
   'Lower High Street':[176,22,130,24]
 }
-const landmarkLinks=new Map([['new-street','New Street'],['castle','Castle Street'],['tank','Tank Memorial'],['jays','Jay’s Soul Food']])
+const landmarkLinks=new Map([['new-rents','New Rents'],['gilbert','Gilbert Road'],['drum','Drum Lane'],['new-street','New Street'],['castle','Castle Street'],['tank','Tank Memorial'],['jays','Jay’s Soul Food']])
 let pendingLandmark=landmarkLinks.get(new URLSearchParams(location.search).get('place'))
 if(legacy){
   $('#lookup').hidden=$('#extent').hidden=$('#places').hidden=true
@@ -766,7 +769,7 @@ if(legacy){
     pendingLandmark=null
     if(!area&&Array.from(landmarkLinks.values()).includes(select.value)){
       pendingLandmark=select.value
-      hint.textContent='Loading St George’s Square…'
+      hint.textContent='Loading the wider map…'
       select.value=''
       return
     }

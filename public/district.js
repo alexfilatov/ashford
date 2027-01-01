@@ -1,3 +1,4 @@
+import {nearFrontage} from './new-rents.js'
 import {newStreet,squareBlocked,squareBuilding} from './new-street.js'
 import * as T from 'three'
 import {plan} from './minimap.js'
@@ -164,6 +165,7 @@ export const brickwork=`
 // Repeating bays fade out at aerial distances. Only vertical faces use UVs.
 function wallMaterial(){
   const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
+  mat.userData.straightBays=true
   mat.defines={USE_UV:''}
   mat.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
@@ -175,14 +177,30 @@ function wallMaterial(){
         vec2 d=abs(bay-vec2(.5,.55));
         float detail=1.-smoothstep(140.,500.,metres);
         vec3 base=diffuseColor.rgb;
-        if(bay.y<.068)base*=.72;
-        if(d.x<.246 && d.y<.305){
-          base=vec3(.64,.58,.46);
-          if(d.x<.212 && d.y<.27 && d.x>.012 && abs(bay.y-.64)>.013)
-            base=mix(vec3(.035,.052,.064),vec3(.15,.23,.3),bay.y);
+        // Vertical walls use one UV unit per bay. Preserve straight
+        // glazing bars and stagger the mortar across consecutive courses.
+        float closeUp=1.-smoothstep(15.,45.,metres);
+        vec2 course=vUv*vec2(12.,41.);
+        course.x+=mod(floor(course.y),2.)*.5;
+        float tone=fract(sin(dot(floor(course),vec2(23.71,42.98)))*6432.);
+        float joint=max(step(.94,fract(course.x)),step(.88,fract(course.y)));
+        base*=1.+(tone-.5)*.29*closeUp;
+        base=mix(base,vec3(.53,.46,.4),joint*closeUp*.38);
+        if(bay.y<.025)base*=.73;
+        if(d.x<.245 && d.y<.295){
+          base=vec3(.68,.63,.54);
+          if(d.x>.229||d.y>.28)base*=.38;
+          if(d.x<.206 && d.y<.258 && d.x>.009 && abs(bay.y-.55)>.012){
+            float shade=fract(sin(dot(floor(vUv),vec2(15.49,71.13)))*5785.);
+            base=mix(vec3(.024,.032,.045),vec3(.18,.25,.33),bay.y*bay.y);
+            if(d.x>.132+shade*.048)base=mix(base,vec3(.32,.29,.25),.57);
+            if(bay.y>.777 || bay.x<.316)base*=.52;
+            if(abs(bay.y-.68)<.006||abs(bay.y-.42)<.006)base=vec3(.47,.45,.4);
+          }
         }
-        float brick=step(.935,fract(vUv.y*34.));
-        base*=1.-brick*.22*(1.-smoothstep(12.,35.,metres));
+        if(d.x<.27&&bay.y>.224&&bay.y<.265)
+          base=bay.y<.239?base*.42:vec3(.61,.57,.49);
+        if(d.x<.254&&bay.y>.845&&bay.y<.882)base*=.75;
         diffuseColor.rgb=mix(diffuseColor.rgb,base,detail);
       }
     `)
@@ -304,7 +322,8 @@ export async function district(town,original,render){
   const root=new T.Group(),tiles=new Map(),cells=new Map(),material=wallMaterial()
   const streetTrees=data.trees.filter(([x,z])=>x<-205&&x>-245&&z<-120&&z>-134)
   data.trees=data.trees.filter(tree=>!streetTrees.includes(tree))
-  newStreet(root,floor,render,streetTrees)
+  const square=newStreet(root,floor,render,streetTrees)
+  data.names["Totally Wicked · 33 New Rents"]=[-284.12,-84.85]
   data.names["Super Pizza · 3–5 New Street"]=[-189.45,-98.08]
   data.names["Durbar · 7 New Street"]=[-194.74,-101.08]
   data.names["Jay’s Soul Food · 12 New Street"]=[-187.05,-111.91]
@@ -324,7 +343,7 @@ export async function district(town,original,render){
     }
   })
   function inside(x,z){
-    if(squareBlocked(x,z))return true
+    if(squareBlocked(x,z)||nearFrontage(square.userData.rentsEdges,x,z))return true
     for(const rings of cells.get(cell(Math.floor(x/20),Math.floor(z/20)))||[]){
       let hit=false
       for(const r of rings)for(let i=0,j=r.length-1;i<r.length;j=i++){
