@@ -385,3 +385,4 @@ body:has(#guided:not([hidden])) :is(#hint,#nearby),body:has(aside:not([hidden]))
 }
 .map-admin{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:2;padding:9px 15px;border-radius:24px;background:#ffda86;color:#112f30;font-weight:700;white-space:nowrap}
 body:has(aside:not([hidden])) .map-admin{display:none}
+.map-admin button{margin-right:12px;background:#124c44;color:white;padding:8px 12px;border-radius:18px;border:0;cursor:pointer}

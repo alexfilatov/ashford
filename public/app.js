@@ -1,3 +1,4 @@
+import {loadEdits} from './map-edits.js'
 import {startImproving} from './improve.js'
 import {buildFrontages} from './survey-panels.js'
 import {download,modelBytes,streamFronts} from './model-loader.js'
@@ -175,7 +176,8 @@ function setVersion(value,explain=true){
   const url=new URL(location.href)
   future?url.searchParams.set('vision','future'):url.searchParams.delete('vision')
   history.replaceState(null,'',url)
-  render()
+  if(updateEdits)updateEdits()
+  else render()
   if(future&&explain&&!sessionStorage.futureIntro){
     sessionStorage.futureIntro='1'
     $('#vision-intro').showModal()
@@ -319,14 +321,15 @@ function pins(){
   }
   render()
 }
-let improvePick
+let improvePick,updateEdits
+const draftId=new URLSearchParams(location.search).get('draft')
 const adminMap=!legacy&&new URLSearchParams(location.search).has('improve')
 if(adminMap){
   startImproving({canvas,camera,node,openPanel,section,render,locationText}).then(pick=>{improvePick=pick})
     .catch(()=>location.replace('/admin.html'))
 }
 function pick(e){
-  if(!town||mode==='photo')return
+  if(draftId||!town||mode==='photo')return
   if(adminMap&&!editor){
     if(!improvePick)return
     const bounds=canvas.getBoundingClientRect()
@@ -704,6 +707,17 @@ load().then(model=>{
     crowd=people({scene,ground,inside:area.inside,node,section,showPanel:openPanel,visit:meet,jacket:person.jacket,changed:()=>{if($('#atlas').open)chart()}})
     $('#gestures').hidden=!walking
     setupSearch()
+    loadEdits({scene,node,canvas,render,id:draftId,isFuture:()=>future,focus:data=>{
+      reset()
+      target.fromArray(data.point)
+      const v=new T.Vector3().fromArray(data.camera).sub(target)
+      distance=T.MathUtils.clamp(v.length(),5,22)
+      yaw=Math.atan2(v.x,v.z)
+      pitch=Math.atan2(v.y,Math.hypot(v.x,v.z))
+    }}).then(update=>{updateEdits=update}).catch(error=>{
+      if(draftId)node('a','Draft unavailable · Back to requests',canvas.parentElement,'map-admin').href='/admin.html'
+      console.warn(error)
+    })
     if(pendingLandmark){
       arrive(...views[pendingLandmark])
       pendingLandmark=null

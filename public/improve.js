@@ -14,7 +14,8 @@ export function selection(hit,camera,future){
   for(let m=hit.object;m;m=m.parent)if(m.name)labels.push(m.name)
   const mesh=[...labels,hit.object.geometry?.type,hit.faceIndex!=null?'face '+hit.faceIndex:'',
     hit.instanceId!=null?'instance '+hit.instanceId:''].filter(Boolean).join(' · ').slice(0,300)
-  return {mesh,point:round(hit.point),camera:round(camera.position),version:future?'future':'today'}
+  const normal=hit.face?.normal&&hit.instanceId==null?round(hit.face.normal.clone().transformDirection(hit.object.matrixWorld)):null
+  return {mesh,normal,point:round(hit.point),camera:round(camera.position),version:future?'future':'today'}
 }
 
 function preview(canvas,event){
@@ -80,17 +81,23 @@ export async function startImproving({canvas,camera,node,openPanel,section,rende
 }
 
 export async function queue(root,node){
-  const {jobs,paired}=await request()
+  const {jobs,paired,cloud}=await request()
   node('h1','Map improvements',root)
   node('a','Select an object on the map',root,'cta').href='/?improve=1'
   node('p',paired?'Worker key active. Requests wait until the local worker runs.':'Pair a local worker to process requests. You can queue objects first.',root)
+  node('p',cloud?'Cloud runs use the OpenAI API. Review both versions on the map before publishing.':'Cloud processing is off. Set OPENAI_API_KEY and ASHFORD_CLOUD_ENABLED=true in Netlify Functions and redeploy to enable it.',root)
   const setup=node('details','',root)
   node('summary','Worker setup',setup)
   node('p','In the project folder run npm run improve. Paste the private key into the terminal when prompted. Keep it private. A new key replaces the previous one. Each run uses your local Codex account.',setup)
   const status=node('p','',root,'problem')
-  async function change(type,id){
+  async function change(type,id,extra={}){
+    status.textContent=''
     try{
-      const data=await request({type,id})
+      const data=type==='start'?{}:await request({type,id,...extra})
+      if(type==='cloud'||type==='start'){
+        const res=await fetch(api+'-background',{method:'POST',headers:{Authorization:'Bearer '+sessionStorage.owner,'Content-Type':'application/json'},body:JSON.stringify({id})})
+        if(!res.ok)throw Error('Worker unavailable. Refresh requests to try again.')
+      }
       if(type==='pair'){
         setup.replaceChildren()
         node('summary','Worker key · valid for 24 hours',setup)
@@ -113,13 +120,38 @@ export async function queue(root,node){
   for(const job of jobs){
     const row=node('article','',root)
     node('strong',job.name,row)
-    const state={queued:'Waiting',running:'Researching',review:'Local draft ready',failed:'Failed',evidence:'Needs evidence'}[job.status]
+    const state={pending:'Waiting for cloud worker',cloud:'Cloud · '+job.stage,draft:'Private draft ready',published:'Published',queued:'Waiting',running:'Researching',review:'Local draft ready',failed:'Failed',evidence:'Needs evidence'}[job.status]
     node('p',state+' · '+new Date(job.created).toLocaleString('en-GB'),row)
     node('small',job.mesh+' · '+job.point.join(', '),row)
     if(job.note)node('p',job.note,row)
     if(job.report)node('p',job.report,row).style.cssText='white-space:pre-wrap;overflow-wrap:anywhere'
-    if(['failed','evidence'].includes(job.status))node('button','Retry',row).onclick=()=>change('retry',job.id)
-    if(job.status!=='running')node('button','Remove request',row).onclick=e=>{
+    for(const url of job.sources||[]){
+      const link=node('a',url,row)
+      link.href=url
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+      link.style.cssText='display:block;overflow-wrap:anywhere'
+    }
+    const {id,revisionId}=job
+    if(job.revision)node('p','Requested changes · '+job.revision,row)
+    if(job.status==='draft'){
+      node('a','Compare on map',row,'cta').href='/?draft='+revisionId
+      node('button','Publish both versions',row).onclick=()=>{
+        if(confirm('Make this draft visible to all visitors?'))change('publish',id,{revisionId})
+      }
+    }
+    if(job.status==='published')node('button','Withdraw from map',row).onclick=()=>change('withdraw',id,{revisionId})
+    if(cloud&&job.status==='pending')node('button','Start cloud worker',row).onclick=()=>change('start',id)
+    if(cloud&&['queued','failed','evidence','draft'].includes(job.status)){
+      const revision=job.status==='draft'
+      node('button',revision?'Request changes':'Run in cloud',row).onclick=()=>{
+        const note=prompt(revision?'What should change in the next draft?':'Additional evidence or instructions (optional)',job.revision||'')
+        if(note===null||(revision&&!note.trim()))return
+        if(confirm('Send this map screenshot, location and notes to OpenAI for a paid run with web search?'))change('cloud',id,{revisionId,revision:note})
+      }
+    }
+    if(['failed','evidence'].includes(job.status))node('button','Retry locally',row).onclick=()=>change('retry',job.id)
+    if(!['cloud','running','published'].includes(job.status))node('button',job.status==='draft'?'Reject draft':'Remove request',row).onclick=e=>{
       e.target.textContent='Confirm removal'
       e.target.onclick=()=>change('remove',job.id)
     }

@@ -1,3 +1,4 @@
+import {edits} from './netlify/functions/map-edits.mjs'
 import {handle as improve} from './netlify/functions/improve.mjs'
 import {broadcast} from './netlify/functions/broadcast.mjs'
 import {discussion} from './netlify/functions/discussion.mjs'
@@ -12,7 +13,7 @@ const store=memory()
 createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost:8123')
-    const run=url.pathname.startsWith('/discussion/')?discussion:{'/.netlify/functions/improve':improve,'/.netlify/functions/broadcast':broadcast,'/.netlify/functions/ideas':handle,'/.netlify/functions/skins':skins}[url.pathname]
+    const run=url.pathname.startsWith('/discussion/')?discussion:{'/.netlify/functions/map-edits':edits,'/.netlify/functions/improve':improve,'/.netlify/functions/broadcast':broadcast,'/.netlify/functions/ideas':handle,'/.netlify/functions/skins':skins}[url.pathname]
     if(run){
       const body=[]
       for await(const chunk of req)body.push(chunk)
