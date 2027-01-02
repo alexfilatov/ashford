@@ -1,3 +1,4 @@
+import {compact} from './mobile.js'
 import * as T from 'three'
 import {floorCourse,floorShader} from './floor.js'
 
@@ -5,8 +6,9 @@ import {floorCourse,floorShader} from './floor.js'
 // sampled in metres, independently of the plan's five-centimetre pixels.
 export function streetPaving(material,render){
   const loader=new T.TextureLoader()
-  const plan=loader.load('/surfaces.png',render)
-  const grain=loader.load('/grain.png',render)
+  const folder=compact?'/vendor/mobile/':'/'
+  const plan=loader.load(folder+'surfaces.png',render)
+  const grain=loader.load(folder+'grain.png',render)
   plan.flipY=grain.flipY=false
   grain.wrapS=grain.wrapT=T.RepeatWrapping
   plan.anisotropy=grain.anisotropy=8
@@ -14,7 +16,7 @@ export function streetPaving(material,render){
   let plaza
   material.userData.setFuture=on=>{
     if(on&&!plaza){
-      plaza=loader.load('/promenade.png',render)
+      plaza=loader.load(folder+'promenade.png',render)
       plaza.flipY=false
       plaza.anisotropy=8
       const stone=loader.load('/floor.png',render)

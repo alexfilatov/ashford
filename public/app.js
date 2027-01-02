@@ -1,3 +1,4 @@
+import {compact,mobilePhotos,mobileImage,modelPath} from './mobile.js'
 import {loadEdits} from './map-edits.js'
 import {startImproving} from './improve.js'
 import {buildFrontages} from './survey-panels.js'
@@ -47,7 +48,7 @@ const limits=legacy?[100,56]:[212,108]
 const dataset={places:[]}
 const trade={businesses:[]}
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
-const compact=matchMedia('(pointer:coarse)').matches||navigator.deviceMemory<=4
+if(compact)T.DefaultLoadingManager.setURLModifier(mobileImage)
 renderer.setPixelRatio(Math.min(devicePixelRatio,compact?1.5:2))
 canvas.addEventListener('webglcontextlost',()=>{
   hint.textContent='Restoring the 3D view…'
@@ -65,7 +66,7 @@ sun.position.set(-135,280,165)
 sun.castShadow=true
 Object.assign(sun.shadow.camera,{left:-245,right:245,top:215,bottom:-215,near:1,far:720})
 sun.shadow.camera.updateProjectionMatrix()
-sun.shadow.mapSize.setScalar(compact?1536:3072)
+sun.shadow.mapSize.setScalar(compact?1024:3072)
 sun.shadow.normalBias=.085
 sun.shadow.bias=-.00025
 const ambient=new T.HemisphereLight(0xfffaf4,0xc6d5e6,1.85)
@@ -178,8 +179,11 @@ function setVersion(value,explain=true){
   history.replaceState(null,'',url)
   if(updateEdits)updateEdits()
   else render()
-  if(future&&explain&&!sessionStorage.futureIntro){
-    sessionStorage.futureIntro='1'
+  if(future&&explain){
+    try{
+      if(sessionStorage.futureIntro)return
+      sessionStorage.futureIntro='1'
+    }catch{}
     $('#vision-intro').showModal()
   }
 }
@@ -259,6 +263,7 @@ function render(){
     camera.lookAt(target)
   }
   const centre=walking?eye:target
+  mobilePhotos?.update(centre.x,centre.z,walking?0:distance)
   updateStreets?.(centre.x,centre.z,walking?0:distance,future)
   area?.update(centre.x,centre.z,walking?0:distance)
   const near=walking?.08:Math.max(.08,distance/1000)
@@ -622,8 +627,8 @@ function redraw(){
 }
 let loadingStep='download'
 const load=async()=>{
-  const file=await download(legacy?'/legacy.glb':'/ashford.glbz',async r=>modelBytes(await r.arrayBuffer()),
-    legacy?'/legacy.glb':'/vendor/ashford.glb')
+  const file=await download(legacy?'/legacy.glb':modelPath,async r=>modelBytes(await r.arrayBuffer()),
+    legacy?'/legacy.glb':compact?'/ashford.glbz':'/vendor/ashford.glb')
   loadingStep='decode'
   const manager=new T.LoadingManager()
   if(!legacy){
@@ -693,6 +698,7 @@ load().then(model=>{
     showDepth(!future)
     for(const row of currentFronts)row.visible=!future
   }
+  mobilePhotos?.index(town)
   scene.add(town)
   reset(walking)
   renderer.shadowMap.autoUpdate=false
@@ -700,6 +706,7 @@ load().then(model=>{
   openSharedIdea()
   if(!legacy)district(town,originalFloor,render).then(result=>{
     area=result
+    mobilePhotos?.index(town)
     sideStreets(town,floor,render).then(update=>{updateStreets=update;render()}).catch(console.error)
     oilAll(scene)
     $('#minimap').hidden=!walking

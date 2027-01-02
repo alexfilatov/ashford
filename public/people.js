@@ -17,8 +17,12 @@ const icons={
 export function people({scene,ground,inside,node,section,showPanel,visit,changed,jacket}){
   const $=s=>document.querySelector(s)
   const others=new Map(),muted=new Set(),bodies=[]
-  let ws,you,count=0,wait=1000,timer,sent='',sentAt=0,name=localStorage.playerName||'',shown='',refused=()=>{},dirty=false
-  let hidden=localStorage.playerHidden==='1'
+  let ws,you,count=0,wait=1000,timer,sent='',sentAt=0,name='',shown='',refused=()=>{},dirty=false
+  let hidden=false
+  try{
+    name=localStorage.playerName||''
+    hidden=localStorage.playerHidden==='1'
+  }catch{hidden=true} // Storage may be blocked in embedded browsers.
   const mine={kind:'',at:0}
 
   function connect(){
@@ -217,7 +221,7 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
     const save=node('button','Save name',form)
     refused=()=>{
       name=''
-      localStorage.removeItem('playerName')
+      try{localStorage.removeItem('playerName')}catch{}
       note.className='problem'
       note.textContent='That name cannot be used. Please choose another.'
     }
@@ -225,7 +229,7 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
       e.preventDefault()
       name=input.value.trim()
       if(!name)return refused()
-      localStorage.playerName=name
+      try{localStorage.playerName=name}catch{}
       note.className=''
       note.textContent='Saved. Others see it above your character.'
       say({name})
@@ -238,7 +242,7 @@ export function people({scene,ground,inside,node,section,showPanel,visit,changed
     box.onchange=()=>{
       hidden=!box.checked
       if(hidden)report(null)
-      localStorage.playerHidden=hidden?'1':''
+      try{localStorage.playerHidden=hidden?'1':''}catch{}
       sentAt=0
     }
     node('small','Others see where your character is in this model, never where you really are. Use a nickname, not your full name.')

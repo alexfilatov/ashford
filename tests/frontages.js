@@ -918,3 +918,48 @@ test('New Rents survey images resolve and walking routes clear the frontages',t=
     if(mesh.userData.surveyPanel)assert.ok(mesh.geometry.attributes.uv.array.every(v=>v>=0&&v<=1))
   })
 })
+
+import {mobileModel} from '../mobile-build.js'
+import {photoQueue,mobileImage} from '../public/mobile.js'
+
+test('mobile GLB preserves the full layout and every non-image buffer',async()=>{
+  const before=gunzipSync(readFileSync('public/ashford.glbz'))
+  const after=await mobileModel(before)
+  assert.ok(after.length<before.length-1500000)
+  await modelBytes(after.buffer.slice(after.byteOffset,after.byteOffset+after.byteLength))
+  function parse(b){
+    const end=20+b.readUInt32LE(12)
+    return [JSON.parse(b.subarray(20,end)),b.subarray(end+8)]
+  }
+  const [a,src]=parse(before),[b,dst]=parse(after)
+  assert.deepEqual(a.meshes,b.meshes)
+  assert.deepEqual(a.nodes,b.nodes)
+  assert.deepEqual(a.accessors,b.accessors)
+  const section=(buf,v)=>buf.subarray(v.byteOffset,v.byteOffset+v.byteLength)
+  for(const [i,v] of a.bufferViews.entries()){
+    if(!a.images.some(photo=>photo.bufferView===i))
+      assert.ok(section(src,v).equals(section(dst,b.bufferViews[i])))
+  }
+})
+
+test('mobile photos prioritise nearby walls, bound concurrency and follow the visitor',()=>{
+  const q=photoQueue(),root=new T.Group(),starts=[],done=[]
+  for(const x of [150,6,5,4,3,2,1]){
+    const map=new T.Texture()
+    const wall=new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map}))
+    wall.position.x=x
+    root.add(wall)
+    q.defer(map,finish=>{starts.push(x);done.push(finish)})
+  }
+  q.index(root)
+  q.update(0,0,0)
+  assert.deepEqual(starts,[1,2,3,4,5])
+  done.shift()()
+  assert.deepEqual(starts,[1,2,3,4,5,6])
+  done.shift()()
+  assert.equal(starts.length,6)
+  q.update(150,0,0)
+  assert.equal(starts[6],150)
+  assert.equal(mobileImage('/street/shop.jpg'),'/vendor/mobile/street/shop.webp')
+  assert.equal(mobileImage('/other/shop.jpg'),'/other/shop.jpg')
+})

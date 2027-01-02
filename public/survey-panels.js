@@ -1,3 +1,4 @@
+import {mobilePhotos} from './mobile.js'
 import * as T from 'three'
 
 // Project a vertical strip onto each wall, correcting for perspective.
@@ -6,10 +7,17 @@ export function surveyPanels(folder,size,render){
   function material(id){
     if(!maps.has(id)){
       const m=new T.MeshBasicMaterial({visible:false})
-      m.map=new T.TextureLoader().load(folder+id+'.jpg',()=>{
-        m.visible=true
-        render()
-      })
+      const path=folder+id+'.jpg'
+      const show=()=>{m.visible=true;render()}
+      if(mobilePhotos){
+        m.map=new T.Texture()
+        mobilePhotos.defer(m.map,done=>new T.ImageLoader().load(path,image=>{
+          m.map.image=image
+          m.map.needsUpdate=true
+          done()
+          show()
+        },undefined,done))
+      }else m.map=new T.TextureLoader().load(path,show)
       m.map.colorSpace=T.SRGBColorSpace
       m.map.anisotropy=8
       maps.set(id,m)

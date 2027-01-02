@@ -1,10 +1,11 @@
+import {compact,mobileImage} from './mobile.js'
 import * as T from 'three'
 // Lays loose brushwork over a material. survey/oil.py paints the photographs, the sky and strokes.jpg.
 // In strokes.jpg red is light and dark, green the ridges of paint and blue warm and cool. Mid grey changes nothing.
 export const strokes=new T.Texture()
 strokes.wrapS=strokes.wrapT=T.RepeatWrapping
 strokes.anisotropy=4
-new T.ImageLoader().loadAsync('/oil/strokes.jpg').then(image=>{strokes.image=image;strokes.needsUpdate=true}).catch(()=>{})
+new T.ImageLoader().loadAsync(compact?mobileImage('/oil/strokes.jpg'):'/oil/strokes.jpg').then(image=>{strokes.image=image;strokes.needsUpdate=true}).catch(()=>{})
 
 const vertex=own=>`
   #include <project_vertex>

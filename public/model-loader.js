@@ -1,3 +1,4 @@
+import {mobilePhotos,mobileImage} from './mobile.js'
 import * as T from 'three'
 
 // Netlify normally sends a gzip file. Some proxies already decode it.
@@ -60,9 +61,14 @@ export function streamFronts(manager,redraw){
         texture.needsUpdate=true
         redraw()
       }
-      images.load(url,update,undefined,()=>{
-        images.load(url,update,undefined,()=>console.warn('Missing frontage',url))
-      })
+      function start(done){
+        const show=image=>{done();update(image)}
+        images.load(mobilePhotos?mobileImage(url):url,show,undefined,()=>{
+          images.load(url,show,undefined,()=>{done();console.warn('Missing frontage',url)})
+        })
+      }
+      if(mobilePhotos)mobilePhotos.defer(texture,start)
+      else start(()=>{})
     }
   })
 }

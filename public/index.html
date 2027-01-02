@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Walk around a model of Ashford High Street, see how it could change and add your own ideas.">
 <title>Ashford Together | High Street</title>
+<link rel="modulepreload" href="/vendor/viewer.js">
+<script>
+if(!new URLSearchParams(location.search).has('legacy')){
+  const link=document.createElement('link')
+  link.rel='preload'
+  link.as='fetch'
+  link.crossOrigin='anonymous'
+  link.href=matchMedia('(pointer:coarse)').matches||navigator.deviceMemory<=4?'/vendor/mobile/ashford.glbz':'/ashford.glbz'
+  document.head.append(link)
+}
+</script>
 <link rel="stylesheet" href="/style.css">
 <script type="importmap">{"imports":{"three":"/vendor/build/three.module.js"}}</script>
 </head>

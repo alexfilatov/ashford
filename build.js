@@ -20,4 +20,7 @@ if(process.env.CONTEXT){
     minifySyntax:true,minifyWhitespace:true,outfile:'public/vendor/viewer.js'})
 }else writeFileSync('public/vendor/viewer.js',"import '../app.js'\n")
 // An independent URL and encoding for clients that can't load the gzip file.
-writeFileSync('public/vendor/ashford.glb',gunzipSync(readFileSync('public/ashford.glbz')))
+import {mobileAssets} from './mobile-build.js'
+const model=gunzipSync(readFileSync('public/ashford.glbz'))
+writeFileSync('public/vendor/ashford.glb',model)
+await mobileAssets(model)

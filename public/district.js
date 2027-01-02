@@ -1,3 +1,4 @@
+import {compact} from './mobile.js'
 import {nearFrontage} from './new-rents.js'
 import {newStreet,squareBlocked,squareBuilding} from './new-street.js'
 import * as T from 'three'
@@ -20,7 +21,7 @@ function groundMap({satellite,layers,buildings}){
   }
   s.putImageData(pixels,0,0)
   const canvas=document.createElement('canvas')
-  canvas.width=canvas.height=innerWidth<800?2048:4096
+  canvas.width=canvas.height=compact||innerWidth<800?2048:4096
   const ctx=canvas.getContext('2d'),scale=canvas.width/2016
   ctx.scale(scale,scale)
   ctx.fillStyle='#d7cdb7'
